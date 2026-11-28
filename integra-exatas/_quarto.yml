@@ -3,6 +3,8 @@ project:
   output-dir: _site
   resources:
     - matematica/algebra/apostila-algebra.pdf
+    - "fisica/**/*.pdf"
+    - "experimentos/**/*.pdf"
 
 website:
   title: "Integra Exatas"
@@ -102,12 +104,26 @@ website:
     - title: "Experimentos"
       contents:
         - experimentos/index.qmd
-        - section: "Áreas experimentais"
+        - section: "Mecânica"
           contents:
             - experimentos/mecanica/index.qmd
+            - text: "Pêndulo Improvisado"
+              href: experimentos/mecanica/pendulo.qmd
+        - section: "Termodinâmica"
+          contents:
             - experimentos/termodinamica/index.qmd
+            - text: "Garrafa e Balão"
+              href: experimentos/termodinamica/garrafa-balao.qmd
+        - section: "Eletromagnetismo"
+          contents:
             - experimentos/eletromagnetismo/index.qmd
+            - text: "Eletroímã com Prego e Pilha"
+              href: experimentos/eletromagnetismo/eletroima.qmd
+        - section: "Óptica"
+          contents:
             - experimentos/optica/index.qmd
+            - text: "Câmara Escura"
+              href: experimentos/optica/camara-escura.qmd
 
 format:
   html:

@@ -434,3 +434,8 @@ main.content {
   .callout .callout-body { padding: .9rem !important; }
   #quarto-content .math.display { font-size: .94rem; }
 }
+.experiment-meta { color: #68798b; font-size: .82rem; font-weight: 650; margin-top: .2rem; }
+@media (min-width: 651px) {
+  .experiment-grid:has(> :only-child) { grid-template-columns: minmax(0, 26rem); }
+  .experiment-grid:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

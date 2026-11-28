@@ -29,7 +29,13 @@ A Mecânica estuda o movimento e as suas causas. Cada capítulo começa com uma 
     <span class="chapter-go">Ler o capítulo ↗</span>
   </a>
 </div>
+
+<div class="downloads">
+  <a class="pdf-download" href="pdf/apostila-mecanica.pdf" download>Baixar a apostila completa em PDF <span aria-hidden="true">↓</span></a>
+</div>
 ```
+
+Cada capítulo também pode ser baixado separadamente, pelo botão no início da página do capítulo.
 
 ## Como ler as equações e os exemplos
 

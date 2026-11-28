@@ -6,19 +6,21 @@ subtitle: "Experimentos de Física · Mecânica"
 ```{=html}
 <div class="category-intro">
   <div class="category-symbol">↗</div>
-  <div><p class="chapter-label">CATEGORIA 01 / EXPERIMENTOS</p><h2>Experimentos de mecânica</h2><p>Movimento, forças e energia. Esta página será o ponto de entrada para os roteiros desta área.</p></div>
+  <div><p class="chapter-label">CATEGORIA 01 / EXPERIMENTOS</p><h2>Experimentos de mecânica</h2><p>Movimento, forças e energia, investigados com materiais simples.</p></div>
 </div>
 ```
 
 ## Roteiros experimentais
 
-Esta categoria já está criada e pronta para receber os materiais. Os experimentos serão adicionados individualmente, mantendo uma página própria para cada roteiro.
+Cada roteiro ocupa uma sequência de quatro aulas: duas de conteúdo, terminando com uma previsão teórica, e duas de experimento, em que a previsão é posta à prova.
 
 ```{=html}
-<div class="empty-library">
-  <div class="empty-library-icon">＋</div>
-  <div><strong>Roteiros serão adicionados aqui</strong><p>O espaço está reservado para os arquivos experimentais correspondentes a esta área.</p></div>
+<div class="experiment-grid">
+  <a class="experiment-card" href="pendulo.html">
+    <span class="experiment-number">EXPERIMENTO 01</span><span class="experiment-symbol">↗</span>
+    <h3>Pêndulo Improvisado</h3><p>Com barbante e uma porca, a turma mede o período do pêndulo, descobre do que ele depende e calcula a aceleração da gravidade.</p><span class="experiment-meta">4 aulas · materiais de baixo custo</span><span class="experiment-link">Abrir o roteiro <b>↗</b></span>
+  </a>
 </div>
 ```
 
-[← Voltar à biblioteca de Experimentos](../index.html)
+[← Voltar à biblioteca de Experimentos](../index.qmd)

@@ -132,6 +132,9 @@ body.apostila #quarto-content figcaption { color: var(--linha) !important; font-
   background: #173b68; color: #fff !important; font-weight: 750; text-decoration: none !important;
 }
 .pdf-download:hover { background: #b52c3a; }
+.downloads { display: flex; flex-wrap: wrap; gap: .6rem; margin: .4rem 0 1.6rem; }
+.pdf-download.secundario { background: transparent; color: #173b68 !important; box-shadow: inset 0 0 0 1.5px #173b68; }
+.pdf-download.secundario:hover { background: #173b68; color: #fff !important; }
 
 // ---- Celular -----------------------------------------------------------------------
 @media (max-width: 575px) {
