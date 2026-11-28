@@ -1,0 +1,884 @@
+---
+title: "Vetores"
+number-offset: [2]
+---
+
+```{=html}
+<header class="capitulo-cabecalho">
+  <span class="capitulo-numero">2</span>
+  <span class="capitulo-rotulo">capítulo</span>
+  <h1 class="capitulo-titulo">Vetores</h1>
+</header>
+```
+
+::: abertura
+Em 16 de outubro de 1843, o matemático irlandês William Rowan Hamilton caminhava com a esposa ao longo do Royal Canal, em Dublin, quando a resposta para um problema que o perseguia havia anos lhe veio de repente. Ao passar pela Ponte de Brougham, ele sacou um canivete e gravou na pedra a fórmula $i^2=j^2=k^2=ijk=-1$. A inscrição original se perdeu, mas uma placa marca o local até hoje, e todos os anos há quem refaça aquela caminhada.
+
+Hamilton procurava uma álgebra capaz de descrever rotações e direções no espaço. Foi ele quem popularizou as palavras *vetor* (do latim *vector*, “aquele que carrega”) e *escalar*. Décadas depois, o norte-americano Josiah Willard Gibbs e o inglês Oliver Heaviside aproveitaram apenas as partes mais úteis daquelas ideias para os físicos e chegaram à linguagem que usamos hoje.
+
+Mas por que alguém precisaria de uma nova álgebra para falar de direção? Faça um teste. Se você andar $4$ km e depois mais $3$ km, a que distância estará do ponto de partida? A resposta automática é $7$ km, mas ela só vale se você caminhou sempre em linha reta e no mesmo sentido. Se virou em ângulo reto, está a $5$ km. Se deu meia-volta, está a apenas $1$ km.
+
+Em Física, muitas grandezas se comportam exatamente assim: para combiná-las, não basta conhecer seus valores. Neste capítulo construiremos a ferramenta que resolve esse problema, o **vetor**, que nos acompanhará em toda a Mecânica.
+:::
+
+![Três caminhadas de $4$ km e $3$ km com resultados diferentes](figuras/cap02/caminhos.png){#fig-caminhos width="85%" fig-alt="Três caminhadas de 4 km e 3 km com resultados diferentes."}
+
+## Por que um número não basta
+
+Algumas grandezas ficam completamente descritas por um número e uma unidade. Se a temperatura da sala é de $25\,^\circ\text{C}$ ou a massa de uma caixa é de $10$ kg, não faz sentido perguntar “para onde?”. Essas são as grandezas **escalares**, e elas se somam como números comuns.
+
+Outras exigem mais. Dizer que um empurrão tem $50$ N de intensidade não basta para saber o que acontecerá com a caixa: empurrá-la para a direita, para a esquerda ou contra o chão produz efeitos muito diferentes. No [Capítulo 1](cap01-cinematica.qmd), já vimos que o deslocamento tem essa característica. Essas são as grandezas **vetoriais**.
+
+| Grandezas escalares | Grandezas vetoriais |
+|:-:|:-:|
+| tempo | deslocamento |
+| massa | velocidade |
+| temperatura | aceleração |
+| energia | força |
+| trabalho | torque |
+
+::: tema
+Definição — Vetor
+:::
+
+Um **vetor** é um ente matemático caracterizado por um **módulo** (sua intensidade), uma **direção** e um **sentido**, que se combina com outros segundo a regra de soma apresentada na próxima seção. Nós o representamos por uma seta, cujo comprimento é proporcional ao módulo, e o indicamos por uma letra com uma pequena seta em cima, como $\vec a$. O módulo é escrito como $|\vec a|$ ou, simplesmente, $a$.
+
+![As três informações de um vetor e a comparação entre vetores](figuras/cap02/anatomia.png){#fig-anatomia width="85%" fig-alt="As três informações de um vetor e a comparação entre vetores."}
+
+Dois vetores são **iguais** quando têm o mesmo módulo, a mesma direção e o mesmo sentido, não importa onde estejam desenhados. Por isso, podemos transportar uma seta pelo papel, sem girá-la nem esticá-la, e ela continuará representando o mesmo vetor. É esse transporte que tornará a soma tão simples.
+
+::: tema
+Observação — direção não é sentido
+:::
+
+Na linguagem do dia a dia, as duas palavras se confundem, mas aqui elas têm significados diferentes. Uma rua reta que liga o norte ao sul tem uma única **direção**, e nela é possível andar em dois **sentidos**: para o norte ou para o sul. Vetores opostos, como $\vec a$ e $-\vec a$ na @fig-anatomia, têm a mesma direção e sentidos contrários.
+
+::: tema
+Atenção — ter sentido não basta para ser vetor
+:::
+
+A corrente elétrica em um fio tem um valor e um sentido, mas não é uma grandeza vetorial. Quando dois fios se unem em um nó, as correntes simplesmente se somam, seja qual for o ângulo entre os fios. O que define um vetor é também o modo como ele se combina com os outros.
+
+## Soma de vetores
+
+::: tema
+Um pouco de história — as esferas de Stevin e o paralelogramo de Newton
+:::
+
+No fim do século XVI, o engenheiro flamengo Simon Stevin investigou o equilíbrio em planos inclinados com um experimento mental célebre: uma corrente fechada de esferas apoiada sobre um prisma. Se ela começasse a girar sozinha, giraria para sempre, o que seria absurdo. Dessa ideia, ele extraiu a regra de equilíbrio do plano inclinado e passou a trabalhar com a composição de forças. Em 1687, nos *Principia*, Isaac Newton enunciou de forma explícita, como corolário de suas leis, que duas forças atuando juntas equivalem à diagonal de um paralelogramo. A regra que você aprenderá agora, portanto, nasceu da Física.
+
+Pense nos deslocamentos. Se você caminha de $A$ até $B$ e depois de $B$ até $C$, o efeito final é o mesmo de ir diretamente de $A$ até $C$. Essa é a ideia da soma: o vetor **resultante** é aquele que produz, sozinho, o efeito conjunto dos demais.
+
+::: {.eq .nivel-1 rotulo="Definição"}
+$$
+\vec R=\vec a+\vec b
+$$ {#eq-soma-vetores}
+:::
+
+Há duas maneiras equivalentes de construí-lo:
+
+::: letlist
+1. **Regra do polígono:** colocamos a origem de $\vec b$ na extremidade de $\vec a$. A resultante vai da origem do primeiro até a extremidade do último.
+2. **Regra do paralelogramo:** colocamos $\vec a$ e $\vec b$ com a mesma origem e completamos o paralelogramo. A resultante é a diagonal que parte dessa origem.
+:::
+
+![As duas construções da soma de vetores](figuras/cap02/soma.png){#fig-soma width="70%" fig-alt="As duas construções da soma de vetores."}
+
+A regra do polígono funciona com qualquer quantidade de vetores: basta encadeá-los, um após o outro.
+
+![Soma de quatro vetores pela regra do polígono](figuras/cap02/poligono.png){#fig-poligono width="40%" fig-alt="Soma de quatro vetores pela regra do polígono."}
+
+::: tema
+Propriedades da soma
+:::
+
+A própria figura do paralelogramo prova que a ordem das parcelas não importa. Seus lados opostos são iguais, então percorrer $\vec a$ e depois $\vec b$ leva ao mesmo vértice que percorrer $\vec b$ e depois $\vec a$. Pelo mesmo motivo, encadear vetores em grupos diferentes não altera o ponto de chegada.
+
+::: {.eq .nivel-1 rotulo="Demonstrável"}
+$$
+\vec a+\vec b=\vec b+\vec a
+\qquad\qquad
+(\vec a+\vec b)+\vec c=\vec a+(\vec b+\vec c)
+$$ {#eq-propriedades-soma}
+:::
+
+::: {#exm-caminhada .nivel-1}
+Uma pessoa anda $4$ km para o leste, $3$ km para o norte e, em seguida, $4$ km para o oeste. Determine a distância percorrida e o módulo do deslocamento resultante.
+
+*Resolução.* A distância percorrida soma todo o caminho:
+
+$$
+d=4+3+4=11\text{ km}.
+$$
+
+No deslocamento, os trechos de $4$ km têm a mesma direção e sentidos opostos, logo se anulam. Sobra apenas o trecho para o norte:
+
+$$
+|\vec R|=3\text{ km}.
+$$
+
+A pessoa caminhou $11$ km para terminar a apenas $3$ km do ponto de partida.
+:::
+
+## O módulo da resultante
+
+Sabemos desenhar a resultante, mas qual é o seu módulo? Considere $\vec a$ e $\vec b$ formando um ângulo $\theta$ quando colocados com a mesma origem. Se os encadearmos, $\theta$ aparece entre o prolongamento de $\vec a$ e o vetor $\vec b$, como na @fig-modulo.
+
+![A resultante como hipotenusa de um triângulo retângulo](figuras/cap02/modulo.png){#fig-modulo width="45%" fig-alt="A resultante como hipotenusa de um triângulo retângulo."}
+
+::: {.eq .nivel-2 rotulo="Demonstrável"}
+$$
+R^2=a^2+b^2+2ab\cos\theta
+$$ {#eq-modulo-resultante}
+:::
+
+::: tema
+Demonstração
+:::
+
+O vetor $\vec b$ tem um avanço $b\cos\theta$ na direção de $\vec a$ e uma altura $b\operatorname{sen}\theta$ perpendicular a ela. A resultante é, então, a hipotenusa de um triângulo retângulo de catetos $a+b\cos\theta$ e $b\operatorname{sen}\theta$. Pelo teorema de Pitágoras:
+
+$$
+\begin{aligned}
+R^2&=(a+b\cos\theta)^2+(b\operatorname{sen}\theta)^2\\
+&=a^2+2ab\cos\theta+b^2\cos^2\theta+b^2\operatorname{sen}^2\theta\\
+&=a^2+2ab\cos\theta+b^2\left(\cos^2\theta+\operatorname{sen}^2\theta\right).
+\end{aligned}
+$$
+
+Como $\cos^2\theta+\operatorname{sen}^2\theta=1$:
+
+$$
+R^2=a^2+b^2+2ab\cos\theta.
+$$
+
+Essa é a lei dos cossenos escrita para vetores. O sinal é positivo porque $\theta$ é o ângulo entre os vetores com a mesma origem. O ângulo interno do triângulo é $180^\circ-\theta$, e $\cos(180^\circ-\theta)=-\cos\theta$, o que recupera a forma usual da lei dos cossenos.
+
+::: tema
+Três casos para guardar
+:::
+
+Testar uma fórmula em casos conhecidos é um ótimo hábito. Em $\theta=0^\circ$, temos $\cos\theta=1$ e $R^2=(a+b)^2$. Em $\theta=90^\circ$, temos $\cos\theta=0$, e a equação se reduz ao teorema de Pitágoras. Em $\theta=180^\circ$, temos $\cos\theta=-1$ e $R^2=(a-b)^2$.
+
+![Os três casos particulares da soma de dois vetores](figuras/cap02/casos.png){#fig-casos width="75%" fig-alt="Os três casos particulares da soma de dois vetores."}
+
+Como $\cos\theta$ só assume valores entre $-1$ e $1$, a resultante de dois vetores está sempre entre esses dois extremos:
+
+::: {.eq .nivel-1 rotulo="Demonstrável"}
+$$
+|a-b|\le R\le a+b
+$$ {#eq-limites-resultante}
+:::
+
+Quando $a=b$, a @eq-modulo-resultante fica ainda mais simples. Usando a identidade $1+\cos\theta=2\cos^2(\theta/2)$:
+
+$$
+R^2=2a^2(1+\cos\theta)=4a^2\cos^2\frac{\theta}{2}
+\quad\Longrightarrow\quad
+R=2a\cos\frac{\theta}{2}.
+$$
+
+Em particular, se $\theta=120^\circ$, então $R=2a\cdot\frac{1}{2}=a$: dois puxões iguais a $120^\circ$ equivalem a um único puxão de mesma intensidade.
+
+::: {#exm-duas-forcas .nivel-2}
+Duas forças, de $6$ N e $8$ N, atuam sobre um mesmo corpo e formam entre si um ângulo de $60^\circ$. Determine o módulo da resultante.
+
+*Resolução.* Como $\cos60^\circ=0{,}5$:
+
+$$
+\begin{aligned}
+R^2&=6^2+8^2+2\cdot6\cdot8\cdot0{,}5\\
+&=36+64+48=148\\
+R&=\sqrt{148}\approx12{,}2\text{ N}.
+\end{aligned}
+$$
+
+O resultado respeita a @eq-limites-resultante, pois está entre $|6-8|=2$ N e $6+8=14$ N.
+:::
+
+## Multiplicação por um número e subtração
+
+Multiplicar um vetor por um número $k$ muda seu tamanho e, talvez, seu sentido, mas não sua direção:
+
+::: letlist
+1. O módulo de $k\vec a$ é $|k|\,a$.
+2. Se $k>0$, o sentido de $k\vec a$ é o mesmo de $\vec a$.
+3. Se $k<0$, o sentido de $k\vec a$ é o oposto ao de $\vec a$.
+:::
+
+Há um exemplo importante dessa operação na Física: a força resultante sobre um corpo vale $\vec F=m\vec a$. Como a massa é positiva, força e aceleração têm sempre a mesma direção e o mesmo sentido. Um único símbolo de seta guarda toda essa informação.
+
+Com o vetor oposto $-\vec b=(-1)\vec b$, definimos a subtração como uma soma:
+
+::: {.eq .nivel-1 rotulo="Definição"}
+$$
+\vec a-\vec b=\vec a+(-\vec b)
+$$ {#eq-subtracao}
+:::
+
+Para obter o módulo, basta trocar $\vec b$ por $-\vec b$ na @eq-modulo-resultante. O módulo $b$ não muda, mas o ângulo entre os vetores passa a ser $180^\circ-\theta$, e $\cos(180^\circ-\theta)=-\cos\theta$. Portanto:
+
+::: {.eq .nivel-2 rotulo="Demonstrável"}
+$$
+|\vec a-\vec b|^2=a^2+b^2-2ab\cos\theta
+$$ {#eq-modulo-diferenca}
+:::
+
+::: tema
+A variação de velocidade é uma subtração de vetores
+:::
+
+No [Capítulo 1](cap01-cinematica.qmd), calculamos a aceleração escalar. Sua forma completa usa vetores:
+
+::: {.eq .nivel-2 rotulo="Definição"}
+$$
+\vec a_m=\frac{\Delta\vec v}{\Delta t}=\frac{\vec v_f-\vec v_i}{\Delta t}
+$$ {#eq-aceleracao-vetorial}
+:::
+
+Daí sai uma consequência surpreendente: um corpo pode acelerar **sem mudar o valor do velocímetro**. Basta mudar a direção, como faz um carro em uma curva.
+
+![O carro muda a direção da velocidade ao fazer a curva](figuras/cap02/curva.png){#fig-curva width="70%" fig-alt="O carro muda a direção da velocidade ao fazer a curva."}
+
+::: {#exm-curva .nivel-2}
+Um carro a $20$ m/s para o leste faz uma curva e, $4$ s depois, segue a $20$ m/s para o norte. Determine o módulo da variação da velocidade e o da aceleração média.
+
+*Resolução.* Os vetores são perpendiculares, com $\theta=90^\circ$ e $\cos\theta=0$. Pela @eq-modulo-diferenca:
+
+$$
+|\Delta\vec v|^2=20^2+20^2-0=800
+\quad\Longrightarrow\quad
+|\Delta\vec v|=20\sqrt2\approx28{,}3\text{ m/s}.
+$$
+
+Assim:
+
+$$
+|\vec a_m|=\frac{28{,}3}{4}\approx7{,}1\text{ m/s}^2.
+$$
+
+Pela @fig-curva, $\Delta\vec v$ aponta para o noroeste, ou seja, para o lado de dentro da curva. Embora o velocímetro tenha marcado o tempo todo a mesma velocidade, houve aceleração, e é ela que você percebe quando o banco e o cinto puxam seu corpo para dentro da curva.
+:::
+
+## Componentes e versores
+
+Até aqui, somamos vetores com desenhos e trigonometria. Com três ou quatro vetores em ângulos diferentes, esse caminho fica penoso. A saída mais poderosa é fazer o processo inverso: **decompor** cada vetor ao longo de eixos perpendiculares.
+
+![Decomposição de um vetor em eixos perpendiculares](figuras/cap02/componentes.png){#fig-componentes width="40%" fig-alt="Decomposição de um vetor em eixos perpendiculares."}
+
+Na @fig-componentes, $\vec a$ é a hipotenusa de um triângulo retângulo. Sendo $\theta$ o ângulo que ele faz com o eixo $x$, as definições de seno e cosseno dão diretamente:
+
+::: {.eq .nivel-1 rotulo="Demonstrável"}
+$$
+a_x=a\cos\theta
+\qquad\qquad
+a_y=a\operatorname{sen}\theta
+$$ {#eq-componentes}
+:::
+
+No caminho de volta, o teorema de Pitágoras dá o módulo, e a razão entre os catetos dá o ângulo:
+
+::: {.eq .nivel-1 rotulo="Demonstrável"}
+$$
+a=\sqrt{a_x^2+a_y^2}
+\qquad\qquad
+\tan\theta=\frac{a_y}{a_x}
+$$ {#eq-modulo-componentes}
+:::
+
+As componentes têm sinal: $a_x<0$ indica que o vetor aponta para o lado negativo do eixo $x$. Por isso, é preciso cuidado com a calculadora, já que ângulos que diferem em $180^\circ$ têm a mesma tangente. Olhe sempre para os sinais de $a_x$ e $a_y$ para saber em qual quadrante o vetor está.
+
+::: {#exm-chute .nivel-1}
+Uma bola é chutada a $20$ m/s, em um ângulo de $30^\circ$ com o gramado. Determine as componentes horizontal e vertical da velocidade.
+
+*Resolução.* Com $\cos30^\circ\approx0{,}866$ e $\operatorname{sen}30^\circ=0{,}5$:
+
+$$
+v_x=20\cdot0{,}866\approx17{,}3\text{ m/s}
+\qquad\qquad
+v_y=20\cdot0{,}5=10\text{ m/s}.
+$$
+
+Essa separação é o coração do próximo capítulo. Veremos que $v_x$ e $v_y$ evoluem de maneira independente durante o voo.
+:::
+
+::: tema
+Eixos inclinados — o plano inclinado
+:::
+
+Nada nos obriga a usar eixos horizontais e verticais. Em um plano inclinado, é mais conveniente adotar um eixo paralelo à rampa e outro perpendicular a ela, pois o movimento acontece ao longo da rampa.
+
+![Decomposição do peso em um plano inclinado](figuras/cap02/plano.png){#fig-plano width="50%" fig-alt="Decomposição do peso em um plano inclinado."}
+
+O ângulo entre $\vec P$ e $\vec P_n$ é o próprio $\alpha$. O peso é perpendicular à horizontal, e $\vec P_n$ é perpendicular à rampa. Ângulos cujos lados são respectivamente perpendiculares são iguais. Assim, no triângulo retângulo de hipotenusa $P$, a componente $P_t$ é oposta a $\alpha$ e a componente $P_n$ é adjacente:
+
+::: {.eq .nivel-2 rotulo="Demonstrável"}
+$$
+P_t=P\operatorname{sen}\alpha
+\qquad\qquad
+P_n=P\cos\alpha
+$$ {#eq-plano-inclinado}
+:::
+
+Vale conferir os extremos. Em $\alpha=0^\circ$ (chão plano), $P_t=0$, e nada puxa o bloco para os lados. Em $\alpha=90^\circ$ (parede), $P_t=P$, e o bloco cai como em uma queda livre.
+
+::: tema
+Versores
+:::
+
+Um **versor** é um vetor de módulo $1$ que serve apenas para indicar uma orientação. Os versores dos eixos $x$, $y$ e $z$ são $\hat{\imath}$, $\hat{\jmath}$ e $\hat{k}$. Com eles, um vetor pode ser escrito como uma expressão algébrica:
+
+::: {.eq .nivel-2 rotulo="Definição"}
+$$
+\vec a=a_x\hat{\imath}+a_y\hat{\jmath}+a_z\hat{k}
+$$ {#eq-versores}
+:::
+
+![Versores e componentes de um vetor no espaço](figuras/cap02/tresd.png){#fig-tresd width="60%" fig-alt="Versores e componentes de um vetor no espaço."}
+
+Usando duas vezes o teorema de Pitágoras na @fig-tresd, primeiro no chão da caixa e depois no triângulo que contém $\vec a$, temos:
+
+$$
+a^2=a_{xy}^2+a_z^2=\left(a_x^2+a_y^2\right)+a_z^2
+\quad\Longrightarrow\quad
+a=\sqrt{a_x^2+a_y^2+a_z^2}.
+$$
+
+A grande vantagem aparece na soma. Como a ordem das parcelas não importa, podemos agrupar os termos com o mesmo versor:
+
+$$
+\begin{aligned}
+\vec a+\vec b&=(a_x\hat{\imath}+a_y\hat{\jmath}+a_z\hat{k})+(b_x\hat{\imath}+b_y\hat{\jmath}+b_z\hat{k})\\
+&=(a_x+b_x)\hat{\imath}+(a_y+b_y)\hat{\jmath}+(a_z+b_z)\hat{k}.
+\end{aligned}
+$$
+
+::: {.eq .nivel-2 rotulo="Demonstrável"}
+$$
+R_x=a_x+b_x
+\qquad
+R_y=a_y+b_y
+\qquad
+R_z=a_z+b_z
+$$ {#eq-soma-componentes}
+:::
+
+Um problema geométrico vira, assim, três somas de números comuns.
+
+::: {#exm-tres-forcas .nivel-2}
+Três forças atuam sobre uma argola: $\vec F_1=3\hat{\imath}+4\hat{\jmath}$, $\vec F_2=-5\hat{\imath}+2\hat{\jmath}$ e $\vec F_3=\hat{\imath}-\hat{\jmath}$, em newtons. Determine o módulo da resultante e o ângulo que ela forma com o eixo $x$.
+
+*Resolução.* Somando as componentes:
+
+$$
+R_x=3-5+1=-1\text{ N}
+\qquad\qquad
+R_y=4+2-1=5\text{ N}.
+$$
+
+O módulo é:
+
+$$
+R=\sqrt{(-1)^2+5^2}=\sqrt{26}\approx5{,}1\text{ N}.
+$$
+
+Para o ângulo, $\tan\theta=\frac{5}{-1}=-5$. A calculadora devolve $\arctan(-5)\approx-78{,}7^\circ$, mas esse ângulo apontaria para baixo e para a direita. Como $R_x<0$ e $R_y>0$, a resultante está no segundo quadrante, e somamos $180^\circ$:
+
+$$
+\theta\approx-78{,}7^\circ+180^\circ=101{,}3^\circ.
+$$
+:::
+
+## Produto escalar
+
+Vetores não se multiplicam como números comuns. Os físicos usam dois produtos diferentes, porque dois tipos de situação pedem essa combinação. O primeiro responde à pergunta: **quanto de um vetor atua ao longo do outro?**
+
+Imagine que você puxa uma caixa com uma corda inclinada. Só a parte da força paralela ao chão ajuda a mover a caixa, enquanto a parte vertical apenas a alivia. O **trabalho** da força, grandeza que estudaremos mais adiante, é o produto dessa parte útil pelo deslocamento.
+
+![O produto escalar como projeção e sua aplicação ao trabalho](figuras/cap02/escalar.png){#fig-escalar width="85%" fig-alt="O produto escalar como projeção e sua aplicação ao trabalho."}
+
+::: {.eq .nivel-1 rotulo="Definição"}
+$$
+\vec a\cdot\vec b=ab\cos\theta
+$$ {#eq-produto-escalar}
+:::
+
+O resultado é um número, e não um vetor, daí o nome. Geometricamente, ele é o módulo de $\vec a$ vezes a projeção de $\vec b$ sobre $\vec a$. Algumas consequências são imediatas:
+
+::: letlist
+1. A ordem não importa, ou seja, $\vec a\cdot\vec b=\vec b\cdot\vec a$, pois $\cos\theta$ é o mesmo nos dois casos.
+2. Se $\theta<90^\circ$, o produto é positivo; se $\theta>90^\circ$, é negativo.
+3. Vetores perpendiculares não nulos têm produto zero, pois $\cos90^\circ=0$. É por isso que a força normal não realiza trabalho sobre uma caixa que desliza no chão.
+4. O produto de um vetor por ele mesmo dá o quadrado do módulo: $\vec a\cdot\vec a=a^2$.
+5. Vale a distributiva, $\vec a\cdot(\vec b+\vec c)=\vec a\cdot\vec b+\vec a\cdot\vec c$, pois a projeção de uma soma é a soma das projeções.
+:::
+
+Aplicando a definição aos versores, que têm módulo $1$ e são perpendiculares entre si:
+
+$$
+\hat{\imath}\cdot\hat{\imath}=\hat{\jmath}\cdot\hat{\jmath}=\hat{k}\cdot\hat{k}=1
+\qquad\qquad
+\hat{\imath}\cdot\hat{\jmath}=\hat{\jmath}\cdot\hat{k}=\hat{k}\cdot\hat{\imath}=0.
+$$
+
+::: {.eq .nivel-2 rotulo="Demonstrável"}
+$$
+\vec a\cdot\vec b=a_xb_x+a_yb_y+a_zb_z
+$$ {#eq-escalar-componentes}
+:::
+
+::: tema
+Demonstração
+:::
+
+Pela distributiva, multiplicamos cada termo de $\vec a$ por cada termo de $\vec b$, o que gera nove parcelas:
+
+$$
+\begin{aligned}
+\vec a\cdot\vec b={}&a_xb_x(\hat{\imath}\cdot\hat{\imath})+a_xb_y(\hat{\imath}\cdot\hat{\jmath})+a_xb_z(\hat{\imath}\cdot\hat{k})\\
+&+a_yb_x(\hat{\jmath}\cdot\hat{\imath})+a_yb_y(\hat{\jmath}\cdot\hat{\jmath})+a_yb_z(\hat{\jmath}\cdot\hat{k})\\
+&+a_zb_x(\hat{k}\cdot\hat{\imath})+a_zb_y(\hat{k}\cdot\hat{\jmath})+a_zb_z(\hat{k}\cdot\hat{k}).
+\end{aligned}
+$$
+
+As seis parcelas com versores diferentes se anulam, e as três restantes têm produto igual a $1$. Sobra a @eq-escalar-componentes.
+
+Igualando as duas formas do produto, obtemos uma receita para calcular o ângulo entre dois vetores quaisquer, mesmo no espaço:
+
+::: {.eq .nivel-2 rotulo="Demonstrável"}
+$$
+\cos\theta=\frac{\vec a\cdot\vec b}{ab}
+$$ {#eq-angulo-vetores}
+:::
+
+O produto escalar também devolve, em uma única linha, o resultado que nos custou um desenho na @eq-modulo-resultante:
+
+$$
+R^2=(\vec a+\vec b)\cdot(\vec a+\vec b)=\vec a\cdot\vec a+2\,\vec a\cdot\vec b+\vec b\cdot\vec b=a^2+b^2+2ab\cos\theta.
+$$
+
+::: {#exm-trabalho .nivel-1}
+Uma pessoa puxa uma caixa por $10$ m com uma força de $50$ N, inclinada $60^\circ$ em relação ao deslocamento. Determine o trabalho dessa força.
+
+*Resolução.* O trabalho é o produto escalar entre a força e o deslocamento:
+
+$$
+W=\vec F\cdot\vec d=Fd\cos\theta=50\cdot10\cdot0{,}5=250\text{ J}.
+$$
+
+Se a mesma força fosse paralela ao chão, o trabalho seria de $500$ J. A inclinação reduziu o trabalho à metade.
+:::
+
+::: {#exm-angulo .nivel-2}
+Determine o ângulo entre $\vec a=\hat{\imath}+2\hat{\jmath}+2\hat{k}$ e $\vec b=2\hat{\imath}-\hat{\jmath}+2\hat{k}$.
+
+*Resolução.* Calculamos o produto e os módulos:
+
+$$
+\vec a\cdot\vec b=1\cdot2+2\cdot(-1)+2\cdot2=4
+$$
+
+$$
+a=\sqrt{1+4+4}=3
+\qquad\qquad
+b=\sqrt{4+1+4}=3.
+$$
+
+Logo:
+
+$$
+\cos\theta=\frac{4}{3\cdot3}=\frac{4}{9}
+\quad\Longrightarrow\quad
+\theta\approx63{,}6^\circ.
+$$
+:::
+
+## Produto vetorial
+
+O segundo produto responde a outra pergunta: **quanto um vetor atua perpendicularmente ao outro?** Tente abrir uma porta empurrando-a perto das dobradiças, ou puxando-a na direção delas. O esforço é grande e o efeito, pequeno. O que faz a porta girar é a força perpendicular à linha que liga as dobradiças ao ponto de aplicação, multiplicada pela distância. Essa grandeza é o **torque**.
+
+Ela tem uma característica curiosa. Uma rotação acontece em um plano, e a única direção que a identifica sem ambiguidade é a perpendicular a esse plano. Por isso, o resultado desse produto é um vetor que aponta para **fora** do plano dos dois vetores multiplicados.
+
+::: tema
+Definição — produto vetorial
+:::
+
+O produto vetorial $\vec a\times\vec b$ é o vetor com as seguintes características:
+
+::: letlist
+1. **Módulo:** $|\vec a\times\vec b|=ab\operatorname{sen}\theta$, com $0^\circ\le\theta\le180^\circ$.
+2. **Direção:** perpendicular a $\vec a$ e a $\vec b$ ao mesmo tempo.
+3. **Sentido:** dado pela regra da mão direita. Com os dedos da mão direita apontando ao longo de $\vec a$, curve-os em direção a $\vec b$ pelo menor ângulo. O polegar aponta para o sentido de $\vec a\times\vec b$.
+:::
+
+::: {.eq .nivel-2 rotulo="Definição"}
+$$
+|\vec a\times\vec b|=ab\operatorname{sen}\theta
+$$ {#eq-modulo-vetorial}
+:::
+
+![Geometria do produto vetorial e o torque em uma chave de roda](figuras/cap02/vetorial.png){#fig-vetorial width="90%" fig-alt="Geometria do produto vetorial e o torque em uma chave de roda."}
+
+O módulo tem um significado geométrico direto: um paralelogramo de lados $a$ e $b$ tem base $a$ e altura $b\operatorname{sen}\theta$, então $ab\operatorname{sen}\theta$ é exatamente a sua **área**.
+
+Três propriedades merecem atenção. Vetores paralelos têm produto nulo, pois $\operatorname{sen}0^\circ=\operatorname{sen}180^\circ=0$ (daí $\vec a\times\vec a=\vec 0$). Vale a distributiva, $\vec a\times(\vec b+\vec c)=\vec a\times\vec b+\vec a\times\vec c$, que usaremos sem demonstração. E, diferentemente de tudo o que vimos, **a ordem importa**. Ao trocar os fatores, a mão direita gira ao contrário e o polegar se inverte:
+
+::: {.eq .nivel-2 rotulo="Demonstrável"}
+$$
+\vec b\times\vec a=-\,\vec a\times\vec b
+$$ {#eq-anticomutativa}
+:::
+
+Foi justamente essa ideia de um produto em que a ordem altera o resultado que Hamilton gravou na ponte. Seu $ij=k$ sobrevive na forma dos produtos entre os versores. Aplicando a regra da mão direita aos eixos:
+
+$$
+\hat{\imath}\times\hat{\jmath}=\hat{k}
+\qquad\qquad
+\hat{\jmath}\times\hat{k}=\hat{\imath}
+\qquad\qquad
+\hat{k}\times\hat{\imath}=\hat{\jmath}.
+$$
+
+Na ordem inversa, o sinal se inverte. E $\hat{\imath}\times\hat{\imath}=\hat{\jmath}\times\hat{\jmath}=\hat{k}\times\hat{k}=\vec 0$.
+
+::: {.eq .nivel-3 rotulo="Demonstrável"}
+$$
+\begin{aligned}
+\vec a\times\vec b={}&(a_yb_z-a_zb_y)\,\hat{\imath}\\
+&+(a_zb_x-a_xb_z)\,\hat{\jmath}\\
+&+(a_xb_y-a_yb_x)\,\hat{k}
+\end{aligned}
+$$ {#eq-vetorial-componentes}
+:::
+
+::: tema
+Demonstração
+:::
+
+Distribuindo novamente os nove termos, três se anulam, porque têm versores iguais. Restam seis:
+
+$$
+\begin{aligned}
+\vec a\times\vec b={}&a_xb_y(\hat{\imath}\times\hat{\jmath})+a_xb_z(\hat{\imath}\times\hat{k})\\
+&+a_yb_x(\hat{\jmath}\times\hat{\imath})+a_yb_z(\hat{\jmath}\times\hat{k})\\
+&+a_zb_x(\hat{k}\times\hat{\imath})+a_zb_y(\hat{k}\times\hat{\jmath}).
+\end{aligned}
+$$
+
+Substituindo $\hat{\imath}\times\hat{\jmath}=\hat{k}$, $\hat{\imath}\times\hat{k}=-\hat{\jmath}$, $\hat{\jmath}\times\hat{\imath}=-\hat{k}$, $\hat{\jmath}\times\hat{k}=\hat{\imath}$, $\hat{k}\times\hat{\imath}=\hat{\jmath}$ e $\hat{k}\times\hat{\jmath}=-\hat{\imath}$:
+
+$$
+\vec a\times\vec b=a_xb_y\hat{k}-a_xb_z\hat{\jmath}-a_yb_x\hat{k}+a_yb_z\hat{\imath}+a_zb_x\hat{\jmath}-a_zb_y\hat{\imath}.
+$$
+
+Agrupando os termos por versor, chegamos à @eq-vetorial-componentes.
+
+Essa expressão é mais fácil de lembrar como um determinante, que se calcula como de costume:
+
+$$
+\vec a\times\vec b=
+\begin{vmatrix}
+\hat{\imath}&\hat{\jmath}&\hat{k}\\
+a_x&a_y&a_z\\
+b_x&b_y&b_z
+\end{vmatrix}
+$$
+
+::: tema
+O torque
+:::
+
+Sendo $\vec r$ o vetor que vai do eixo de rotação até o ponto de aplicação da força $\vec F$, o torque é:
+
+::: {.eq .nivel-2 rotulo="Definição"}
+$$
+\vec\tau=\vec r\times\vec F
+\qquad\qquad
+\tau=rF\operatorname{sen}\theta
+$$ {#eq-torque}
+:::
+
+A fórmula explica o que qualquer mecânico já sabe: uma chave mais longa (maior $r$) e uma força perpendicular a ela ($\operatorname{sen}\theta=1$) produzem o maior torque possível.
+
+::: {#exm-chave .nivel-1}
+Um mecânico aplica uma força de $40$ N na ponta de uma chave de roda de $25$ cm. Determine o módulo do torque se a força for perpendicular à chave e se formar com ela um ângulo de $30^\circ$.
+
+*Resolução.* Com $r=0{,}25$ m. No caso perpendicular, $\operatorname{sen}90^\circ=1$:
+
+$$
+\tau=0{,}25\cdot40\cdot1=10\text{ N}\cdot\text{m}.
+$$
+
+Com $\operatorname{sen}30^\circ=0{,}5$:
+
+$$
+\tau=0{,}25\cdot40\cdot0{,}5=5\text{ N}\cdot\text{m}.
+$$
+
+A mesma força produz metade do torque.
+:::
+
+::: {#exm-vetorial .nivel-3}
+Calcule $\vec a\times\vec b$ para $\vec a=2\hat{\imath}-\hat{\jmath}+3\hat{k}$ e $\vec b=\hat{\imath}+4\hat{\jmath}-2\hat{k}$, e confira o resultado.
+
+*Resolução.* Pela @eq-vetorial-componentes:
+
+$$
+\begin{aligned}
+c_x&=(-1)(-2)-(3)(4)=2-12=-10\\
+c_y&=(3)(1)-(2)(-2)=3+4=7\\
+c_z&=(2)(4)-(-1)(1)=8+1=9.
+\end{aligned}
+$$
+
+Portanto, $\vec c=\vec a\times\vec b=-10\hat{\imath}+7\hat{\jmath}+9\hat{k}$. Se a conta estiver certa, $\vec c$ deve ser perpendicular a $\vec a$ e a $\vec b$. Usando o produto escalar:
+
+$$
+\vec c\cdot\vec a=-20-7+27=0\;\checkmark
+\qquad\qquad
+\vec c\cdot\vec b=-10+28-18=0\;\checkmark
+$$
+:::
+
+## Vetores em movimento
+
+Podemos agora reescrever a Cinemática para movimentos que não acontecem em linha reta. A posição de um corpo no plano é dada pelo **vetor posição** $\vec r$, que vai da origem até o corpo. Quando ele se move, a extremidade de $\vec r$ desenha a trajetória.
+
+::: {.eq .nivel-1 rotulo="Definição"}
+$$
+\vec r(t)=x(t)\,\hat{\imath}+y(t)\,\hat{\jmath}
+$$ {#eq-vetor-posicao}
+:::
+
+![Vetor posição, deslocamento e velocidade em uma trajetória curva](figuras/cap02/trajetoria.png){#fig-trajetoria width="55%" fig-alt="Vetor posição, deslocamento e velocidade em uma trajetória curva."}
+
+O deslocamento em um intervalo de tempo é $\Delta\vec r=\vec r(t+\Delta t)-\vec r(t)$. Fazemos, então, o mesmo que no [Capítulo 1](cap01-cinematica.qmd): dividimos pelo tempo e levamos o intervalo a zero. Na @fig-trajetoria, à medida que $\Delta t$ diminui, $\Delta\vec r$ gira até ficar **tangente à trajetória**. Por isso, a velocidade é sempre tangente ao caminho.
+
+::: {.eq .nivel-3 rotulo="Definição"}
+$$
+\vec v=\lim_{\Delta t\to0}\frac{\Delta\vec r}{\Delta t}=\frac{d\vec r}{dt}
+\qquad\qquad
+\vec a=\frac{d\vec v}{dt}
+$$ {#eq-velocidade-vetorial}
+:::
+
+Como os versores são fixos, derivar um vetor é derivar cada componente separadamente:
+
+$$
+\vec v=\frac{dx}{dt}\hat{\imath}+\frac{dy}{dt}\hat{\jmath}
+\qquad\qquad
+\vec a=\frac{dv_x}{dt}\hat{\imath}+\frac{dv_y}{dt}\hat{\jmath}.
+$$
+
+::: {#exm-trajetoria .nivel-2}
+Uma partícula tem vetor posição $\vec r(t)=2t\,\hat{\imath}+(8t-5t^2)\,\hat{\jmath}$, em unidades do SI. Determine a velocidade e a aceleração em $t=0{,}5$ s.
+
+*Resolução.* Pela regra do tombo, aplicada a cada componente:
+
+$$
+\vec v(t)=2\,\hat{\imath}+(8-10t)\,\hat{\jmath}
+\qquad\qquad
+\vec a(t)=-10\,\hat{\jmath}.
+$$
+
+Em $t=0{,}5$ s:
+
+$$
+\vec v=2\hat{\imath}+3\hat{\jmath}
+\qquad\qquad
+|\vec v|=\sqrt{2^2+3^2}=\sqrt{13}\approx3{,}6\text{ m/s}.
+$$
+
+A aceleração é constante e aponta para baixo. A componente $x$ da velocidade não muda, e a componente $y$ varia como em um MRUV. Esse é, em essência, o movimento de um projétil, que estudaremos no próximo capítulo.
+:::
+
+::: tema
+Um pouco de história — a independência dos movimentos
+:::
+
+Em 1638, em seus *Discursos sobre duas novas ciências*, Galileu analisou o movimento de um projétil como a combinação de um avanço horizontal uniforme com uma queda acelerada, e concluiu que a trajetória resultante é uma parábola. Ele ainda não dispunha de vetores, mas a ideia central já estava lá: cada componente do movimento pode ser analisada separadamente.
+
+::: tema
+Composição de velocidades
+:::
+
+Lembra-se da moeda jogada dentro do vagão, no [Capítulo 1](cap01-cinematica.qmd)? Para quem está dentro, ela sobe e desce em linha reta. Para quem está fora, ela descreve uma parábola. Agora podemos dizer por quê. Se $A$ é a moeda, $B$ é o vagão e $C$ é o chão, a posição da moeda em relação ao chão é a soma de duas posições: $\vec r_{A/C}=\vec r_{A/B}+\vec r_{B/C}$. Derivando em relação ao tempo:
+
+::: {.eq .nivel-2 rotulo="Demonstrável"}
+$$
+\vec v_{A/C}=\vec v_{A/B}+\vec v_{B/C}
+$$ {#eq-composicao}
+:::
+
+A velocidade da moeda vista de fora tem a componente vertical do lançamento e a componente horizontal do trem. O mesmo vale para um barco em um rio ou para um avião ao vento.
+
+![Duas maneiras de atravessar um rio com correnteza](figuras/cap02/barco.png){#fig-barco width="75%" fig-alt="Duas maneiras de atravessar um rio com correnteza."}
+
+::: {#exm-barco .nivel-3}
+Um barco desenvolve $4$ m/s em relação à água, em um rio de $60$ m de largura cuja correnteza é de $3$ m/s. **(a)** Com a proa perpendicular à margem, determine a velocidade em relação à margem, o tempo de travessia e o quanto o barco é arrastado. **(b)** Para qual ângulo com a perpendicular à margem o barco deve apontar a proa para chegar exatamente ao ponto em frente? Quanto tempo leva essa travessia?
+
+*Resolução de (a).* A velocidade do barco e a da correnteza são perpendiculares (@fig-barco, I):
+
+$$
+v=\sqrt{4^2+3^2}=5\text{ m/s}.
+$$
+
+Só a componente perpendicular à margem faz o barco atravessar, logo:
+
+$$
+t=\frac{60}{4}=15\text{ s}
+\qquad\qquad
+x=3\cdot15=45\text{ m}.
+$$
+
+*Resolução de (b).* Agora, a componente de $\vec v_b$ ao longo do rio deve cancelar a correnteza (@fig-barco, II):
+
+$$
+4\operatorname{sen}\alpha=3
+\quad\Longrightarrow\quad
+\operatorname{sen}\alpha=0{,}75
+\quad\Longrightarrow\quad
+\alpha\approx48{,}6^\circ.
+$$
+
+A velocidade resultante é a componente restante, obtida por Pitágoras:
+
+$$
+v=\sqrt{4^2-3^2}=\sqrt7\approx2{,}65\text{ m/s}
+\qquad\qquad
+t=\frac{60}{\sqrt7}\approx22{,}7\text{ s}.
+$$
+
+Chegar ao ponto exato custou mais tempo: a correnteza não atrapalha a travessia em (a), só desvia o barco.
+:::
+
+::: tema
+Resumo do capítulo
+:::
+
+::: letlist
+1. Grandezas **vetoriais** precisam de **módulo**, **direção** e **sentido**, e se combinam pela regra de soma dos vetores.
+2. A **resultante** de dois vetores obedece a $R^2=a^2+b^2+2ab\cos\theta$ e fica sempre entre $|a-b|$ e $a+b$.
+3. A subtração de vetores descreve a variação de velocidade: um corpo pode ter aceleração mesmo com velocímetro constante, bastando mudar de direção.
+4. **Decompor** vetores em componentes transforma problemas geométricos em somas de números comuns. Os **versores** $\hat{\imath}$, $\hat{\jmath}$ e $\hat{k}$ são a notação dessa ideia.
+5. O **produto escalar** $\vec a\cdot\vec b=ab\cos\theta$ é um número, mede o quanto os vetores se alinham e aparece no **trabalho**.
+6. O **produto vetorial** $\vec a\times\vec b$ é um vetor perpendicular aos dois, com módulo $ab\operatorname{sen}\theta$. Depende da ordem dos fatores e aparece no **torque**.
+7. A velocidade é a derivada do vetor posição, é sempre **tangente à trajetória** e obedece à composição $\vec v_{A/C}=\vec v_{A/B}+\vec v_{B/C}$.
+:::
+
+## Exercícios resolvidos
+
+::: {#exm-aviao-vento .nivel-1}
+Um avião mantém o nariz apontado para o norte, a $300$ km/h em relação ao ar, sob um vento de $100$ km/h para o leste. Determine sua velocidade em relação ao solo e o desvio em relação ao norte.
+
+*Resolução.* As velocidades são perpendiculares:
+
+$$
+v=\sqrt{300^2+100^2}=\sqrt{100\,000}\approx316\text{ km/h}.
+$$
+
+Medindo o desvio a partir do norte, o cateto oposto é o vento:
+
+$$
+\tan\delta=\frac{100}{300}
+\quad\Longrightarrow\quad
+\delta\approx18{,}4^\circ.
+$$
+
+O avião segue, em relação ao solo, $18{,}4^\circ$ a leste do norte, embora seu nariz aponte para o norte.
+:::
+
+::: {#exm-lustre .nivel-2}
+Um lustre de $100$ N está em repouso, preso a dois cabos iguais que formam $30^\circ$ com o teto. Determine a tração em cada cabo.
+
+![Lustre em equilíbrio sustentado por dois cabos](figuras/cap02/lustre.png){#fig-lustre width="40%" fig-alt="Lustre em equilíbrio sustentado por dois cabos."}
+
+*Resolução.* Em equilíbrio, a resultante é nula, $\vec T_1+\vec T_2+\vec P=\vec 0$, e isso vale para cada componente. Na horizontal:
+
+$$
+T_1\cos30^\circ=T_2\cos30^\circ
+\quad\Longrightarrow\quad
+T_1=T_2=T.
+$$
+
+Na vertical:
+
+$$
+2T\operatorname{sen}30^\circ=P
+\quad\Longrightarrow\quad
+2T\cdot0{,}5=100
+\quad\Longrightarrow\quad
+T=100\text{ N}.
+$$
+
+Cada cabo suporta, sozinho, o peso inteiro do lustre. Quanto mais abertos os cabos, menor $\operatorname{sen}\theta$ e maior a tração, e é por isso que um varal muito esticado arrebenta com facilidade.
+:::
+
+::: {#exm-drone .nivel-2}
+Um drone faz três deslocamentos sucessivos, em metros: $\vec d_1=30\hat{\imath}+40\hat{\jmath}$, $\vec d_2=-10\hat{\imath}+20\hat{\jmath}$ e $\vec d_3=20\hat{k}$. Determine o deslocamento total e seu módulo.
+
+*Resolução.* Somando as componentes:
+
+$$
+\vec d=(30-10)\hat{\imath}+(40+20)\hat{\jmath}+20\hat{k}=20\hat{\imath}+60\hat{\jmath}+20\hat{k}.
+$$
+
+O módulo é:
+
+$$
+d=\sqrt{20^2+60^2+20^2}=\sqrt{4400}\approx66{,}3\text{ m}.
+$$
+:::
+
+::: {#exm-bloco-plano .nivel-1}
+Um bloco de $10$ kg está sobre um plano inclinado de $30^\circ$. Usando $g=10\text{ m/s}^2$, determine as componentes do peso paralela e perpendicular à rampa.
+
+*Resolução.* O peso é $P=mg=100$ N. Pela @eq-plano-inclinado:
+
+$$
+P_t=100\operatorname{sen}30^\circ=50\text{ N}
+\qquad\qquad
+P_n=100\cos30^\circ\approx86{,}6\text{ N}.
+$$
+
+Conferindo com Pitágoras: $\sqrt{50^2+86{,}6^2}\approx100$ N. $\checkmark$
+:::
+
+::: {#exm-area-triangulo .nivel-3}
+Determine a área do triângulo de vértices $A(1,0,0)$, $B(0,2,0)$ e $C(0,0,2)$.
+
+*Resolução.* Construímos dois lados a partir de $A$:
+
+$$
+\overrightarrow{AB}=-\hat{\imath}+2\hat{\jmath}
+\qquad\qquad
+\overrightarrow{AC}=-\hat{\imath}+2\hat{k}.
+$$
+
+Pela @eq-vetorial-componentes:
+
+$$
+\overrightarrow{AB}\times\overrightarrow{AC}=4\hat{\imath}+2\hat{\jmath}+2\hat{k}.
+$$
+
+O módulo desse vetor é a área do paralelogramo, e o triângulo é a metade dele:
+
+$$
+\text{Área}=\frac{1}{2}\sqrt{4^2+2^2+2^2}=\frac{\sqrt{24}}{2}=\sqrt6\approx2{,}45.
+$$
+:::
+
+## Exercícios propostos
+
+::: letlist
+1. Duas forças perpendiculares, de $5$ N e $12$ N, atuam sobre um corpo. Determine o módulo da resultante.
+2. Dois vetores de módulo $10$ formam entre si um ângulo de $60^\circ$. Determine o módulo da soma e o da diferença entre eles.
+3. Dois vetores têm módulos $7$ e $3$. Entre os valores $3$, $5$, $10$ e $12$, quais **não** podem ser o módulo da resultante? Justifique.
+4. Uma bola é lançada a $50$ m/s, formando $37^\circ$ com o solo. Usando $\operatorname{sen}37^\circ=0{,}6$ e $\cos37^\circ=0{,}8$, determine as componentes da velocidade.
+5. Um carro a $15$ m/s para o leste passa a andar, $3$ s depois, a $15$ m/s para o sul. Determine o módulo da variação da velocidade e o da aceleração média, e indique a direção e o sentido de $\Delta\vec v$.
+6. Para $\vec a=2\hat{\imath}-3\hat{\jmath}+\hat{k}$ e $\vec b=\hat{\imath}+\hat{\jmath}+2\hat{k}$, calcule $\vec a\cdot\vec b$, o ângulo entre eles e $\vec a\times\vec b$. Confira se o resultado do produto vetorial é perpendicular aos dois vetores.
+7. Uma caixa de $60$ kg está sobre uma rampa de $30^\circ$. Usando $g=10\text{ m/s}^2$, determine as componentes do peso paralela e perpendicular à rampa.
+8. Uma corda puxa um carrinho por $5$ m, com força de $200$ N, em um ângulo de $60^\circ$ com o deslocamento. Determine o trabalho da força. Quanto valeria o trabalho da força normal do chão? Justifique.
+9. Um nadador consegue nadar a $2$ m/s em relação à água, em um rio de $40$ m de largura e correnteza de $1{,}5$ m/s. Determine o tempo de travessia e o arraste se ele nadar perpendicularmente à margem. Em seguida, diga para qual ângulo deve orientar-se para chegar ao ponto em frente, e quanto tempo levará.
+10. (Desafio) Mostre, usando o produto escalar, que as diagonais de um losango são perpendiculares. Sugestão: se os lados são $\vec a$ e $\vec b$, com $a=b$, as diagonais são $\vec a+\vec b$ e $\vec a-\vec b$.
+:::

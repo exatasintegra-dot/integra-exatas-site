@@ -80,9 +80,17 @@ website:
     - title: "Física"
       contents:
         - fisica/index.qmd
-        - section: "Áreas"
+        - section: "Mecânica"
           contents:
             - fisica/mecanica/index.qmd
+            - text: "1 · Introdução à Cinemática"
+              href: fisica/mecanica/cap01-cinematica.qmd
+            - text: "2 · Vetores"
+              href: fisica/mecanica/cap02-vetores.qmd
+            - text: "3 · Lançamentos"
+              href: fisica/mecanica/cap03-lancamentos.qmd
+        - section: "Outras áreas"
+          contents:
             - fisica/termodinamica/index.qmd
             - fisica/eletromagnetismo/index.qmd
             - fisica/optica/index.qmd
