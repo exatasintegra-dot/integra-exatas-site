@@ -1,0 +1,50 @@
+---
+title: "Experimentos"
+subtitle: "Da ideia à investigação: uma área dedicada à prática científica."
+page-layout: full
+---
+
+```{=html}
+<div class="experiments-hero">
+  <div class="experiments-hero-copy">
+    <p class="chapter-label">APRENDER FAZENDO</p>
+    <h1>Investigue. Meça. Compreenda.</h1>
+    <p>Uma área para organizar roteiros experimentais de Física, relacionando observações, medidas e modelos teóricos. A estrutura está preparada para receber os materiais experimentais do Integra Exatas.</p>
+  </div>
+  <div class="experiments-hero-mark" aria-hidden="true">⚗</div>
+</div>
+```
+
+<div class="section-kicker">BIBLIOTECA EXPERIMENTAL</div>
+
+## Explore por área da Física
+
+A biblioteca experimental está organizada em quatro áreas. Cada uma terá sua própria página, e os roteiros poderão ser acrescentados individualmente quando os materiais forem integrados ao site.
+
+```{=html}
+<div class="experiment-grid">
+  <a class="experiment-card" href="mecanica/index.html">
+    <span class="experiment-number">01</span><span class="experiment-symbol">↗</span>
+    <h3>Mecânica</h3><p>Práticas relacionadas ao movimento, às forças, ao equilíbrio e à energia.</p><span class="experiment-link">Abrir categoria <b>↗</b></span>
+  </a>
+  <a class="experiment-card" href="termodinamica/index.html">
+    <span class="experiment-number">02</span><span class="experiment-symbol">◌</span>
+    <h3>Termodinâmica</h3><p>Experimentos sobre temperatura, calor e transformações térmicas.</p><span class="experiment-link">Abrir categoria <b>↗</b></span>
+  </a>
+  <a class="experiment-card" href="eletromagnetismo/index.html">
+    <span class="experiment-number">03</span><span class="experiment-symbol">ϟ</span>
+    <h3>Eletromagnetismo</h3><p>Práticas envolvendo eletricidade, circuitos e magnetismo.</p><span class="experiment-link">Abrir categoria <b>↗</b></span>
+  </a>
+  <a class="experiment-card" href="optica/index.html">
+    <span class="experiment-number">04</span><span class="experiment-symbol">◎</span>
+    <h3>Óptica</h3><p>Investigações sobre a luz, a formação de imagens e fenômenos ópticos.</p><span class="experiment-link">Abrir categoria <b>↗</b></span>
+  </a>
+</div>
+```
+
+```{=html}
+<div class="experiment-note">
+  <span class="experiment-note-mark">＋</span>
+  <div><strong>Uma biblioteca em construção</strong><p>Por enquanto, esta página organiza a navegação e a identidade visual. Os roteiros serão incorporados depois, a partir dos arquivos que você já preparou.</p></div>
+</div>
+```

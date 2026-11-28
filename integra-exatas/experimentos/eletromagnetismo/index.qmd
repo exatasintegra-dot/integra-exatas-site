@@ -1,0 +1,24 @@
+---
+title: "Eletromagnetismo"
+subtitle: "Experimentos de Física · Eletromagnetismo"
+---
+
+```{=html}
+<div class="category-intro">
+  <div class="category-symbol">ϟ</div>
+  <div><p class="chapter-label">CATEGORIA 03 / EXPERIMENTOS</p><h2>Experimentos de eletromagnetismo</h2><p>Eletricidade, circuitos e magnetismo. Esta página será o ponto de entrada para os roteiros desta área.</p></div>
+</div>
+```
+
+## Roteiros experimentais
+
+Esta categoria já está criada e pronta para receber os materiais. Os experimentos serão adicionados individualmente, mantendo uma página própria para cada roteiro.
+
+```{=html}
+<div class="empty-library">
+  <div class="empty-library-icon">＋</div>
+  <div><strong>Roteiros serão adicionados aqui</strong><p>O espaço está reservado para os arquivos experimentais correspondentes a esta área.</p></div>
+</div>
+```
+
+[← Voltar à biblioteca de Experimentos](../index.html)

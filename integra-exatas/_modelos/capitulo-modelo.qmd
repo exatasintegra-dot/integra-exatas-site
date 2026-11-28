@@ -1,0 +1,68 @@
+---
+title: "Título do Capítulo"
+number-offset: [4]
+---
+
+<!--
+  MODELO DE CAPÍTULO — copie este arquivo para a pasta da área
+  (ex.: matematica/algebra/cap04-funcoes.qmd) e troque os textos.
+
+  Esta pasta (_modelos) começa com "_", então o Quarto NÃO publica
+  nada daqui: é só um molde.
+
+  1. number-offset: [4]  → número do capítulo (seções saem 4.1, 4.2...).
+  2. Troque o número e o título também no cabeçalho em HTML abaixo.
+  3. Figuras: coloque os PNG em figuras/cap04/ dentro da pasta da área.
+  4. Para o capítulo aparecer no menu lateral, adicione-o no _quarto.yml.
+  5. Para aparecer como cartão na página da área, adicione um
+     <a class="chapter-card"> no index.qmd da área.
+
+  A pasta da área precisa ter um arquivo _metadata.yml igual ao de
+  matematica/algebra/ (é ele que liga o estilo de apostila e a
+  numeração). Em uma área nova, copie o _metadata.yml desta pasta.
+-->
+
+```{=html}
+<header class="capitulo-cabecalho">
+  <span class="capitulo-numero">4</span>
+  <span class="capitulo-rotulo">capítulo</span>
+  <h1 class="capitulo-titulo">Título do Capítulo</h1>
+</header>
+```
+
+::: abertura
+Texto de abertura do capítulo, com a história ou o contexto. A primeira letra sai automaticamente como capitular.
+:::
+
+## Primeira seção
+
+Texto corrido com matemática na linha, como $f(x)=2x+1$, e decimal com vírgula: $9{,}8$.
+
+::: tema
+Definição — nome do conceito
+:::
+
+::: {.eq .nivel-1 rotulo="Definição"}
+$$
+f(x)=ax+b
+$$ {#eq-funcao-afim}
+:::
+
+Citação da equação no mesmo capítulo: veja a @eq-funcao-afim.
+
+::: {#exm-primeiro .nivel-2}
+Enunciado do exemplo.
+
+*Resolução.* Passo a passo da resolução.
+:::
+
+::: letlist
+1. primeiro item da lista romana;
+2. segundo item da lista romana.
+:::
+
+![Legenda da figura](figuras/cap04/nome-da-figura.png){#fig-nome width="60%" fig-alt="Descrição da figura para leitores de tela."}
+
+## Exercícios resolvidos
+
+## Exercícios propostos

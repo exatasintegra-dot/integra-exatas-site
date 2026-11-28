@@ -1,0 +1,120 @@
+project:
+  type: website
+  output-dir: _site
+  resources:
+    - matematica/algebra/apostila-algebra.pdf
+
+website:
+  title: "Integra Exatas"
+  site-url: ""
+  favicon: recursos/logo-integra-exatas.png
+  navbar:
+    logo: recursos/logo-integra-exatas.png
+    logo-alt: "Logo Integra Exatas"
+    title: "INTEGRA EXATAS"
+    background: "#173B68"
+    foreground: "#FFFFFF"
+    left:
+      - text: "Início"
+        href: index.qmd
+      - text: "Matemática"
+        menu:
+          - text: "Álgebra"
+            href: matematica/algebra/index.qmd
+          - text: "Aritmética"
+            href: matematica/aritmetica/index.qmd
+          - text: "Geometria"
+            href: matematica/geometria/index.qmd
+      - text: "Física"
+        menu:
+          - text: "Visão geral"
+            href: fisica/index.qmd
+          - text: "Mecânica"
+            href: fisica/mecanica/index.qmd
+          - text: "Termodinâmica"
+            href: fisica/termodinamica/index.qmd
+          - text: "Eletromagnetismo"
+            href: fisica/eletromagnetismo/index.qmd
+          - text: "Óptica"
+            href: fisica/optica/index.qmd
+          - text: "Ondulatória"
+            href: fisica/ondulatoria/index.qmd
+          - text: "Física Moderna"
+            href: fisica/fisica-moderna/index.qmd
+      - text: "Química"
+        href: quimica/index.qmd
+      - text: "Experimentos"
+        menu:
+          - text: "Visão geral"
+            href: experimentos/index.qmd
+          - text: "Mecânica"
+            href: experimentos/mecanica/index.qmd
+          - text: "Termodinâmica"
+            href: experimentos/termodinamica/index.qmd
+          - text: "Eletromagnetismo"
+            href: experimentos/eletromagnetismo/index.qmd
+          - text: "Óptica"
+            href: experimentos/optica/index.qmd
+    search: true
+    page-navigation: true
+  sidebar:
+    - title: "Matemática"
+      style: "docked"
+      background: light
+      contents:
+        - section: "Álgebra"
+          contents:
+            - matematica/algebra/index.qmd
+            - text: "1 · Conjuntos Numéricos"
+              href: matematica/algebra/cap01-conjuntos.qmd
+            - text: "2 · Equações do 1º Grau"
+              href: matematica/algebra/cap02-equacoes-primeiro-grau.qmd
+            - text: "3 · Equações do 2º Grau"
+              href: matematica/algebra/cap03-equacoes-segundo-grau.qmd
+        - section: "Aritmética"
+          contents:
+            - matematica/aritmetica/index.qmd
+        - section: "Geometria"
+          contents:
+            - matematica/geometria/index.qmd
+    - title: "Física"
+      contents:
+        - fisica/index.qmd
+        - section: "Áreas"
+          contents:
+            - fisica/mecanica/index.qmd
+            - fisica/termodinamica/index.qmd
+            - fisica/eletromagnetismo/index.qmd
+            - fisica/optica/index.qmd
+            - fisica/ondulatoria/index.qmd
+            - fisica/fisica-moderna/index.qmd
+    - title: "Química"
+      contents:
+        - quimica/index.qmd
+    - title: "Experimentos"
+      contents:
+        - experimentos/index.qmd
+        - section: "Áreas experimentais"
+          contents:
+            - experimentos/mecanica/index.qmd
+            - experimentos/termodinamica/index.qmd
+            - experimentos/eletromagnetismo/index.qmd
+            - experimentos/optica/index.qmd
+
+format:
+  html:
+    theme:
+      - cosmo
+      - custom.scss
+      - estilo/apostila.scss
+    css: estilo/fontes.css
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    smooth-scroll: true
+    code-copy: true
+    math: mathjax
+    lang: pt-BR
+
+execute:
+  freeze: auto
