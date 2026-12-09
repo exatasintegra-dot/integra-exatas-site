@@ -683,12 +683,10 @@ Resumo do capítulo
 
 ## Simulação interativa {.unnumbered}
 
-::: {.simulacao}
 ```{=html}
-<iframe class="simulacao-quadro" src="../../interativos/cinematica.html" loading="lazy" title="Simulação: Da velocidade média à instantânea"></iframe>
-<p class="simulacao-rodape"><span>Roda no seu navegador, sem instalar nada. A primeira abertura leva alguns segundos.</span> <a href="../../interativos/cinematica.html" target="_blank" rel="noopener">Abrir em tela cheia ↗</a></p>
+<div class="sim" data-sim="cinematica"></div>
+<script src="../../simuladores/sim.js" defer></script>
 ```
-:::
 
 ## Exercícios resolvidos
 

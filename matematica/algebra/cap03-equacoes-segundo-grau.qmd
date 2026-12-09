@@ -696,12 +696,10 @@ Resumo do capítulo
 
 ## Simulação interativa {.unnumbered}
 
-::: {.simulacao}
 ```{=html}
-<iframe class="simulacao-quadro" src="../../interativos/eq2grau.html" loading="lazy" title="Simulação: A parábola y=ax^2+bx+c"></iframe>
-<p class="simulacao-rodape"><span>Roda no seu navegador, sem instalar nada. A primeira abertura leva alguns segundos.</span> <a href="../../interativos/eq2grau.html" target="_blank" rel="noopener">Abrir em tela cheia ↗</a></p>
+<div class="sim" data-sim="eq2grau"></div>
+<script src="../../simuladores/sim.js" defer></script>
 ```
-:::
 
 ## Exercícios resolvidos
 

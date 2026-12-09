@@ -439,3 +439,101 @@ main.content {
   .experiment-grid:has(> :only-child) { grid-template-columns: minmax(0, 26rem); }
   .experiment-grid:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+// =====================================================================
+// Página inicial (proposta de 2026-12): projeto de extensão UFSCar/ProEx
+// =====================================================================
+.ini { max-width: 1180px; margin: 0 auto; padding: 0 0 3rem; }
+.ini-faixa {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .8rem 1.5rem;
+  padding: .8rem 1.1rem; margin: .4rem 0 1.4rem; border: 1px solid #e1e7ee; border-radius: .8rem; background: #fff;
+  font-size: .9rem; color: #4b5b6c;
+}
+.ini-faixa b { color: #173b68; }
+.ini-faixa-logos { display: flex; gap: .7rem; align-items: center; }
+.ini-faixa-logos img { height: 38px; width: auto; }
+.ini-logo-vaga {
+  display: inline-grid; place-items: center; min-width: 92px; height: 38px; padding: 0 .7rem; border: 1.5px dashed #b6c1cd;
+  border-radius: .45rem; color: #8a96a3; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+}
+.ini-logo-vaga.grande { min-width: 170px; height: 90px; }
+
+.ini-hero {
+  display: grid; grid-template-columns: 1.15fr .85fr; gap: 2rem; align-items: center; position: relative; overflow: hidden;
+  padding: clamp(2rem, 4.5vw, 3.6rem); border-radius: 1.4rem; color: #fff;
+  background: radial-gradient(circle at 85% 15%, rgba(255,181,187,.18), transparent 40%), linear-gradient(135deg, #173b68 0%, #10294a 100%);
+  box-shadow: 0 24px 50px rgba(16,41,74,.22);
+}
+.ini-sobretitulo { margin: 0 0 .9rem; color: #ffb5bb !important; font-size: .78rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+.ini-hero h1 { margin: 0; color: #fff; font-size: clamp(2.3rem, 4.8vw, 4.1rem); line-height: 1.05; font-weight: 800; letter-spacing: -.02em; }
+.ini-hero h1 span { color: #ffb5bb; }
+.ini-lead { margin: 1.2rem 0 1.6rem; max-width: 36rem; color: #dce6f2 !important; font-size: 1.08rem; line-height: 1.75; }
+.ini-acoes { display: flex; flex-wrap: wrap; gap: .7rem; }
+.ini-btn {
+  display: inline-flex; align-items: center; gap: .6rem; padding: .8rem 1.3rem; border-radius: 2rem; background: #b52c3a;
+  color: #fff !important; font-weight: 750; text-decoration: none !important; transition: transform .15s ease, background .15s ease;
+}
+.ini-btn:hover { transform: translateY(-2px); background: #c93a49; }
+.ini-btn-claro { background: transparent; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.65); }
+.ini-btn-claro:hover { background: rgba(255,255,255,.12); }
+.ini-hero-arte svg { width: 100%; height: auto; display: block; }
+
+.ini-numeros {
+  display: grid; grid-template-columns: repeat(4, 1fr); margin: -1.6rem 2rem 3rem; position: relative; z-index: 2;
+  background: #fff; border-radius: 1rem; border: 1px solid #e1e7ee; box-shadow: 0 14px 30px rgba(19,45,74,.08);
+}
+.ini-numeros div { padding: 1.1rem 1.2rem; border-right: 1px solid #edf0f4; }
+.ini-numeros div:last-child { border-right: 0; }
+.ini-numeros b { display: block; font-size: 1.9rem; line-height: 1.1; color: #173b68; font-weight: 800; }
+.ini-numeros span { color: #5d6d7e; font-size: .88rem; }
+
+.ini-kicker { margin: 0 0 .3rem; color: #b52c3a !important; font-size: .74rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+.ini-h2 { margin: 0 0 1.4rem; color: #173b68; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; border: 0 !important; padding: 0 !important; }
+
+.ini-areas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+.ini-area {
+  position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: 250px; padding: 1.5rem;
+  border-radius: 1rem; background: #fff; border: 1px solid #e1e7ee; color: inherit !important; text-decoration: none !important;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.ini-area:hover { transform: translateY(-5px); box-shadow: 0 18px 36px rgba(19,45,74,.12); border-color: #c8d3df; }
+.ini-area-simbolo { position: absolute; right: -.4rem; top: -1.6rem; font-size: 8rem; line-height: 1; color: #173b68; opacity: .06; }
+.ini-area-num { color: #b52c3a; font-weight: 800; font-size: .8rem; letter-spacing: .14em; }
+.ini-area h3 { margin: .5rem 0 .5rem; color: #173b68; font-size: 1.45rem; font-weight: 800; }
+.ini-area p { color: #526174; line-height: 1.65; margin: 0; }
+.ini-area-ir { margin-top: auto; padding-top: 1rem; color: #173b68; font-weight: 750; }
+.ini-area:hover .ini-area-ir b { color: #b52c3a; }
+
+.ini-recursos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; margin: 2.6rem 0 3rem; }
+.ini-recurso { padding: 1.3rem 1.4rem; border-radius: 1rem; background: #f4f7fa; }
+.ini-recurso-icone { display: inline-grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: .6rem; background: #173b68; color: #fff; font-size: 1.2rem; }
+.ini-recurso h3 { margin: .8rem 0 .4rem; font-size: 1.12rem; color: #173b68; font-weight: 750; }
+.ini-recurso p { margin: 0; color: #526174; line-height: 1.6; font-size: .96rem; }
+
+.ini-sobre {
+  display: grid; grid-template-columns: 1.4fr .6fr; gap: 2rem; align-items: center; padding: 2rem 2.2rem;
+  border-radius: 1.2rem; border: 1px solid #e1e7ee; background: #fff; border-left: 5px solid #b52c3a;
+}
+.ini-sobre p { color: #3f4f60; line-height: 1.75; }
+.ini-pendente { color: #b52c3a !important; font-style: italic; font-size: .92rem; }
+.ini-sobre-logos { display: grid; gap: .9rem; justify-items: center; }
+.ini-sobre-logos img { max-width: 190px; height: auto; }
+
+@media (max-width: 900px) {
+  .ini-hero { grid-template-columns: 1fr; }
+  .ini-hero-arte { max-width: 380px; }
+  .ini-numeros { grid-template-columns: repeat(2, 1fr); margin: -1.2rem .8rem 2.4rem; }
+  .ini-numeros div:nth-child(2) { border-right: 0; }
+  .ini-numeros div:nth-child(-n+2) { border-bottom: 1px solid #edf0f4; }
+  .ini-areas, .ini-recursos, .ini-sobre { grid-template-columns: 1fr; }
+  .ini-sobre-logos { grid-template-columns: 1fr 1fr; }
+}
+.ini .ini-h2 { margin-top: 0 !important; }
+.ini .ini-h2::before, .ini .ini-h2::after { display: none !important; content: none !important; }
+.ini .ini-kicker { margin-top: 0 !important; }
+.pagina-inicial #title-block-header { display: none; }
+@media (max-width: 900px) {
+  .ini-sobre { padding: 1.4rem 1.2rem; }
+  .ini-sobre > * { min-width: 0; }
+  .ini-logo-vaga.grande { min-width: 0; width: 100%; height: 70px; }
+}

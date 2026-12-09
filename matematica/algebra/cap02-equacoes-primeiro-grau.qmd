@@ -868,12 +868,10 @@ Resumo do capítulo
 
 ## Simulação interativa {.unnumbered}
 
-::: {.simulacao}
 ```{=html}
-<iframe class="simulacao-quadro" src="../../interativos/eq1grau.html" loading="lazy" title="Simulação: Resolvendo ax+b=c"></iframe>
-<p class="simulacao-rodape"><span>Roda no seu navegador, sem instalar nada. A primeira abertura leva alguns segundos.</span> <a href="../../interativos/eq1grau.html" target="_blank" rel="noopener">Abrir em tela cheia ↗</a></p>
+<div class="sim" data-sim="eq1grau"></div>
+<script src="../../simuladores/sim.js" defer></script>
 ```
-:::
 
 ## Exercícios resolvidos
 

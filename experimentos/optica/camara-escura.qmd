@@ -219,12 +219,10 @@ Se a imagem estiver fraca demais, escureça mais a sala e confira se não há fr
 
 ## Simulação interativa
 
-::: {.simulacao}
 ```{=html}
-<iframe class="simulacao-quadro" src="../../interativos/camara.html" loading="lazy" title="Simulação: Câmara escura: semelhança de triângulos"></iframe>
-<p class="simulacao-rodape"><span>Roda no seu navegador, sem instalar nada. A primeira abertura leva alguns segundos.</span> <a href="../../interativos/camara.html" target="_blank" rel="noopener">Abrir em tela cheia ↗</a></p>
+<div class="sim" data-sim="camara"></div>
+<script src="../../simuladores/sim.js" defer></script>
 ```
-:::
 
 ## Aula 4 — Análise dos dados e discussão
 

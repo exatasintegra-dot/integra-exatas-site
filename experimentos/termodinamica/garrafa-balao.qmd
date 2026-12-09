@@ -235,12 +235,10 @@ Se o balão crescer muito menos do que o previsto, verifique se ele está bem pr
 
 ## Simulação interativa
 
-::: {.simulacao}
 ```{=html}
-<iframe class="simulacao-quadro" src="../../interativos/gas.html" loading="lazy" title="Simulação: Garrafa e balão: lei de Charles e Gay-Lussac"></iframe>
-<p class="simulacao-rodape"><span>Roda no seu navegador, sem instalar nada. A primeira abertura leva alguns segundos.</span> <a href="../../interativos/gas.html" target="_blank" rel="noopener">Abrir em tela cheia ↗</a></p>
+<div class="sim" data-sim="gas"></div>
+<script src="../../simuladores/sim.js" defer></script>
 ```
-:::
 
 ## Aula 4 — Análise dos dados e discussão
 

@@ -6,7 +6,7 @@ project:
     - "matematica/**/*.pdf"
     - "fisica/**/*.pdf"
     - "experimentos/**/*.pdf"
-    - "interativos/*.html"
+    - "simuladores/*.js"
 
 website:
   title: "Integra Exatas"
@@ -129,7 +129,6 @@ format:
       - custom.scss
       - estilo/apostila.scss
     css: estilo/fontes.css
-    include-after-body: estilo/simulacoes.html
     toc: true
     toc-depth: 3
     number-sections: false

@@ -274,12 +274,10 @@ Conferir que a fita segura bem o fio antes de soltar massas pesadas. Os estudant
 
 ## Simulação interativa
 
-::: {.simulacao}
 ```{=html}
-<iframe class="simulacao-quadro" src="../../interativos/pendulo.html" loading="lazy" title="Simulação: Pêndulo: previsão e medida de g"></iframe>
-<p class="simulacao-rodape"><span>Roda no seu navegador, sem instalar nada. A primeira abertura leva alguns segundos.</span> <a href="../../interativos/pendulo.html" target="_blank" rel="noopener">Abrir em tela cheia ↗</a></p>
+<div class="sim" data-sim="pendulo"></div>
+<script src="../../simuladores/sim.js" defer></script>
 ```
-:::
 
 ## Aula 4 — Análise dos dados e discussão
 

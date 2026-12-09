@@ -623,12 +623,10 @@ Da pedrinha do pastor ao infinito de Cantor, cada etapa dessa história nasceu d
 
 ## Simulação interativa {.unnumbered}
 
-::: {.simulacao}
 ```{=html}
-<iframe class="simulacao-quadro" src="../../interativos/conjuntos.html" loading="lazy" title="Simulação: Conjuntos numéricos e intervalos"></iframe>
-<p class="simulacao-rodape"><span>Roda no seu navegador, sem instalar nada. A primeira abertura leva alguns segundos.</span> <a href="../../interativos/conjuntos.html" target="_blank" rel="noopener">Abrir em tela cheia ↗</a></p>
+<div class="sim" data-sim="conjuntos"></div>
+<script src="../../simuladores/sim.js" defer></script>
 ```
-:::
 
 ## Exercícios resolvidos
 

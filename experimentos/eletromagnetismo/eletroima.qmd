@@ -213,12 +213,10 @@ Com o eletroímã ligado, aproximar a bússola da ponta do prego e identificar s
 
 ## Simulação interativa
 
-::: {.simulacao}
 ```{=html}
-<iframe class="simulacao-quadro" src="../../interativos/eletroima.html" loading="lazy" title="Simulação: Eletroímã: campo e número de voltas"></iframe>
-<p class="simulacao-rodape"><span>Roda no seu navegador, sem instalar nada. A primeira abertura leva alguns segundos.</span> <a href="../../interativos/eletroima.html" target="_blank" rel="noopener">Abrir em tela cheia ↗</a></p>
+<div class="sim" data-sim="eletroima"></div>
+<script src="../../simuladores/sim.js" defer></script>
 ```
-:::
 
 ## Aula 4 — Análise dos dados e discussão
 

@@ -1,68 +1,134 @@
 ---
 title: "Integra Exatas"
 page-layout: full
+title-block-style: none
+body-classes: pagina-inicial
 ---
 
 ```{=html}
-<div class="hero-ie">
-  <div class="hero-copy">
-    <p class="eyebrow">UMA PLATAFORMA DO INTEGRA EXATAS</p>
-    <h1>Entenda o mundo.<br><span>Uma ideia de cada vez.</span></h1>
-    <p class="hero-lead">
-      Conteúdo didático, explicações cuidadosas e matemática escrita com
-      precisão — da primeira definição às ideias mais avançadas.
+<div class="ini">
+
+<!-- Faixa institucional: troque os quadros pelas logos quando chegarem
+     (recursos/logo-ufscar.png e recursos/logo-proex.png) -->
+<div class="ini-faixa">
+  <span class="ini-faixa-texto">Projeto de extensão · <b>Universidade Federal de São Carlos</b> · Campus Araras</span>
+  <span class="ini-faixa-logos">
+    <span class="ini-logo-vaga">UFSCar</span>
+    <span class="ini-logo-vaga">ProEx</span>
+  </span>
+</div>
+
+<section class="ini-hero">
+  <div class="ini-hero-texto">
+    <p class="ini-sobretitulo">Matemática · Física · Experimentos</p>
+    <h1>Ciência exata,<br><span>escrita com cuidado.</span></h1>
+    <p class="ini-lead">
+      Apostilas abertas, simulações interativas e roteiros de experimentos com material
+      acessível, feitos para estudantes da educação básica e para os professores que
+      levam esses conteúdos à sala de aula.
     </p>
-    <a class="btn-ie" href="matematica/algebra/cap01-conjuntos.html">
-      Começar a estudar <span aria-hidden="true">↗</span>
-    </a>
+    <div class="ini-acoes">
+      <a class="ini-btn" href="matematica/algebra/cap01-conjuntos.html">Começar a estudar <span aria-hidden="true">→</span></a>
+      <a class="ini-btn ini-btn-claro" href="experimentos/index.html">Ver os experimentos</a>
+    </div>
   </div>
 
-  <div class="hero-mark">
-    <img
-      src="recursos/logo-integra-exatas.png"
-      class="hero-logo"
-      alt="Logo Integra Exatas"
-    />
-    <div class="orbit orbit-one"></div>
-    <div class="orbit orbit-two"></div>
+  <div class="ini-hero-arte" aria-hidden="true">
+    <svg viewBox="0 0 420 320">
+      <defs>
+        <pattern id="iniGrade" width="30" height="30" patternUnits="userSpaceOnUse">
+          <path d="M30 0H0V30" fill="none" stroke="rgba(255,255,255,.08)"/>
+        </pattern>
+      </defs>
+      <rect width="420" height="320" fill="url(#iniGrade)"/>
+      <line x1="20" y1="290" x2="405" y2="290" stroke="rgba(255,255,255,.45)" stroke-width="1.5"/>
+      <line x1="30" y1="300" x2="30" y2="20" stroke="rgba(255,255,255,.45)" stroke-width="1.5"/>
+      <path id="iniT1" d="M30 290 Q 177 35 324 290" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-dasharray="6 6"/>
+      <path id="iniT2" d="M30 290 Q 200 120 370 290" fill="none" stroke="#ffb5bb" stroke-width="3"/>
+      <path id="iniT3" d="M30 290 Q 177 205 324 290" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-dasharray="6 6"/>
+      <circle r="9" fill="#ffffff">
+        <animateMotion dur="3.2s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear">
+          <mpath href="#iniT2"/>
+        </animateMotion>
+      </circle>
+      <text x="400" y="52" text-anchor="end" fill="#ffffff" font-size="17" font-style="italic" font-family="Georgia, serif">y = x tg θ − gx²/(2v₀²cos²θ)</text>
+      <text x="118" y="150" fill="rgba(255,255,255,.75)" font-size="15" font-family="Georgia, serif">θ = 60°</text>
+      <text x="300" y="196" fill="#ffb5bb" font-size="15" font-family="Georgia, serif">θ = 45°</text>
+      <text x="230" y="266" fill="rgba(255,255,255,.75)" font-size="15" font-family="Georgia, serif">θ = 30°</text>
+    </svg>
   </div>
+</section>
+
+<div class="ini-numeros">
+  <div><b>6</b><span>capítulos de apostila</span></div>
+  <div><b>4</b><span>roteiros de experimentos</span></div>
+  <div><b>10</b><span>simulações interativas</span></div>
+  <div><b>PDF</b><span>de cada capítulo, para imprimir</span></div>
 </div>
 
-<div class="section-kicker">EXPLORE POR ÁREA</div>
+<p class="ini-kicker">Explore por área</p>
+<h2 class="ini-h2">Três caminhos para compreender</h2>
 
-<h2 class="home-section-title">Três caminhos para compreender</h2>
-
-<div class="area-grid">
-  <a class="area-card area-math" href="matematica/algebra/cap01-conjuntos.html">
-    <span class="card-index">01 / MATEMÁTICA</span>
-    <span class="area-symbol">∑</span>
+<div class="ini-areas">
+  <a class="ini-area" href="matematica/algebra/index.html">
+    <span class="ini-area-simbolo">∑</span>
+    <span class="ini-area-num">01</span>
     <h3>Matemática</h3>
-    <p>Dos números e operações à álgebra, geometria e muito além.</p>
-    <span class="card-link">Explorar conteúdos <b>↗</b></span>
+    <p>Conjuntos numéricos, equações do 1º e do 2º grau e o que vem depois, sempre da ideia à demonstração.</p>
+    <span class="ini-area-ir">Explorar <b>→</b></span>
   </a>
-
-  <a class="area-card area-physics" href="fisica/index.html">
-    <span class="card-index">02 / FÍSICA</span>
-    <span class="area-symbol">⟲</span>
+  <a class="ini-area" href="fisica/index.html">
+    <span class="ini-area-simbolo">⟲</span>
+    <span class="ini-area-num">02</span>
     <h3>Física</h3>
-    <p>Leis, modelos e experiências para compreender os fenômenos naturais.</p>
-    <span class="card-link">Conhecer as áreas <b>↗</b></span>
+    <p>Cinemática, vetores e lançamentos, com a história de cada ideia e exemplos resolvidos em três níveis.</p>
+    <span class="ini-area-ir">Explorar <b>→</b></span>
   </a>
-
-  <a class="area-card area-experiments" href="experimentos/index.html">
-    <span class="card-index">03 / EXPERIMENTOS</span>
-    <span class="area-symbol">⚗</span>
+  <a class="ini-area" href="experimentos/index.html">
+    <span class="ini-area-simbolo">⚗</span>
+    <span class="ini-area-num">03</span>
     <h3>Experimentos</h3>
-    <p>Investigações práticas para conectar observações, medidas e conceitos científicos.</p>
-    <span class="card-link">Explorar experimentos <b>↗</b></span>
+    <p>Pêndulo, garrafa e balão, eletroímã e câmara escura: quatro aulas por roteiro, com previsão, medida e análise.</p>
+    <span class="ini-area-ir">Explorar <b>→</b></span>
   </a>
 </div>
 
-<div class="bottom-note">
-  <span class="bottom-rule"></span>
-  <p>
-    <strong>Aprender é construir conexões.</strong>
-    Cada capítulo é uma etapa independente, feita para você estudar no seu ritmo.
-  </p>
+<div class="ini-recursos">
+  <div class="ini-recurso">
+    <span class="ini-recurso-icone">¶</span>
+    <h3>Texto completo</h3>
+    <p>Cada capítulo traz teoria, exemplos resolvidos e exercícios propostos, no site e em PDF para impressão.</p>
+  </div>
+  <div class="ini-recurso">
+    <span class="ini-recurso-icone">◐</span>
+    <h3>Simulações</h3>
+    <p>Mexa nos parâmetros e veja a física e a matemática responderem na hora, direto no navegador.</p>
+  </div>
+  <div class="ini-recurso">
+    <span class="ini-recurso-icone">⌁</span>
+    <h3>Para a sala de aula</h3>
+    <p>Os roteiros vêm organizados em aulas, com dicas ao professor, cuidados de segurança e materiais baratos.</p>
+  </div>
+</div>
+
+<!-- Sobre o projeto: revise o texto e preencha a equipe -->
+<section class="ini-sobre">
+  <div>
+    <p class="ini-kicker">Sobre o projeto</p>
+    <h2 class="ini-h2">Universidade e escola pública, juntas</h2>
+    <p>
+      O <b>Integra Exatas</b> é um projeto de extensão da Universidade Federal de São Carlos,
+      Campus Araras, com apoio da Pró-Reitoria de Extensão (ProEx). Licenciandos e professores
+      produzem materiais didáticos de Matemática e Física e os disponibilizam gratuitamente,
+      para que estudantes e professores da rede pública possam usá-los, imprimi-los e adaptá-los.
+    </p>
+    <p class="ini-pendente">[Coordenação, equipe e edital/ano do projeto: a preencher]</p>
+  </div>
+  <div class="ini-sobre-logos">
+    <span class="ini-logo-vaga grande">Logo UFSCar</span>
+    <span class="ini-logo-vaga grande">Logo ProEx</span>
+  </div>
+</section>
+
 </div>
 ```

@@ -160,17 +160,74 @@ body.apostila #quarto-content figcaption { color: var(--linha) !important; font-
 }
 @media (max-width: 900px) { .chapter-cards { grid-template-columns: 1fr; } }
 
-// ---- Simulações interativas (marimo) ------------------------------------------------
-.simulacao {
-  margin: 1.2rem 0 2.2rem; border: 1px solid #dfe5ec; border-top: 3px solid #173b68;
-  border-radius: .75rem; background: #fff; overflow: hidden; box-shadow: 0 10px 26px rgba(23,59,104,.07);
+// ---- Simulações interativas (JavaScript puro, simuladores/sim.js) --------------------
+.sim {
+  margin: 1.2rem 0 2.4rem; padding: 1.3rem 1.4rem 1.1rem; border: 1px solid #dfe5ec; border-top: 3px solid #173b68;
+  border-radius: .8rem; background: #fff; box-shadow: 0 10px 26px rgba(23,59,104,.07);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: .97rem; line-height: 1.55; color: #22303f;
+  min-height: 12rem;
 }
-.simulacao-quadro { display: block; width: 100%; height: 900px; border: 0; background: #fff; transition: height .2s ease; }
-#quarto-content .simulacao-rodape {
-  display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1rem; margin: 0 !important;
-  padding: .6rem 1.2rem; font-size: .85rem !important; color: #59697a; background: #f6f8fb; border-top: 1px solid #e6ebf1;
+.sim:empty::before { content: "Carregando simulação…"; color: #8a96a3; }
+body #quarto-content main.content .sim p, body #quarto-content main.content .sim li { font-family: inherit; font-size: inherit; line-height: 1.55; margin: 0 0 .55rem; hyphens: manual; color: inherit; }
+.sim .sim-titulo { font-weight: 750; font-size: 1.12rem; color: #173b68; margin-bottom: .35rem; }
+.sim .sim-titulo.sim-sub { margin-top: 1.6rem; padding-top: 1.1rem; border-top: 1px solid #e6ebf1; }
+body #quarto-content main.content .sim .sim-intro { color: #4d5d6e; margin-bottom: .9rem; }
+.sim .sim-controles {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: .75rem 1.4rem;
+  padding: .9rem 1rem; background: #f5f7fa; border-radius: .6rem; margin-bottom: .9rem; align-items: end;
 }
-#quarto-content .simulacao-rodape a { color: #b52c3a !important; font-weight: 700 !important; text-decoration: none; }
+.sim .sim-controles.uma { grid-template-columns: 1fr; }
+.sim label { display: flex; flex-direction: column; gap: .3rem; margin: 0; font-size: .9rem; }
+.sim .sim-rotulo { display: flex; justify-content: space-between; gap: .5rem; color: #3b4a5a; }
+.sim .sim-valor { color: #b52c3a; font-variant-numeric: tabular-nums; }
+.sim input[type=range] { width: 100%; accent-color: #173b68; margin: 0; }
+.sim select, .sim input[type=number], .sim textarea {
+  font: inherit; padding: .4rem .55rem; border: 1px solid #c9d3de; border-radius: .45rem; background: #fff; color: #22303f; width: 100%;
+}
+.sim textarea { font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; font-size: .92rem; resize: vertical; }
+.sim .sim-chave { flex-direction: row; align-items: center; gap: .55rem; cursor: pointer; }
+.sim .sim-chave input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.sim .sim-trilho { width: 2.3rem; height: 1.3rem; border-radius: 1rem; background: #c4ced9; position: relative; flex: none; transition: background .15s; }
+.sim .sim-trilho::after { content: ""; position: absolute; top: .15rem; left: .15rem; width: 1rem; height: 1rem; border-radius: 50%; background: #fff; transition: transform .15s; }
+.sim .sim-chave input:checked + .sim-trilho { background: #173b68; }
+.sim .sim-chave input:checked + .sim-trilho::after { transform: translateX(1rem); }
+.sim .sim-chave input:focus-visible + .sim-trilho { outline: 2px solid #b52c3a; outline-offset: 2px; }
+.sim .sim-botoes { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; grid-column: 1 / -1; }
+.sim .sim-rotulo-curto { font-size: .9rem; color: #3b4a5a; margin-right: .3rem; }
+.sim .sim-botoes button, .sim .sim-acao {
+  font: inherit; font-size: .9rem; padding: .38rem .85rem; border-radius: 2rem; border: 1.5px solid #173b68; background: #fff; color: #173b68; cursor: pointer;
+}
+.sim .sim-botoes button.ativo, .sim .sim-acao { background: #173b68; color: #fff; }
+.sim .sim-acao { justify-self: start; font-weight: 650; }
+.sim .sim-acao:hover { background: #b52c3a; border-color: #b52c3a; }
+.sim .sim-figuras { display: grid; gap: .8rem; }
+.sim .sim-figuras.duas { grid-template-columns: 1fr 1fr; }
+.sim .sim-lado { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.2rem; align-items: start; }
+.sim .sim-lado.pend { grid-template-columns: minmax(0, .55fr) minmax(0, 1.45fr); align-items: center; }
+.sim .sim-fig { min-width: 0; }
+.sim .sim-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sim .sim-grade { stroke: #e9edf2; stroke-width: 1; }
+.sim .sim-eixo { stroke: #7d8b99; stroke-width: 1.2; }
+.sim .sim-moldura { fill: none; stroke: #d5dce4; }
+.sim .sim-tick { font-size: 12px; fill: #7a8896; font-family: inherit; }
+.sim .sim-rotulo-eixo { font-size: 13px; fill: #4d5d6e; font-style: italic; font-family: inherit; }
+.sim .sim-anot, .sim .sim-leg { font-family: inherit; }
+.sim .sim-leg { font-size: 13px; fill: #22303f; }
+.sim .sim-saida { margin-top: .7rem; font-variant-numeric: tabular-nums; }
+.sim .sim-saida b { color: #173b68; }
+.sim .sim-mat { font-family: "Cardo", Georgia, serif; font-size: 1.08em; }
+.sim .sim-tabela { border-collapse: collapse; margin: .2rem 0 .8rem; font-size: .92rem; width: auto; }
+.sim .sim-tabela thead, .sim .sim-tabela thead tr, .sim .sim-tabela th { background: transparent !important; }
+.sim .sim-tabela tbody tr { background: transparent !important; }
+.sim .sim-tabela th { text-align: left; color: #4d5d6e; font-weight: 650; border-bottom: 1.5px solid #c9d3de; padding: .35rem .8rem .35rem 0; }
+.sim .sim-tabela td { padding: .32rem .8rem .32rem 0; border-bottom: 1px solid #edf0f4; }
+.sim .sim-aviso { padding: .7rem .9rem; border-radius: .5rem; background: #fdf6e7; border-left: 4px solid #c8962e; margin: .4rem 0; }
+@media (max-width: 760px) {
+  .sim { padding: 1rem .8rem; }
+  .sim .sim-figuras.duas, .sim .sim-lado, .sim .sim-lado.pend { grid-template-columns: 1fr; }
+  .sim .sim-lado.pend .anima { max-width: 180px; margin: 0 auto; }
+  .sim .sim-tick { font-size: 15px; } .sim .sim-leg { font-size: 15px; }
+}
 
 // ---- Figura ainda não desenhada -------------------------------------------------
 .figura-em-preparacao {
@@ -181,4 +238,4 @@ body.apostila #quarto-content figcaption { color: var(--linha) !important; font-
 }
 .figura-em-preparacao .fep-icone { font-size: 1.6rem; line-height: 1; color: #8a96a3; }
 
-@media print { .simulacao, #quarto-content h2#simulação-interativa { display: none !important; } }
+@media print { .sim, #quarto-content h2#simulação-interativa { display: none !important; } }
