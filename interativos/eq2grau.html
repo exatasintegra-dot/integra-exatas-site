@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/favicon.ico" />
+    <!-- Preload is necessary because we show these images when we disconnect from the server,
+    but at that point we cannot load these images from the server -->
+    <link rel="preload" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/gradient-yHQUC_QB.png" as="image" />
+    <link rel="preload" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/noise-60BoTA8O.png" as="image" />
+    <!-- Preload the fonts -->
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/Lora-VariableFont_wght-CZceb_kH.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/PTSans-Regular-Bam3NpBI.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/PTSans-Bold-C_DwAp7Z.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/FiraMono-Regular-CEsLFVD9.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/FiraMono-Medium-D5MAsWEG.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/FiraMono-Bold-C6PDArdf.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="a marimo app" />
+    <link rel="apple-touch-icon" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/apple-touch-icon.png" />
+    <link rel="manifest" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/manifest.json" />
+
+    <style>body{--removed-body-scroll-bar-size:0px}</style>
+
+    <script data-marimo="true">
+      function __resizeIframe(obj) {
+        const scrollbarHeight = 20; // Max between windows, mac, and linux
+
+        function setHeight() {
+          // Guard against race condition where iframe isn't ready
+          if (!obj.contentWindow?.document?.documentElement) {
+            return;
+          }
+          const element = obj.contentWindow.document.documentElement;
+          // If there is no vertical scrollbar, we don't need to resize the iframe
+          if (element.scrollHeight === element.clientHeight) {
+            return;
+          }
+
+          // Create a new height that includes the scrollbar height if it's visible
+          const hasHorizontalScrollbar = element.scrollWidth > element.clientWidth;
+          const newHeight = element.scrollHeight + (hasHorizontalScrollbar ? scrollbarHeight : 0);
+
+          // Only update the height if it's different from the current height
+          if (obj.style.height !== `${newHeight}px`) {
+            obj.style.height = `${newHeight}px`;
+          }
+        }
+
+        // Resize the iframe to the height of the content and bottom scrollbar height
+        setHeight();
+
+        // Resize the iframe when the content changes
+        const resizeObserver = new ResizeObserver((_entries) => {
+          setHeight();
+        });
+        // Only observe if iframe content is ready
+        if (obj.contentWindow?.document?.body) {
+          resizeObserver.observe(obj.contentWindow.document.body);
+        }
+      }
+    </script>
+    <marimo-filename hidden>notebook.py</marimo-filename>
+    <!-- TODO(Trevor): Legacy, required by VS Code plugin. Remove when plugin is updated (see marimo/server/_templates/template.py) -->
+    <marimo-version data-version="0.26.1" hidden></marimo-version>
+    <marimo-user-config data-config="{&quot;display&quot;: {&quot;theme&quot;: &quot;light&quot;, &quot;code_editor_font_size&quot;: 14, &quot;cell_output&quot;: &quot;below&quot;, &quot;default_width&quot;: &quot;medium&quot;, &quot;dataframes&quot;: &quot;rich&quot;, &quot;default_table_page_size&quot;: 10, &quot;default_table_max_columns&quot;: 50, &quot;reference_highlighting&quot;: true, &quot;code_lens&quot;: true}, &quot;formatting&quot;: {&quot;line_length&quot;: 79, &quot;infer_types&quot;: &quot;off&quot;}, &quot;keymap&quot;: {&quot;preset&quot;: &quot;default&quot;, &quot;overrides&quot;: {}}, &quot;runtime&quot;: {&quot;auto_instantiate&quot;: false, &quot;auto_reload&quot;: &quot;off&quot;, &quot;reactive_tests&quot;: true, &quot;on_cell_change&quot;: &quot;autorun&quot;, &quot;watcher_on_save&quot;: &quot;lazy&quot;, &quot;output_max_bytes&quot;: 8000000, &quot;serve_cached_sessions_in_apps&quot;: false, &quot;std_stream_max_bytes&quot;: 1000000, &quot;pythonpath&quot;: [], &quot;default_sql_output&quot;: &quot;auto&quot;, &quot;default_auto_download&quot;: [], &quot;default_csv_encoding&quot;: &quot;utf-8&quot;, &quot;show_tracebacks&quot;: false, &quot;cache_cells&quot;: false, &quot;pin_modules&quot;: true}, &quot;save&quot;: {&quot;autosave&quot;: &quot;off&quot;, &quot;autosave_delay&quot;: 1000, &quot;format_on_save&quot;: false}, &quot;server&quot;: {&quot;host&quot;: &quot;127.0.0.1&quot;, &quot;port&quot;: null, &quot;proxy&quot;: null, &quot;base_url&quot;: &quot;&quot;, &quot;allow_origins&quot;: [], &quot;headless&quot;: false, &quot;watch&quot;: false, &quot;skew_protection&quot;: true, &quot;timeout&quot;: null, &quot;token_password&quot;: null, &quot;token_password_file&quot;: null, &quot;include_code&quot;: false, &quot;redirect_console_to_browser&quot;: false, &quot;skip_update_check&quot;: false, &quot;session_cookie_secure&quot;: false, &quot;session_cookie_partitioned&quot;: false, &quot;session_secret&quot;: null, &quot;browser&quot;: &quot;default&quot;, &quot;follow_symlink&quot;: false, &quot;disable_file_downloads&quot;: false}, &quot;package_management&quot;: {&quot;manager&quot;: &quot;pip&quot;}, &quot;language_servers&quot;: {&quot;pylsp&quot;: {&quot;enabled&quot;: false, &quot;enable_mypy&quot;: true, &quot;enable_ruff&quot;: true, &quot;enable_flake8&quot;: false, &quot;enable_pydocstyle&quot;: false, &quot;enable_pylint&quot;: false, &quot;enable_pyflakes&quot;: false}}, &quot;diagnostics&quot;: {&quot;sql_linter&quot;: true}, &quot;lint&quot;: {&quot;select&quot;: [], &quot;ignore&quot;: []}, &quot;experimental&quot;: {&quot;isolate_apps&quot;: false, &quot;debugger&quot;: false, &quot;line_timing&quot;: false, &quot;execution_type&quot;: &quot;relaxed&quot;}, &quot;snippets&quot;: {&quot;custom_paths&quot;: [], &quot;include_default_snippets&quot;: true}, &quot;datasources&quot;: {}, &quot;file_browser&quot;: null, &quot;sharing&quot;: null, &quot;venv&quot;: {&quot;path&quot;: null, &quot;writable&quot;: false}, &quot;cache&quot;: {&quot;verification&quot;: &quot;off&quot;, &quot;store&quot;: null, &quot;loader&quot;: &quot;lazy&quot;}, &quot;signing&quot;: {&quot;trusted_signers&quot;: {}, &quot;private_key_path&quot;: null}}" hidden></marimo-user-config>
+    <marimo-server-token data-token="unused" hidden></marimo-server-token>
+    <!-- /TODO -->
+    <title>Equação do 2º grau: a parábola · Integra Exatas</title>
+    <script type="module" crossorigin src="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/index-BS9OPV3Q.js"></script>
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/react-CaKr0epQ.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/react-dom-D1vpmnA3.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/compiler-runtime-9wvElW8N.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/isArrayLikeObject-DH7ctiDt.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/_baseSet-DAbS0RDv.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/objects-rLPlQ3X_.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/dist-COAsv3dY.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/jsx-runtime-lTuChwRC.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/fullscreen-1ZlO9MEQ.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/now-CtjbmM3c.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/clsx-DB0hHKMi.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/cn-BKfX5HOQ.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/useEvent-9NY2PKGK.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/menu-items-VvkswZPD.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/urls-Bmkau2Zk.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/uuid-BTvr7n5Y.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/config-CGU8CBNi.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/use-toast-B1oMBlNq.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/createLucideIcon-DrOsZ82w.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/check-DvDXCyTc.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/use-restore-focus-DoCpFgIj.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/circle-B6rWE--X.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/button-Cb9ETn9D.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/once-Cr6lHalz.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/numbers-DU2LW74J.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/input-3AN5uE3r.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/select-DIXNMrX4.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/toast-BDi22Oyo.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/tooltip-BXqG7rap.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/paths-Dy0H32lC.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/database-zap-Doxb5Eic.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/alert-dialog-Cl_n5y-X.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/requests-DCYXw25u.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/write-secret-modal-DbbX27NB.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/trash-2-D7BpN5uv.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/preload-helper-CRzLMJPS.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/purify.es-BXhPiKO5.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/errors-B5n99Weg.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/cjs-B2XXOp2p.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/dist-4gTaBdHM.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/marked.esm-Xy0JXi05.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/dist-hs9TsZfv.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/dist-CR_81mKA.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/capabilities-CVJpoLmI.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/dist-nQN6MJFa.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/dist-Dj1uoOq1.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/dist-DQOZjU_1.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/dist-DKeU3t07.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/dist-BUO58MVG.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/stex-DunGacnT.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/lru-wBHae9DZ.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/dist-DeVsmLP8.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/useAsyncData-SP3ZJH4Y.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/cells-DQqazDuD.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/_baseFlatten-Fcj9_CzB.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/_flatRest-BUIHfcAF.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/hasIn-BaGBDzqj.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/config-DYGb7JVP.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/state-DnV5ei1o.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/reload-safe-BEuG5oPF.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/copy-DoSmp4Cr.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/copy-sq6ZEctG.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/copy-icon-DoMz3N7F.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/ErrorBoundary-B4d5ET6l.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/chevron-right-DhBKN7P7.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/dropdown-menu-DxPuXOJ6.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/lazy-mount-v0sYPRtT.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/html-to-image-eqHUzR3C.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/download-DMkMBIOL.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/switch-K7d7X7IP.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/tabs-DL05ehq-.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/table-C3OYYCDi.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/chevron-left-Bt4RwxPa.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/eye-off-McXkW3zb.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/refresh-cw-BihnsYRY.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/tree-actions-N9nyBr7D.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/ellipsis-HzuwI-0E.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/external-link-BiPpzChy.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/package-Bh6oTnly.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/terminal-Bk8l_Y5Q.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/multi-map-Dyt-qqHB.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/datasource-B48drssO.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/useRunCells-BbzXLP10.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/output-cell-ClpmVjE0.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/RenderHTML-CgQN1oIy.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/kbd-BY6yDCM9.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/error-entries-B8c__xW1.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/alert-D4hrJkEE.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/useInstallPackage-BHn_rPvU.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/create-keyed-selector-hook-C2X-OjEi.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/state-NsGt2qCV.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/MarimoErrorOutput-BOOX-GG1.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/spinner-mSpDhQjr.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/en-US-RujG-7Y2.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/isValid-DtFn3E_4.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/dates-DeaDa7cr.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/useDateFormatter-QOV9Rbxo.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/micromark-factory-space-DpF9uukC.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/chunk-7TTQLYRW-CMusWEwW.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/LazyAnyLanguageCodeMirror-Bo1mivJY.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/markdown-renderer-DV8igiCJ.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/defaultLocale-CNPGWpMu.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/precisionRound-Bq_nmf5u.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/defaultLocale-D5bOh7g6.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/vega-loader.browser-rkCEl7-e.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/tooltip-BzaOYApT.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/react-icons.esm-Bk00LeT5.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/extends-CvVTau-c.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/objectWithoutPropertiesLoose-Do6ywDBO.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/useIframeCapabilities-B98MuskG.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/error-banner-DcRIX3wr.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/useDeepCompareMemoize-Dzg7Lr5A.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/utils-DfElfBpz.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/formats-Up4h7KCc.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/table-BlqJUGTJ.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/react-resizable-panels.browser.esm-CBPhkuD1.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/useStateForKey-C9MNFTF1.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/JsonOutput-gZZMoNRT.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/file-headphone-Dw3n4EW9.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/semaphore-DDThflM1.js">
+    <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/cells-0PFKL3SH.css">
+    <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/markdown-renderer-DjIHoF9Z.css">
+    <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/JsonOutput-wjAPD6xX.css">
+    <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/index-rP4HkGp8.css">
+  <marimo-wasm hidden=""></marimo-wasm>
+    <style>
+        #save-button {
+            display: none !important;
+        }
+        #filename-input {
+            display: none !important;
+        }
+    </style>
+    
+<script data-marimo="true">
+    Object.defineProperty(window, "__MARIMO_EXPORT_CONTEXT__", {
+        value: Object.freeze({
+            trusted: true,
+            notebookCode: "import marimo\n\n__generated_with = \"0.26.1\"\napp = marimo.App(\n    width=\"medium\",\n    app_title=\"Equa\u00e7\u00e3o do 2\u00ba grau: a par\u00e1bola \u00b7 Integra Exatas\",\n)\n\n\n@app.cell(hide_code=True)\ndef _():\n    import marimo as mo\n    import re as _re\n    import numpy as np\n    import matplotlib\n    import matplotlib.ticker\n    import matplotlib.pyplot as plt\n\n    AZUL, VERMELHO, OURO, VERDE, ROXO, CINZA = \"#173B68\", \"#B52C3A\", \"#C8962E\", \"#2E7D4F\", \"#6B4FA0\", \"#8A96A3\"\n    plt.rcParams.update({\n        \"figure.dpi\": 110, \"font.size\": 11, \"axes.titlesize\": 12, \"axes.labelsize\": 11,\n        \"axes.edgecolor\": \"#5B6B7C\", \"axes.linewidth\": 0.8, \"axes.grid\": True,\n        \"grid.color\": \"#E3E8EE\", \"grid.linewidth\": 0.8, \"axes.spines.top\": False,\n        \"axes.spines.right\": False, \"legend.frameon\": False, \"figure.facecolor\": \"white\",\n        \"axes.formatter.use_locale\": False,\n    })\n\n    def br(x, n=2):\n        \"\"\"n\u00famero com v\u00edrgula decimal\"\"\"\n        s = f\"{x:,.{n}f}\".replace(\",\", \"X\").replace(\".\", \",\").replace(\"X\", \".\")\n        return s\n\n    def virgula(ax):\n        \"\"\"eixos com v\u00edrgula decimal\"\"\"\n        fmt = matplotlib.ticker.FuncFormatter(lambda v, _p: f\"{v:g}\".replace(\".\", \",\").replace(\"-\", \"\u2212\"))\n        ax.xaxis.set_major_formatter(fmt); ax.yaxis.set_major_formatter(fmt)\n    if not getattr(mo, \"_virgula_ok\", False):\n        _md_orig = mo.md\n        def _md_virgula(texto):\n            # dentro de $...$, 0,30 vira 0{,}30 (sem o espa\u00e7o que o LaTeX p\u00f5e depois da v\u00edrgula)\n            return _md_orig(_re.sub(r\"\\$[^$]+\\$\", lambda m: _re.sub(r\"(\\d),(\\d)\", r\"\\1{,}\\2\", m.group(0)), texto))\n        mo.md = _md_virgula\n        mo._virgula_ok = True\n        import matplotlib.text as _mtext\n        _set_orig = _mtext.Text.set_text\n        def _set_virgula(self, s):\n            if isinstance(s, str) and \"$\" in s:\n                s = _re.sub(r\"\\$[^$]+\\$\", lambda m: _re.sub(r\"(\\d),(\\d)\", r\"\\1{,}\\2\", m.group(0)), s)\n            return _set_orig(self, s)\n        _mtext.Text.set_text = _set_virgula\n    return AZUL, OURO, ROXO, VERMELHO, br, mo, np, plt, virgula\n\n\n@app.cell(hide_code=True)\ndef _(mo):\n    mo.md(r\"\"\"\n    ### A par\u00e1bola $y = ax^2 + bx + c$\n    Mova os coeficientes e observe o discriminante $\\Delta = b^2 - 4ac$, as ra\u00edzes, o v\u00e9rtice e as rela\u00e7\u00f5es de Girard.\n    \"\"\")\n\n\n@app.cell(hide_code=True)\ndef _(mo):\n    p_a = mo.ui.slider(-3, 3, step=0.25, value=1, label=\"$a$\", show_value=True)\n    p_b = mo.ui.slider(-8, 8, step=0.5, value=-2, label=\"$b$\", show_value=True)\n    p_c = mo.ui.slider(-8, 8, step=0.5, value=-3, label=\"$c$\", show_value=True)\n    mo.hstack([p_a, p_b, p_c], justify=\"start\", gap=2, wrap=True)\n    return p_a, p_b, p_c\n\n\n@app.cell(hide_code=True)\ndef _(AZUL, OURO, ROXO, VERMELHO, br, mo, np, p_a, p_b, p_c, plt, virgula):\n    _a, _b, _c = p_a.value, p_b.value, p_c.value\n    def _n(v, k=2):\n        s = br(v, k)\n        if \",\" in s: s = s.rstrip(\"0\").rstrip(\",\")\n        return s.replace(\"-\", \"\u2212\")\n    if _a == 0:\n        _out = mo.callout(mo.md(\"Com $a = 0$ a equa\u00e7\u00e3o deixa de ser do 2\u00ba grau: o gr\u00e1fico vira uma reta. Escolha $a \\\\neq 0$.\"), kind=\"warn\")\n    else:\n        _D = _b**2 - 4 * _a * _c\n        _xv, _yv = -_b / (2 * _a), -_D / (4 * _a)\n        _xs = np.linspace(_xv - 6, _xv + 6, 400)\n        _fig, _ax = plt.subplots(figsize=(8.5, 4.2))\n        _ax.plot(_xs, _a * _xs**2 + _b * _xs + _c, color=AZUL, lw=2.3)\n        _ax.axvline(_xv, color=ROXO, lw=1, ls=\"--\", label=\"eixo de simetria\")\n        _ax.plot(_xv, _yv, \"s\", ms=9, color=OURO, zorder=5, label=f\"v\u00e9rtice $({_n(_xv)};\\\\,{_n(_yv)})$\")\n        if _D \u003E 0:\n            _r1, _r2 = sorted([(-_b - np.sqrt(_D)) / (2 * _a), (-_b + np.sqrt(_D)) / (2 * _a)])\n            _ax.plot([_r1, _r2], [0, 0], \"o\", ms=10, color=VERMELHO, zorder=5, label=f\"ra\u00edzes ${_n(_r1)}$ e ${_n(_r2)}$\")\n            _raizes = f\"Duas ra\u00edzes reais distintas: $x_1 = {_n(_r1)}$ e $x_2 = {_n(_r2)}$.\"\n            _girard = f\"Soma $x_1 + x_2 = -\\\\dfrac{{b}}{{a}} = {_n(-_b / _a)}$ \u0026nbsp;\u00b7\u0026nbsp; Produto $x_1 x_2 = \\\\dfrac{{c}}{{a}} = {_n(_c / _a)}$\"\n        elif _D == 0:\n            _ax.plot([_xv], [0], \"o\", ms=10, color=VERMELHO, zorder=5, label=f\"raiz dupla ${_n(_xv)}$\")\n            _raizes = f\"Uma raiz real dupla: $x_1 = x_2 = {_n(_xv)}$ (a par\u00e1bola s\u00f3 toca o eixo $x$).\"\n            _girard = f\"Soma $= {_n(-_b / _a)}$ \u0026nbsp;\u00b7\u0026nbsp; Produto $= {_n(_c / _a)}$\"\n        else:\n            _raizes = \"Nenhuma raiz real: a par\u00e1bola n\u00e3o corta o eixo $x$.\"\n            _girard = \"As rela\u00e7\u00f5es de Girard continuam valendo para as ra\u00edzes complexas, que n\u00e3o aparecem no gr\u00e1fico.\"\n        _ax.axhline(0, color=\"#5B6B7C\", lw=0.9); _ax.axvline(0, color=\"#5B6B7C\", lw=0.6)\n        _ylo, _yhi = min(_yv, 0) - 4, max(_yv, 0) + 4\n        _ax.set_ylim(min(_ylo, -10), max(_yhi, 10)); _ax.set_xlim(_xs[0], _xs[-1])\n        _ax.set_xlabel(\"$x$\"); _ax.set_ylabel(\"$y$\"); _ax.legend(loc=\"best\", fontsize=9.5); virgula(_ax)\n        _fig.tight_layout()\n        _tipo = \"m\u00ednimo\" if _a \u003E 0 else \"m\u00e1ximo\"\n        _sinal = \"\u003E 0\" if _D \u003E 0 else (\"= 0\" if _D == 0 else \"\u003C 0\")\n        _out = mo.vstack([mo.as_html(_fig), mo.md(f\"\"\"\n    $\\\\Delta = b^2 - 4ac = ({_n(_b)})^2 - 4\\\\cdot({_n(_a)})\\\\cdot({_n(_c)}) = {_n(_D)}\\;\\;({_sinal})$  \n    {_raizes}  \n    {_girard}  \n    Como $a {'\u003E' if _a \u003E 0 else '\u003C'} 0$, a concavidade \u00e9 voltada para {'cima' if _a \u003E 0 else 'baixo'} e o v\u00e9rtice \u00e9 ponto de **{_tipo}**: $y_v = -\\\\dfrac{{\\\\Delta}}{{4a}} = {_n(_yv)}$.\n    \"\"\")])\n        plt.close(_fig)\n    _out\n\n\nif __name__ == \"__main__\":\n    app.run()\n",
+        }),
+        writable: false,
+        configurable: false,
+    });
+</script>
+<marimo-code hidden="">import%20marimo%0A%0A__generated_with%20%3D%20%220.26.1%22%0Aapp%20%3D%20marimo.App(%0A%20%20%20%20width%3D%22medium%22%2C%0A%20%20%20%20app_title%3D%22Equa%C3%A7%C3%A3o%20do%202%C2%BA%20grau%3A%20a%20par%C3%A1bola%20%C2%B7%20Integra%20Exatas%22%2C%0A)%0A%0A%0A%40app.cell(hide_code%3DTrue)%0Adef%20_()%3A%0A%20%20%20%20import%20marimo%20as%20mo%0A%20%20%20%20import%20re%20as%20_re%0A%20%20%20%20import%20numpy%20as%20np%0A%20%20%20%20import%20matplotlib%0A%20%20%20%20import%20matplotlib.ticker%0A%20%20%20%20import%20matplotlib.pyplot%20as%20plt%0A%0A%20%20%20%20AZUL%2C%20VERMELHO%2C%20OURO%2C%20VERDE%2C%20ROXO%2C%20CINZA%20%3D%20%22%23173B68%22%2C%20%22%23B52C3A%22%2C%20%22%23C8962E%22%2C%20%22%232E7D4F%22%2C%20%22%236B4FA0%22%2C%20%22%238A96A3%22%0A%20%20%20%20plt.rcParams.update(%7B%0A%20%20%20%20%20%20%20%20%22figure.dpi%22%3A%20110%2C%20%22font.size%22%3A%2011%2C%20%22axes.titlesize%22%3A%2012%2C%20%22axes.labelsize%22%3A%2011%2C%0A%20%20%20%20%20%20%20%20%22axes.edgecolor%22%3A%20%22%235B6B7C%22%2C%20%22axes.linewidth%22%3A%200.8%2C%20%22axes.grid%22%3A%20True%2C%0A%20%20%20%20%20%20%20%20%22grid.color%22%3A%20%22%23E3E8EE%22%2C%20%22grid.linewidth%22%3A%200.8%2C%20%22axes.spines.top%22%3A%20False%2C%0A%20%20%20%20%20%20%20%20%22axes.spines.right%22%3A%20False%2C%20%22legend.frameon%22%3A%20False%2C%20%22figure.facecolor%22%3A%20%22white%22%2C%0A%20%20%20%20%20%20%20%20%22axes.formatter.use_locale%22%3A%20False%2C%0A%20%20%20%20%7D)%0A%0A%20%20%20%20def%20br(x%2C%20n%3D2)%3A%0A%20%20%20%20%20%20%20%20%22%22%22n%C3%BAmero%20com%20v%C3%ADrgula%20decimal%22%22%22%0A%20%20%20%20%20%20%20%20s%20%3D%20f%22%7Bx%3A%2C.%7Bn%7Df%7D%22.replace(%22%2C%22%2C%20%22X%22).replace(%22.%22%2C%20%22%2C%22).replace(%22X%22%2C%20%22.%22)%0A%20%20%20%20%20%20%20%20return%20s%0A%0A%20%20%20%20def%20virgula(ax)%3A%0A%20%20%20%20%20%20%20%20%22%22%22eixos%20com%20v%C3%ADrgula%20decimal%22%22%22%0A%20%20%20%20%20%20%20%20fmt%20%3D%20matplotlib.ticker.FuncFormatter(lambda%20v%2C%20_p%3A%20f%22%7Bv%3Ag%7D%22.replace(%22.%22%2C%20%22%2C%22).replace(%22-%22%2C%20%22%E2%88%92%22))%0A%20%20%20%20%20%20%20%20ax.xaxis.set_major_formatter(fmt)%3B%20ax.yaxis.set_major_formatter(fmt)%0A%20%20%20%20if%20not%20getattr(mo%2C%20%22_virgula_ok%22%2C%20False)%3A%0A%20%20%20%20%20%20%20%20_md_orig%20%3D%20mo.md%0A%20%20%20%20%20%20%20%20def%20_md_virgula(texto)%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20%23%20dentro%20de%20%24...%24%2C%200%2C30%20vira%200%7B%2C%7D30%20(sem%20o%20espa%C3%A7o%20que%20o%20LaTeX%20p%C3%B5e%20depois%20da%20v%C3%ADrgula)%0A%20%20%20%20%20%20%20%20%20%20%20%20return%20_md_orig(_re.sub(r%22%5C%24%5B%5E%24%5D%2B%5C%24%22%2C%20lambda%20m%3A%20_re.sub(r%22(%5Cd)%2C(%5Cd)%22%2C%20r%22%5C1%7B%2C%7D%5C2%22%2C%20m.group(0))%2C%20texto))%0A%20%20%20%20%20%20%20%20mo.md%20%3D%20_md_virgula%0A%20%20%20%20%20%20%20%20mo._virgula_ok%20%3D%20True%0A%20%20%20%20%20%20%20%20import%20matplotlib.text%20as%20_mtext%0A%20%20%20%20%20%20%20%20_set_orig%20%3D%20_mtext.Text.set_text%0A%20%20%20%20%20%20%20%20def%20_set_virgula(self%2C%20s)%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20if%20isinstance(s%2C%20str)%20and%20%22%24%22%20in%20s%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20s%20%3D%20_re.sub(r%22%5C%24%5B%5E%24%5D%2B%5C%24%22%2C%20lambda%20m%3A%20_re.sub(r%22(%5Cd)%2C(%5Cd)%22%2C%20r%22%5C1%7B%2C%7D%5C2%22%2C%20m.group(0))%2C%20s)%0A%20%20%20%20%20%20%20%20%20%20%20%20return%20_set_orig(self%2C%20s)%0A%20%20%20%20%20%20%20%20_mtext.Text.set_text%20%3D%20_set_virgula%0A%20%20%20%20return%20AZUL%2C%20OURO%2C%20ROXO%2C%20VERMELHO%2C%20br%2C%20mo%2C%20np%2C%20plt%2C%20virgula%0A%0A%0A%40app.cell(hide_code%3DTrue)%0Adef%20_(mo)%3A%0A%20%20%20%20mo.md(r%22%22%22%0A%20%20%20%20%23%23%23%20A%20par%C3%A1bola%20%24y%20%3D%20ax%5E2%20%2B%20bx%20%2B%20c%24%0A%20%20%20%20Mova%20os%20coeficientes%20e%20observe%20o%20discriminante%20%24%5CDelta%20%3D%20b%5E2%20-%204ac%24%2C%20as%20ra%C3%ADzes%2C%20o%20v%C3%A9rtice%20e%20as%20rela%C3%A7%C3%B5es%20de%20Girard.%0A%20%20%20%20%22%22%22)%0A%0A%0A%40app.cell(hide_code%3DTrue)%0Adef%20_(mo)%3A%0A%20%20%20%20p_a%20%3D%20mo.ui.slider(-3%2C%203%2C%20step%3D0.25%2C%20value%3D1%2C%20label%3D%22%24a%24%22%2C%20show_value%3DTrue)%0A%20%20%20%20p_b%20%3D%20mo.ui.slider(-8%2C%208%2C%20step%3D0.5%2C%20value%3D-2%2C%20label%3D%22%24b%24%22%2C%20show_value%3DTrue)%0A%20%20%20%20p_c%20%3D%20mo.ui.slider(-8%2C%208%2C%20step%3D0.5%2C%20value%3D-3%2C%20label%3D%22%24c%24%22%2C%20show_value%3DTrue)%0A%20%20%20%20mo.hstack(%5Bp_a%2C%20p_b%2C%20p_c%5D%2C%20justify%3D%22start%22%2C%20gap%3D2%2C%20wrap%3DTrue)%0A%20%20%20%20return%20p_a%2C%20p_b%2C%20p_c%0A%0A%0A%40app.cell(hide_code%3DTrue)%0Adef%20_(AZUL%2C%20OURO%2C%20ROXO%2C%20VERMELHO%2C%20br%2C%20mo%2C%20np%2C%20p_a%2C%20p_b%2C%20p_c%2C%20plt%2C%20virgula)%3A%0A%20%20%20%20_a%2C%20_b%2C%20_c%20%3D%20p_a.value%2C%20p_b.value%2C%20p_c.value%0A%20%20%20%20def%20_n(v%2C%20k%3D2)%3A%0A%20%20%20%20%20%20%20%20s%20%3D%20br(v%2C%20k)%0A%20%20%20%20%20%20%20%20if%20%22%2C%22%20in%20s%3A%20s%20%3D%20s.rstrip(%220%22).rstrip(%22%2C%22)%0A%20%20%20%20%20%20%20%20return%20s.replace(%22-%22%2C%20%22%E2%88%92%22)%0A%20%20%20%20if%20_a%20%3D%3D%200%3A%0A%20%20%20%20%20%20%20%20_out%20%3D%20mo.callout(mo.md(%22Com%20%24a%20%3D%200%24%20a%20equa%C3%A7%C3%A3o%20deixa%20de%20ser%20do%202%C2%BA%20grau%3A%20o%20gr%C3%A1fico%20vira%20uma%20reta.%20Escolha%20%24a%20%5C%5Cneq%200%24.%22)%2C%20kind%3D%22warn%22)%0A%20%20%20%20else%3A%0A%20%20%20%20%20%20%20%20_D%20%3D%20_b**2%20-%204%20*%20_a%20*%20_c%0A%20%20%20%20%20%20%20%20_xv%2C%20_yv%20%3D%20-_b%20%2F%20(2%20*%20_a)%2C%20-_D%20%2F%20(4%20*%20_a)%0A%20%20%20%20%20%20%20%20_xs%20%3D%20np.linspace(_xv%20-%206%2C%20_xv%20%2B%206%2C%20400)%0A%20%20%20%20%20%20%20%20_fig%2C%20_ax%20%3D%20plt.subplots(figsize%3D(8.5%2C%204.2))%0A%20%20%20%20%20%20%20%20_ax.plot(_xs%2C%20_a%20*%20_xs**2%20%2B%20_b%20*%20_xs%20%2B%20_c%2C%20color%3DAZUL%2C%20lw%3D2.3)%0A%20%20%20%20%20%20%20%20_ax.axvline(_xv%2C%20color%3DROXO%2C%20lw%3D1%2C%20ls%3D%22--%22%2C%20label%3D%22eixo%20de%20simetria%22)%0A%20%20%20%20%20%20%20%20_ax.plot(_xv%2C%20_yv%2C%20%22s%22%2C%20ms%3D9%2C%20color%3DOURO%2C%20zorder%3D5%2C%20label%3Df%22v%C3%A9rtice%20%24(%7B_n(_xv)%7D%3B%5C%5C%2C%7B_n(_yv)%7D)%24%22)%0A%20%20%20%20%20%20%20%20if%20_D%20%3E%200%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20_r1%2C%20_r2%20%3D%20sorted(%5B(-_b%20-%20np.sqrt(_D))%20%2F%20(2%20*%20_a)%2C%20(-_b%20%2B%20np.sqrt(_D))%20%2F%20(2%20*%20_a)%5D)%0A%20%20%20%20%20%20%20%20%20%20%20%20_ax.plot(%5B_r1%2C%20_r2%5D%2C%20%5B0%2C%200%5D%2C%20%22o%22%2C%20ms%3D10%2C%20color%3DVERMELHO%2C%20zorder%3D5%2C%20label%3Df%22ra%C3%ADzes%20%24%7B_n(_r1)%7D%24%20e%20%24%7B_n(_r2)%7D%24%22)%0A%20%20%20%20%20%20%20%20%20%20%20%20_raizes%20%3D%20f%22Duas%20ra%C3%ADzes%20reais%20distintas%3A%20%24x_1%20%3D%20%7B_n(_r1)%7D%24%20e%20%24x_2%20%3D%20%7B_n(_r2)%7D%24.%22%0A%20%20%20%20%20%20%20%20%20%20%20%20_girard%20%3D%20f%22Soma%20%24x_1%20%2B%20x_2%20%3D%20-%5C%5Cdfrac%7B%7Bb%7D%7D%7B%7Ba%7D%7D%20%3D%20%7B_n(-_b%20%2F%20_a)%7D%24%20%26nbsp%3B%C2%B7%26nbsp%3B%20Produto%20%24x_1%20x_2%20%3D%20%5C%5Cdfrac%7B%7Bc%7D%7D%7B%7Ba%7D%7D%20%3D%20%7B_n(_c%20%2F%20_a)%7D%24%22%0A%20%20%20%20%20%20%20%20elif%20_D%20%3D%3D%200%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20_ax.plot(%5B_xv%5D%2C%20%5B0%5D%2C%20%22o%22%2C%20ms%3D10%2C%20color%3DVERMELHO%2C%20zorder%3D5%2C%20label%3Df%22raiz%20dupla%20%24%7B_n(_xv)%7D%24%22)%0A%20%20%20%20%20%20%20%20%20%20%20%20_raizes%20%3D%20f%22Uma%20raiz%20real%20dupla%3A%20%24x_1%20%3D%20x_2%20%3D%20%7B_n(_xv)%7D%24%20(a%20par%C3%A1bola%20s%C3%B3%20toca%20o%20eixo%20%24x%24).%22%0A%20%20%20%20%20%20%20%20%20%20%20%20_girard%20%3D%20f%22Soma%20%24%3D%20%7B_n(-_b%20%2F%20_a)%7D%24%20%26nbsp%3B%C2%B7%26nbsp%3B%20Produto%20%24%3D%20%7B_n(_c%20%2F%20_a)%7D%24%22%0A%20%20%20%20%20%20%20%20else%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20_raizes%20%3D%20%22Nenhuma%20raiz%20real%3A%20a%20par%C3%A1bola%20n%C3%A3o%20corta%20o%20eixo%20%24x%24.%22%0A%20%20%20%20%20%20%20%20%20%20%20%20_girard%20%3D%20%22As%20rela%C3%A7%C3%B5es%20de%20Girard%20continuam%20valendo%20para%20as%20ra%C3%ADzes%20complexas%2C%20que%20n%C3%A3o%20aparecem%20no%20gr%C3%A1fico.%22%0A%20%20%20%20%20%20%20%20_ax.axhline(0%2C%20color%3D%22%235B6B7C%22%2C%20lw%3D0.9)%3B%20_ax.axvline(0%2C%20color%3D%22%235B6B7C%22%2C%20lw%3D0.6)%0A%20%20%20%20%20%20%20%20_ylo%2C%20_yhi%20%3D%20min(_yv%2C%200)%20-%204%2C%20max(_yv%2C%200)%20%2B%204%0A%20%20%20%20%20%20%20%20_ax.set_ylim(min(_ylo%2C%20-10)%2C%20max(_yhi%2C%2010))%3B%20_ax.set_xlim(_xs%5B0%5D%2C%20_xs%5B-1%5D)%0A%20%20%20%20%20%20%20%20_ax.set_xlabel(%22%24x%24%22)%3B%20_ax.set_ylabel(%22%24y%24%22)%3B%20_ax.legend(loc%3D%22best%22%2C%20fontsize%3D9.5)%3B%20virgula(_ax)%0A%20%20%20%20%20%20%20%20_fig.tight_layout()%0A%20%20%20%20%20%20%20%20_tipo%20%3D%20%22m%C3%ADnimo%22%20if%20_a%20%3E%200%20else%20%22m%C3%A1ximo%22%0A%20%20%20%20%20%20%20%20_sinal%20%3D%20%22%3E%200%22%20if%20_D%20%3E%200%20else%20(%22%3D%200%22%20if%20_D%20%3D%3D%200%20else%20%22%3C%200%22)%0A%20%20%20%20%20%20%20%20_out%20%3D%20mo.vstack(%5Bmo.as_html(_fig)%2C%20mo.md(f%22%22%22%0A%20%20%20%20%24%5C%5CDelta%20%3D%20b%5E2%20-%204ac%20%3D%20(%7B_n(_b)%7D)%5E2%20-%204%5C%5Ccdot(%7B_n(_a)%7D)%5C%5Ccdot(%7B_n(_c)%7D)%20%3D%20%7B_n(_D)%7D%5C%3B%5C%3B(%7B_sinal%7D)%24%20%20%0A%20%20%20%20%7B_raizes%7D%20%20%0A%20%20%20%20%7B_girard%7D%20%20%0A%20%20%20%20Como%20%24a%20%7B'%3E'%20if%20_a%20%3E%200%20else%20'%3C'%7D%200%24%2C%20a%20concavidade%20%C3%A9%20voltada%20para%20%7B'cima'%20if%20_a%20%3E%200%20else%20'baixo'%7D%20e%20o%20v%C3%A9rtice%20%C3%A9%20ponto%20de%20**%7B_tipo%7D**%3A%20%24y_v%20%3D%20-%5C%5Cdfrac%7B%7B%5C%5CDelta%7D%7D%7B%7B4a%7D%7D%20%3D%20%7B_n(_yv)%7D%24.%0A%20%20%20%20%22%22%22)%5D)%0A%20%20%20%20%20%20%20%20plt.close(_fig)%0A%20%20%20%20_out%0A%0A%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20app.run()%0A</marimo-code></head>
+  <body>
+    <div id="root"></div>
+    <script data-marimo="true">
+      Object.defineProperty(window, "__MARIMO_MOUNT_CONFIG__", {
+        value: Object.freeze({
+            "filename": "notebook.py",
+            "cwd": "",
+            "lspWorkspace": null,
+            "mode": "read",
+            "version": "0.26.1",
+            "serverToken": "unused",
+            "config": {"cache": {"loader": "lazy", "store": null, "verification": "off"}, "datasources": {}, "diagnostics": {"sql_linter": true}, "display": {"cell_output": "below", "code_editor_font_size": 14, "code_lens": true, "dataframes": "rich", "default_table_max_columns": 50, "default_table_page_size": 10, "default_width": "medium", "reference_highlighting": true, "theme": "light"}, "experimental": {"debugger": false, "execution_type": "relaxed", "isolate_apps": false, "line_timing": false}, "file_browser": null, "formatting": {"infer_types": "off", "line_length": 79}, "keymap": {"overrides": {}, "preset": "default"}, "language_servers": {"pylsp": {"enable_flake8": false, "enable_mypy": true, "enable_pydocstyle": false, "enable_pyflakes": false, "enable_pylint": false, "enable_ruff": true, "enabled": false}}, "lint": {"ignore": [], "select": []}, "package_management": {"manager": "pip"}, "runtime": {"auto_instantiate": false, "auto_reload": "off", "cache_cells": false, "default_auto_download": [], "default_csv_encoding": "utf-8", "default_sql_output": "auto", "on_cell_change": "autorun", "output_max_bytes": 8000000, "pin_modules": true, "pythonpath": [], "reactive_tests": true, "serve_cached_sessions_in_apps": false, "show_tracebacks": false, "std_stream_max_bytes": 1000000, "watcher_on_save": "lazy"}, "save": {"autosave": "off", "autosave_delay": 1000, "format_on_save": false}, "server": {"allow_origins": [], "base_url": "", "browser": "default", "disable_file_downloads": false, "follow_symlink": false, "headless": false, "host": "127.0.0.1", "include_code": false, "port": null, "proxy": null, "redirect_console_to_browser": false, "session_cookie_partitioned": false, "session_cookie_secure": false, "session_secret": null, "skew_protection": true, "skip_update_check": false, "timeout": null, "token_password": null, "token_password_file": null, "watch": false}, "sharing": null, "signing": {"private_key_path": null, "trusted_signers": {}}, "snippets": {"custom_paths": [], "include_default_snippets": true}, "venv": {"path": null, "writable": false}},
+            "configOverrides": {},
+            "appConfig": {"app_title": "Equa\u00e7\u00e3o do 2\u00ba grau: a par\u00e1bola \u00b7 Integra Exatas", "sql_output": "auto", "width": "medium"},
+            "layout": null,
+            "view": {"showAppCode": false},
+            "notebook": null,
+            "session": null,
+            "runtimeConfig": null,
+            "pairConfig": {"command": "uvx marimo@latest", "hostEnabled": false, "templates": {"notebook": "Notebook: {notebook} (use --notebook for execution)\n", "prompt": "Pair with me on this running marimo notebook.\n\nURL: {url}\n{notebook}{session}\nRun `{command} pair --help` first.\nUse `{command}` for all marimo commands.{authentication}", "session": "Session: {session}\n", "token": "\n\nFor explicit server authentication, set `export MARIMO_TOKEN={token}` in the shell that runs marimo.", "token_file": "\n\nFor explicit server authentication, pass `--token-file {token_file}`."}}
+        }),
+        writable: false,
+        configurable: false,
+      });
+    </script>
+  </body>
+</html>

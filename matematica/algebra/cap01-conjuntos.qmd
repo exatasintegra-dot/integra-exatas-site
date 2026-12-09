@@ -1,0 +1,723 @@
+---
+title: "Conjuntos Numéricos"
+number-offset: [1]
+---
+
+```{=html}
+<header class="capitulo-cabecalho">
+  <span class="capitulo-numero">1</span>
+  <span class="capitulo-rotulo">capítulo</span>
+  <h1 class="capitulo-titulo">Conjuntos Numéricos</h1>
+</header>
+<div class="downloads">
+  <a class="pdf-download" href="pdf/cap01-conjuntos.pdf" download>Baixar este capítulo em PDF <span aria-hidden="true">↓</span></a>
+  <a class="pdf-download secundario" href="apostila-algebra.pdf" download>Apostila completa <span aria-hidden="true">↓</span></a>
+</div>
+```
+
+::: abertura
+Há pouco mais de vinte mil anos, em algum lugar da África central, um ser humano pegou um pequeno osso de babuíno e, com a ponta de uma pedra, entalhou nele uma sequência de riscos. Não sabemos seu nome. Não sabemos sua língua. Mas sabemos, olhando os riscos que sobreviveram até hoje — o chamado *osso de Ishango*, guardado atualmente em um museu na Bélgica —, que aquela pessoa estava fazendo algo extraordinário: contando.
+
+Esse pequeno gesto, repetido por incontáveis gerações em incontáveis lugares do planeta, é o ponto de partida de uma das maiores aventuras intelectuais da humanidade. Uma aventura que atravessa pastores, mercadores, sacerdotes, filósofos gregos, matemáticos indianos e árabes, banqueiros renascentistas e, por fim, chega até você, que tem agora este material nas mãos.
+
+Neste capítulo contaremos essa história. Não uma história de nomes e datas para decorar, mas a história de um problema que se repete indefinidamente: sempre que a realidade faz uma pergunta nova, os números que já existem se mostram pequenos demais — e a humanidade é obrigada a inventar números novos para respondê-la.
+:::
+
+## Quando os números ainda não existiam
+
+Imagine uma pequena comunidade vivendo há cerca de dez mil anos, muito antes da escrita, muito antes de qualquer símbolo parecido com $1$, $2$ ou $3$.
+
+Entre os moradores dessa aldeia há um pastor. Todas as manhãs ele abre a cerca para que suas ovelhas saiam em busca de alimento. Ao anoitecer, surge um problema importante: *será que todas as ovelhas voltaram?*
+
+Hoje responderíamos imediatamente: bastaria contar. Mas como contar se a própria ideia de número ainda não existe?
+
+Durante muito tempo, povos antigos resolveram esse problema com um método simples e engenhoso. Para cada ovelha que saía do curral, o pastor colocava uma pequena pedra dentro de uma bolsa. Quando uma ovelha retornava, ele retirava uma pedra. Se ao final do dia nenhuma pedra permanecesse na bolsa, nenhuma ovelha havia sido perdida.
+
+![Associação de ovelhas com pedras para contagem](figuras/cap01/ovelhas.png){#fig-ovelhas width="75%" fig-alt="Quatro ovelhas desenhadas à mão, cada uma ligada por uma seta a uma pedra logo abaixo dela."}
+
+Observe que em nenhum momento foi necessário conhecer os números. O único conceito utilizado foi a ideia de **correspondência**: cada ovelha era associada exatamente a uma pedra, nenhuma pedra representava duas ovelhas e nenhuma ovelha ficava sem representação. Em linguagem moderna, diríamos que existe uma **correspondência um a um** entre os dois conjuntos.
+
+::: tema
+Um pouco de história — os ossos de Ishango e de Lebombo
+:::
+
+O osso mencionado no início deste capítulo não é um caso isolado. Na Border Cave, uma caverna nos montes Lebombo, na fronteira entre a África do Sul e o Eswatini, foi encontrado um osso ainda mais antigo — o osso de Lebombo, com cerca de quarenta e três mil anos —, também coberto de marcas de contagem. Ninguém sabe com certeza o que essas pessoas contavam: dias, fases da Lua, animais abatidos. Mas o registro está ali, atravessando dezenas de milhares de anos para nos dizer uma coisa: contar é um dos impulsos mais antigos da mente humana, mais antigo do que a agricultura e do que a roda.
+
+::: tema
+Observação
+:::
+
+Na Matemática, quando dois conjuntos podem ser colocados em correspondência um a um, dizemos que eles têm a mesma quantidade de elementos. Essa definição não depende de saber contar: ela é anterior aos próprios números.
+
+::: {#exm-pastor .nivel-1}
+De manhã, o pastor guardou na bolsa uma pedra para cada ovelha que saiu, e a bolsa ficou com $8$ pedras. À noite, retirou uma pedra para cada ovelha que voltou, e sobraram $3$ pedras. Quantas ovelhas voltaram? O que significam as pedras que sobraram?
+
+![Cinco pedras pareadas com ovelhas e três pedras sem par](figuras/cap01/pastor.png){#fig-pastor width="60%" fig-alt="Oito pedras em fila. Cinco delas estão ligadas por setas a ovelhas que voltaram; as três últimas estão destacadas e sem ovelha correspondente."}
+
+*Resolução.* Cada pedra corresponde a uma ovelha que saiu, então saíram $8$ ovelhas. Cada ovelha que voltou levou embora uma pedra; as $3$ pedras restantes são exatamente as que não encontraram par, isto é, correspondem às ovelhas que **não** voltaram. Logo, voltaram
+
+$$
+8-3=5\text{ ovelhas}.
+$$
+
+O pastor, porém, não precisou fazer essa conta: bastou ver que a bolsa não estava vazia para saber que faltavam ovelhas, e cada pedra que sobrou representa uma ovelha a procurar.
+:::
+
+Esse método marcou o nascimento da ideia de quantidade. Muito antes dos números, existia apenas a noção de comparar conjuntos. Só muito depois surgiu uma ideia mais poderosa: representar essas quantidades por meio de símbolos.
+
+## Os primeiros números escritos
+
+Quando as primeiras grandes civilizações surgiram às margens dos rios — o Nilo, o Tigre, o Eufrates, o Indo —, a pedrinha na bolsa deixou de ser suficiente. Impérios cobram impostos. Templos armazenam grãos. Exércitos precisam de suprimentos. Era preciso *registrar* quantidades, não apenas verificá-las na hora.
+
+Os egípcios talharam em pedra um sistema de hieróglifos, no qual um rolo de corda representava cem e a figura de um homem ajoelhado, com os braços erguidos, representava um milhão. Os babilônios, na Mesopotâmia, desenvolveram um sistema posicional de base sessenta — herança que carregamos até hoje sempre que olhamos para um relógio e vemos sessenta segundos em um minuto e sessenta minutos em uma hora. Os romanos, séculos mais tarde, criaram os algarismos que ainda aparecem em capítulos de livros e nos mostradores de alguns relógios: I, V, X, L, C, D, M.
+
+O sistema romano, porém, escondia um problema sério. Tente multiplicar XXXVII por XIV sem convertê-los antes para os algarismos que usamos hoje. É quase impossível. Sem um símbolo para o **zero** e sem um sistema **posicional** — no qual a posição de um algarismo determina seu valor —, fazer contas complexas exigia ábacos e muita paciência.
+
+::: tema
+Um pouco de história — a longa viagem do zero
+:::
+
+Foi na Índia, entre os séculos V e VII, que matemáticos como Brahmagupta desenvolveram um sistema posicional decimal com um símbolo dedicado ao zero — não apenas como um espaço vazio, mas como um número com propriedades próprias, capaz de participar de operações.
+
+Esse sistema viajou para o mundo árabe, onde foi estudado e difundido por matemáticos como Al-Khwarizmi, cujo nome deu origem à palavra "algoritmo". Em 1202, o italiano Leonardo de Pisa — mais conhecido como Fibonacci —, filho de um mercador e criado entre comerciantes no norte da África, publicou o *Liber Abaci*, livro que apresentava o sistema hindu-arábico à Europa e defendia sua enorme vantagem sobre os algarismos romanos no comércio.
+
+A adoção não foi imediata. Em 1299, Florença chegou a proibir o uso dos novos algarismos em registros oficiais, por receio de que fossem mais fáceis de adulterar. Foi preciso muito tempo para que o sistema com que você soma, subtrai e multiplica vencesse a resistência dos algarismos romanos.
+
+::: {#exm-posicional .nivel-1}
+Escreva o número $2026$ em algarismos romanos e decomponha-o no sistema posicional decimal. Explique o papel do zero nessa escrita.
+
+![O número $2026$ no quadro de valor posicional e em algarismos romanos](figuras/cap01/posicional.png){#fig-posicional width="60%" fig-alt="Quadro com as colunas milhar, centena, dezena e unidade contendo 2, 0, 2 e 6 marcas; abaixo, os símbolos romanos M M X X V I agrupados."}
+
+*Resolução.* No sistema romano, somamos os valores dos símbolos: $2000=\text{MM}$, $20=\text{XX}$ e $6=\text{VI}$, logo
+
+$$
+2026=\text{MMXXVI}.
+$$
+
+No sistema posicional, cada algarismo vale de acordo com a casa que ocupa:
+
+$$
+2026=2\cdot10^3+0\cdot10^2+2\cdot10^1+6\cdot10^0=2000+0+20+6.
+$$
+
+O $0$ não acrescenta valor nenhum, mas ocupa a casa das centenas. Sem ele, escreveríamos "$226$", e o primeiro $2$ passaria a valer $200$ em vez de $2000$. No sistema romano não existe esse problema, porque cada símbolo tem valor fixo — e é justamente por isso que ele é tão ruim para fazer contas.
+:::
+
+Os números usados por todas essas civilizações, apesar das diferenças de notação, serviam ao mesmo propósito: contar. Chamamos esse conjunto de **números naturais**.
+
+::: {.eq .nivel-1 rotulo="Definição"}
+$$
+\mathbb N=\{0,1,2,3,4,5,6,7,8,9,10,\ldots\}
+$$ {#eq-naturais}
+:::
+
+::: tema
+Onde é usada
+:::
+
+Sempre que desejamos contar objetos.
+
+::: letlist
+1. Número de pessoas.
+2. Número de livros.
+3. Número de árvores.
+4. Número de planetas.
+:::
+
+::: tema
+Um pequeno detalhe
+:::
+
+Muitos livros excluem o zero do conjunto dos naturais — afinal, faz sentido "contar zero ovelhas"? Quando o zero é excluído, indicamos o conjunto resultante com um asterisco:
+
+$$
+\mathbb N^*=\{1,2,3,4,\ldots\}.
+$$
+
+Neste material adotaremos a convenção de que $0\in\mathbb N$, que é a mais usada nos vestibulares e no Enem. Trata-se, porém, de uma escolha de convenção, e diferentes autores fazem escolhas diferentes.
+
+::: tema
+Uma pergunta que os naturais não sabem responder
+:::
+
+Somando ou multiplicando dois naturais, obtemos sempre outro natural: dizemos que $\mathbb N$ é **fechado** para a adição e para a multiplicação. Mas será que os naturais conseguem responder a todas as perguntas?
+
+Você tem cinco moedas e gasta três. Restam
+
+$$
+5-3=2.
+$$
+
+Tudo funciona. Agora imagine que você tem apenas duas moedas, mas precisa pagar cinco. Com quanto você fica?
+
+$$
+2-5=\;?
+$$
+
+Durante muito tempo essa pergunta simplesmente não tinha resposta. Não porque a conta estivesse errada, mas porque o conjunto dos naturais era pequeno demais para contê-la: $\mathbb N$ **não** é fechado para a subtração.
+
+## Os números negativos
+
+Foi o comércio — mais uma vez — que impulsionou uma das maiores revoluções da Matemática. Mercadores precisavam registrar lucros e prejuízos. Agricultores precisavam representar ganhos e perdas de colheita. Astrônomos mediam posições acima e abaixo do horizonte. A realidade fazia uma pergunta que os números conhecidos não conseguiam responder.
+
+::: tema
+Um pouco de história — barras vermelhas e barras pretas
+:::
+
+Na China antiga, por volta do século II a.C., contadores calculavam com pequenas barras de bambu: as **vermelhas** indicavam quantidades positivas e as **pretas**, quantidades negativas. É curioso notar que a convenção contábil que se firmou no Ocidente foi a oposta — os bancos passaram a registrar os saldos devedores em tinta vermelha, e é daí que vem a expressão "estar no vermelho".
+
+Foi na Índia que os números negativos ganharam um tratamento matemático rigoroso. Em 628, Brahmagupta escreveu regras precisas para somar, subtrair e multiplicar quantidades que chamava de "dívidas" e "fortunas" — exatamente os números negativos e positivos que usamos hoje.
+
+A Europa demorou muito mais para aceitar essa ideia. Ainda no século XVII, Blaise Pascal considerava absurdo que existisse um número menor que zero, e René Descartes chamava as raízes negativas de equações de "raízes falsas". A desconfiança só foi superada quando os matemáticos perceberam que os negativos eram exatamente a ferramenta que faltava para descrever dívidas, temperaturas abaixo de zero e posições abaixo do nível do mar.
+
+![Os números naturais e os números inteiros na reta](figuras/cap01/reta-inteiros.png){#fig-reta-inteiros width="80%" fig-alt="Duas retas: na de cima, apenas os pontos 0, 1, 2, 3, 4, 5 e 6; na de baixo, os pontos de menos 6 a 6, com os negativos à esquerda do zero."}
+
+Os negativos ocupam, na reta, o lado esquerdo do zero: cada inteiro $n$ tem um **simétrico** $-n$, à mesma distância do zero, do outro lado.
+
+::: {.eq .nivel-1 rotulo="Definição"}
+$$
+\mathbb Z=\{\ldots,-3,-2,-1,0,1,2,3,\ldots\}
+$$ {#eq-inteiros}
+:::
+
+Agora a operação
+
+$$
+2-5=-3
+$$
+
+passa a fazer sentido: o resultado representa uma dívida de três unidades. Nenhum número natural deixou de existir — os inteiros simplesmente ampliaram a linguagem matemática, assim como um idioma ganha palavras novas sem perder as antigas. Em símbolos, $\mathbb N\subset\mathbb Z$, e agora o conjunto é fechado também para a subtração.
+
+::: tema
+Subconjuntos importantes
+:::
+
+É comum destacarmos partes específicas do conjunto dos inteiros:
+
+::: letlist
+1. $\mathbb Z^*=\mathbb Z-\{0\}$ — inteiros diferentes de zero.
+2. $\mathbb Z_+=\{0,1,2,3,\ldots\}$ — inteiros não negativos (coincide com $\mathbb N$).
+3. $\mathbb Z_-=\{\ldots,-3,-2,-1,0\}$ — inteiros não positivos.
+4. $\mathbb Z_+^*=\{1,2,3,\ldots\}$ — inteiros positivos.
+5. $\mathbb Z_-^*=\{\ldots,-3,-2,-1\}$ — inteiros negativos.
+:::
+
+::: {#exm-temperatura .nivel-1}
+Em uma cidade serrana, o termômetro marcava $3\,^\circ\text{C}$ às $18$ h. Durante a madrugada, a temperatura caiu $8\,^\circ\text{C}$; depois, até o meio-dia, subiu $6\,^\circ\text{C}$. Determine a temperatura mínima e a temperatura ao meio-dia.
+
+![A queda de $8\,^\circ\text{C}$ e a subida de $6\,^\circ\text{C}$ na reta](figuras/cap01/temperatura.png){#fig-temperatura width="75%" fig-alt="Reta de menos 6 a 4. Uma seta curva vai de 3 até menos 5, marcada menos 8; outra vai de menos 5 até 1, marcada mais 6."}
+
+*Resolução.* Uma queda é uma soma com um número negativo; uma subida, com um positivo. A mínima foi
+
+$$
+3+(-8)=3-8=-5\,^\circ\text{C},
+$$
+
+e, ao meio-dia,
+
+$$
+-5+6=1\,^\circ\text{C}.
+$$
+
+Na reta, cada variação é um salto: $8$ casas para a esquerda e depois $6$ para a direita. Repare que $3-8$ não tem resposta em $\mathbb N$: a temperatura mínima só pode ser registrada porque existem os inteiros negativos.
+:::
+
+## Os números racionais
+
+Imagine uma mãe dividindo uma pizza igualmente entre três filhos. Quanto cada um receberá? Não existe inteiro que represente esse valor. Mais uma vez, precisamos criar números novos.
+
+::: tema
+Um pouco de história — as frações egípcias
+:::
+
+Os egípcios já enfrentavam esse problema há quase quatro mil anos. O Papiro de Rhind, copiado pelo escriba Ahmes por volta de 1550 a.C. a partir de um texto ainda mais antigo, mostra que os escribas representavam quase todas as frações como somas de frações unitárias distintas — isto é, frações de numerador $1$.
+
+Por exemplo, em vez de escrever $\dfrac25$ diretamente, um escriba egípcio escreveria
+
+$$
+\frac25=\frac13+\frac1{15}.
+$$
+
+Esse sistema, embora funcional, era trabalhoso — o próprio papiro abre com uma tabela inteira dedicada a converter frações da forma $\dfrac2n$. A notação moderna, com um número sobre o outro separados por um traço, é muito mais recente: foi desenvolvida por matemáticos árabes e depois difundida na Europa.
+
+::: {#exm-egipcia .nivel-2}
+Verifique que $\dfrac25=\dfrac13+\dfrac1{15}$ e interprete essa igualdade na divisão de $2$ pães entre $5$ pessoas.
+
+![$\frac25=\frac6{15}$ como $\frac5{15}$ mais $\frac1{15}$](figuras/cap01/egipcia.png){#fig-egipcia width="65%" fig-alt="Barra dividida em 15 partes iguais. Cinco partes, pintadas de azul, formam um terço; uma parte, pintada de amarelo, é um quinze avos. Juntas formam seis quinze avos, que são dois quintos."}
+
+*Resolução.* Reduzindo ao denominador comum $15$, que é o mmc de $3$ e $15$:
+
+$$
+\frac13+\frac1{15}=\frac{5}{15}+\frac{1}{15}=\frac{6}{15}=\frac{2\cdot3}{5\cdot3}=\frac25.
+$$
+
+Dividir $2$ pães entre $5$ pessoas dá $\frac25$ de pão para cada uma. O escriba faria assim: corta cada pão em $3$ partes, obtendo $6$ terços, e entrega um terço a cada pessoa. Sobra $1$ terço, que é cortado em $5$ pedaços iguais, cada um com $\frac13\cdot\frac15=\frac1{15}$ do pão. Cada pessoa recebe $\frac13+\frac1{15}$ — exatamente $\frac25$ de pão.
+:::
+
+Surge então a ideia de **fração**: uma fração representa a divisão de um inteiro por outro inteiro não nulo.
+
+::: {.eq .nivel-1 rotulo="Definição"}
+$$
+\mathbb Q=\left\{\frac pq\;;\;p,q\in\mathbb Z,\;q\neq0\right\}
+$$ {#eq-racionais}
+:::
+
+::: tema
+Observação
+:::
+
+Todo número inteiro também é racional: basta escrevê-lo com denominador $1$, como em
+
+$$
+5=\frac51.
+$$
+
+Assim, $\mathbb N\subset\mathbb Z\subset\mathbb Q$.
+
+::: tema
+Uma outra forma de reconhecer um racional
+:::
+
+Todo número racional, escrito na forma decimal, tem um de dois comportamentos:
+
+::: letlist
+1. uma decimal **exata**, como $\dfrac14=0{,}25$;
+2. uma decimal **periódica** (ou dízima periódica), como $\dfrac13=0{,}333\ldots$
+:::
+
+E vale também a volta: toda decimal exata ou periódica é a representação de um racional. Esse critério é muito útil na prática: um número cuja expansão decimal é infinita e **não** periódica não pode ser racional.
+
+::: {.eq .nivel-2 rotulo="Demonstrável"}
+$$
+x\in\mathbb Q\;\Longleftrightarrow\;x\text{ tem decimal exata ou periódica}
+$$ {#eq-criterio-decimal}
+:::
+
+::: tema
+Demonstração
+:::
+
+*Ida.* Seja $x=\dfrac pq$, com $q>0$, e façamos a divisão de $p$ por $q$ pelo algoritmo usual. A cada passo, depois de obtido um algarismo, sobra um resto $r$ com
+
+$$
+0\le r\le q-1,
+$$
+
+e o próximo algarismo depende apenas desse resto ("baixamos um zero" e dividimos $10r$ por $q$). Há duas possibilidades:
+
+::: letlist
+1. Em algum passo o resto é $0$. A divisão termina e a decimal é **exata**.
+2. O resto nunca é $0$. Então todos os restos estão entre $1$ e $q-1$, que são apenas $q-1$ valores possíveis. Depois de no máximo $q$ passos, algum resto se repete. Como cada resto determina o algarismo e o resto seguintes, a partir dessa repetição a sequência de algarismos passa a se repetir para sempre: a decimal é **periódica**, com período de no máximo $q-1$ algarismos.
+:::
+
+*Volta.* Uma decimal exata é uma fração de denominador potência de $10$, como $0{,}25=\dfrac{25}{100}$. Seja agora $x$ uma decimal periódica, com $m$ algarismos antes do período e um período $P$ de $k$ algarismos. Multiplicando por $10^m$, empurramos para a parte inteira os algarismos que não se repetem:
+
+$$
+10^m x=A+y,
+\qquad
+y=0{,}PPP\ldots
+$$
+
+em que $A$ é inteiro. Multiplicando $y$ por $10^k$, o período anda $k$ casas para a esquerda:
+
+$$
+10^k y=P+0{,}PPP\ldots=P+y.
+$$
+
+Subtraindo $y$ dos dois lados,
+
+$$
+(10^k-1)\,y=P
+\quad\Longrightarrow\quad
+y=\frac{P}{10^k-1}.
+$$
+
+Portanto,
+
+$$
+x=\frac{A+y}{10^m}=\frac{A(10^k-1)+P}{10^m\,(10^k-1)},
+$$
+
+que é uma razão entre inteiros, com denominador não nulo. Logo $x\in\mathbb Q$. $\blacksquare$
+
+::: {#exm-dizima .nivel-2}
+Escreva $\dfrac4{11}$ na forma decimal, acompanhando os restos da divisão. Depois, faça o caminho de volta para $0{,}3636\ldots$ e para $0{,}1666\ldots$
+
+![Os restos da divisão de $4$ por $11$ se repetem em ciclo](figuras/cap01/restos.png){#fig-restos width="45%" fig-alt="Ciclo entre os restos 4 e 7: de 4 sai uma seta para 7 marcada com o algarismo 3, e de 7 volta uma seta para 4 marcada com o algarismo 6."}
+
+*Resolução.* Na divisão de $4$ por $11$:
+
+$$
+\begin{aligned}
+40&=3\cdot11+7 &&\text{algarismo }3,\text{ resto }7\\
+70&=6\cdot11+4 &&\text{algarismo }6,\text{ resto }4\\
+40&=3\cdot11+7 &&\text{o resto }4\text{ voltou: tudo se repete}
+\end{aligned}
+$$
+
+Logo $\dfrac4{11}=0{,}3636\ldots$, com período $36$. Só apareceram os restos $4$ e $7$, e o ciclo entre eles é exatamente o da demonstração anterior.
+
+Na volta, seja $x=0{,}3636\ldots$ Aqui $m=0$ e $k=2$:
+
+$$
+100x=36{,}3636\ldots
+\quad\Longrightarrow\quad
+100x-x=36
+\quad\Longrightarrow\quad
+x=\frac{36}{99}=\frac{4}{11}.
+$$
+
+Para $z=0{,}1666\ldots$, há um algarismo antes do período ($m=1$) e o período tem um algarismo ($k=1$):
+
+$$
+10z=1{,}666\ldots
+\qquad
+100z=16{,}666\ldots
+\quad\Longrightarrow\quad
+100z-10z=15
+\quad\Longrightarrow\quad
+z=\frac{15}{90}=\frac16.
+$$
+
+:::
+
+## O problema que abalou a Matemática
+
+No sul da Itália, por volta de 530 a.C., o filósofo e matemático grego Pitágoras fundou em Crotona uma comunidade quase religiosa. Seus seguidores, os pitagóricos, viviam sob regras rígidas e guardavam em segredo boa parte de suas descobertas. A frase que resumia sua visão de mundo era simples e absoluta: *tudo é número* — mais precisamente, tudo podia ser expresso como razão entre números inteiros.
+
+Foi dentro dessa própria comunidade, ironicamente, que essa crença foi destruída.
+
+Considere um quadrado cujo lado mede exatamente uma unidade.
+
+![A diagonal do quadrado de lado $1$](figuras/cap01/diagonal.png){#fig-diagonal width="35%" fig-alt="Quadrado de lado 1 com a diagonal d traçada, dividindo-o em dois triângulos retângulos de catetos 1 e 1."}
+
+A pergunta parecia inocente: quanto mede a diagonal? A diagonal divide o quadrado em dois triângulos retângulos de catetos $1$ e $1$. Pelo teorema de Pitágoras — batizado em homenagem ao fundador daquela comunidade —,
+
+$$
+d^2=1^2+1^2=2
+\quad\Longrightarrow\quad
+d=\sqrt2.
+$$
+
+Um dos membros da irmandade, Hipaso de Metaponto, teria demonstrado — com um argumento muito parecido com o que veremos a seguir — que esse número não pode, de forma alguma, ser escrito como razão entre dois inteiros. A diagonal de um quadrado comum contradizia o dogma central da irmandade.
+
+::: tema
+Curiosidade
+:::
+
+Segundo uma tradição bastante conhecida — embora historicamente discutida —, os pitagóricos ficaram tão perturbados com essa descoberta que decidiram mantê-la em segredo. A lenda conta que Hipaso a revelou fora da irmandade e, por essa traição, morreu afogado no mar. Não há como confirmar os detalhes depois de vinte e cinco séculos, e é bem possível que seja apenas uma lenda. Mas ela sobrevive porque captura algo real: a irracionalidade de $\sqrt2$ foi um terremoto filosófico, capaz de abalar a concepção grega de que o universo poderia ser descrito inteiramente por razões entre inteiros.
+
+Números como $\sqrt2$, que não podem ser escritos como razão entre inteiros, são chamados **irracionais**. Pela @eq-criterio-decimal, são exatamente os números cuja expansão decimal é infinita e não periódica.
+
+::: {.eq .nivel-1 rotulo="Definição"}
+$$
+\mathbb I=\{x\;;\;x\text{ tem expansão decimal infinita e não periódica}\}
+$$ {#eq-irracionais}
+:::
+
+São exemplos de irracionais $\sqrt2$, $\sqrt5$, $\pi$ e o número $e$, que aparece em juros compostos e no crescimento de populações.
+
+Para provar que $\sqrt2$ é irracional, precisamos antes de um fato sobre números pares.
+
+::: {.eq .nivel-1 rotulo="Demonstrável"}
+$$
+p^2\text{ é par}\;\Longrightarrow\;p\text{ é par},\qquad p\in\mathbb Z
+$$ {#eq-lema-par}
+:::
+
+::: tema
+Demonstração
+:::
+
+Vamos mostrar a afirmação equivalente: *se $p$ é ímpar, então $p^2$ é ímpar*. Todo ímpar se escreve como $p=2m+1$, com $m\in\mathbb Z$. Então
+
+$$
+p^2=(2m+1)^2=4m^2+4m+1=2\,(2m^2+2m)+1,
+$$
+
+que é o dobro de um inteiro mais $1$, ou seja, um número ímpar. Assim, $p^2$ só pode ser par quando $p$ for par. $\blacksquare$
+
+::: {.eq .nivel-2 rotulo="Demonstrável"}
+$$
+\sqrt2\notin\mathbb Q
+$$ {#eq-raiz-dois}
+:::
+
+::: tema
+Demonstração — a irracionalidade de $\sqrt2$
+:::
+
+Este é um dos exemplos mais elegantes de demonstração por absurdo: supomos o contrário do que queremos provar e mostramos que essa suposição leva a uma contradição.
+
+Suponha que $\sqrt2$ seja racional. Como $\sqrt2>0$, podemos escrever
+
+$$
+\sqrt2=\frac pq,
+$$
+
+com $p$ e $q$ inteiros positivos. Podemos ainda supor que a fração está na forma **irredutível**, isto é, que $p$ e $q$ não têm fator comum maior que $1$ — se tivessem, bastaria simplificá-la antes.
+
+Elevando ao quadrado os dois lados e multiplicando por $q^2$:
+
+$$
+2=\frac{p^2}{q^2}
+\quad\Longrightarrow\quad
+p^2=2q^2.
+$$
+
+Então $p^2$ é o dobro de um inteiro, isto é, $p^2$ é par. Pela @eq-lema-par, $p$ é par, e podemos escrever $p=2k$, com $k$ inteiro positivo. Substituindo:
+
+$$
+(2k)^2=2q^2
+\quad\Longrightarrow\quad
+4k^2=2q^2
+\quad\Longrightarrow\quad
+q^2=2k^2.
+$$
+
+Agora é $q^2$ que é par, e, pela mesma @eq-lema-par, $q$ também é par.
+
+Mas, se $p$ e $q$ são ambos pares, têm o fator comum $2$, o que contradiz a hipótese de que $\dfrac pq$ era irredutível. A suposição inicial é falsa: $\sqrt2$ não pode ser escrito como razão entre inteiros, ou seja, $\sqrt2$ é irracional. $\blacksquare$
+
+::: {#exm-raiz-dois-reta .nivel-2}
+Mostre como marcar exatamente o ponto $\sqrt2$ na reta numérica com régua e compasso e verifique que $1{,}41<\sqrt2<1{,}42$.
+
+![Transportando a diagonal do quadrado para a reta com o compasso](figuras/cap01/raiz-dois.png){#fig-raiz-dois width="50%" fig-alt="Quadrado de lado 1 apoiado sobre o segmento de 0 a 1 da reta, com a diagonal partindo do zero. Um arco com centro no zero leva a extremidade da diagonal até a reta, no ponto raiz de 2, entre 1 e 2."}
+
+*Resolução.* Construímos sobre o segmento de $0$ a $1$ um quadrado de lado $1$. Sua diagonal, que parte do ponto $0$, mede $\sqrt2$, como vimos. Com a ponta seca do compasso em $0$ e abertura igual à diagonal, traçamos um arco até a reta: o ponto de encontro está a distância $\sqrt2$ do zero, ou seja, é o ponto $\sqrt2$.
+
+Para localizá-lo entre decimais, comparamos quadrados. Como $x\mapsto x^2$ é crescente para $x>0$, basta ver onde $2$ se encaixa:
+
+$$
+1{,}41^2=1{,}9881<2
+\qquad\text{e}\qquad
+1{,}42^2=2{,}0164>2,
+$$
+
+logo $1{,}41<\sqrt2<1{,}42$. Podemos continuar o processo indefinidamente — $\sqrt2=1{,}41421356\ldots$ —, mas, pela @eq-raiz-dois, os algarismos nunca vão terminar nem entrar em um período.
+:::
+
+## Os números reais
+
+Agora temos dois grandes conjuntos: os racionais, de decimal exata ou periódica, e os irracionais, de decimal infinita e não periódica. Toda expansão decimal se encaixa em exatamente um desses dois casos, e os dois tipos aparecem naturalmente na descrição de medidas. Por isso é conveniente reuni-los em um único conjunto, o dos números **reais**. Dentro dele, os naturais estão contidos nos inteiros, que estão contidos nos racionais; os irracionais formam a parte que fica de fora dos racionais.
+
+::: {.eq .nivel-1 rotulo="Definição"}
+$$
+\mathbb R=\mathbb Q\cup\mathbb I
+$$ {#eq-reais}
+:::
+
+![Os conjuntos numéricos](figuras/cap01/conjuntos.png){#fig-conjuntos width="65%" fig-alt="Retângulo maior marcado R. Dentro dele, um retângulo Q que contém Z, que contém N; ao lado de Q, separado, um retângulo I."}
+
+::: tema
+Observação importante
+:::
+
+Diferentemente do que ocorre entre $\mathbb N$, $\mathbb Z$ e $\mathbb Q$, os conjuntos $\mathbb Q$ e $\mathbb I$ não têm elementos em comum:
+
+$$
+\mathbb Q\cap\mathbb I=\varnothing.
+$$
+
+Por isso a reunião $\mathbb R=\mathbb Q\cup\mathbb I$ é uma **partição** do conjunto dos reais: todo real é racional ou irracional, e nunca as duas coisas ao mesmo tempo.
+
+::: tema
+Um pouco de história — o Hotel de Hilbert e os infinitos desiguais
+:::
+
+Se $\mathbb N$, $\mathbb Z$, $\mathbb Q$ e $\mathbb R$ são todos infinitos, faz sentido perguntar: existe mais de um "tamanho" de infinito? A resposta, descoberta pelo matemático alemão Georg Cantor no fim do século XIX, é surpreendente: sim.
+
+Cantor mostrou que é possível colocar $\mathbb N$, $\mathbb Z$ e $\mathbb Q$ em correspondência um a um entre si — a mesma ideia de correspondência do pastor com suas pedrinhas, no início deste capítulo. Esses conjuntos, por mais estranho que pareça, têm "a mesma quantidade" de elementos, e chamamos essa quantidade de infinito **enumerável**.
+
+Mas Cantor também demonstrou, com um argumento de 1891 hoje conhecido como *diagonal de Cantor*, que é **impossível** construir uma correspondência um a um entre $\mathbb N$ e $\mathbb R$. Os reais formam um infinito estritamente maior que o dos naturais.
+
+O matemático alemão David Hilbert ilustrou essas ideias, em uma palestra de 1924, com uma história hoje famosa: o Hotel de Hilbert. Um hotel com infinitos quartos, todos ocupados, ainda consegue acomodar um novo hóspede — basta pedir que cada hóspede se mude do quarto $n$ para o quarto $n+1$, liberando o primeiro. O hotel consegue até acomodar infinitos novos hóspedes de uma vez, mandando quem está no quarto $n$ para o quarto $2n$. Mas, pelo resultado de Cantor, esse mesmo hotel jamais conseguiria hospedar todos os números reais entre $0$ e $1$: por maior que seja, o infinito enumerável de quartos não é suficiente.
+
+Essa descoberta foi tão perturbadora para alguns matemáticos da época quanto a irracionalidade de $\sqrt2$ havia sido para os pitagóricos, dois mil e quatrocentos anos antes. A história dos números tem o hábito de se repetir.
+
+::: tema
+Curiosidade — o dia em que quase legislaram o valor de $\pi$
+:::
+
+Em 1897, um projeto de lei apresentado na Assembleia Legislativa do estado americano de Indiana tentou estabelecer por lei um método (matematicamente incorreto) de calcular a área do círculo, o que equivaleria, na prática, a fixar um valor errado para $\pi$. O projeto foi aprovado por unanimidade na Câmara, mas foi barrado no Senado estadual depois que um professor de matemática, que estava por acaso no prédio naquele dia, alertou os senadores sobre o erro. $\pi$ segue sendo irracional — e, mais do que isso, **transcendente**: não é raiz de nenhuma equação polinomial com coeficientes inteiros, como demonstrou o matemático alemão Ferdinand von Lindemann em 1882.
+
+## Uma visão geral
+
+Cada conjunto numérico nasceu para resolver um problema diferente.
+
+$$
+\boxed{\mathbb N\subset\mathbb Z\subset\mathbb Q\subset\mathbb R}
+\qquad\qquad
+\boxed{\mathbb I\subset\mathbb R,\quad\mathbb Q\cap\mathbb I=\varnothing}
+$$
+
+Essa sequência representa muito mais do que uma relação de inclusão. Ela conta uma história — a história da própria evolução da Matemática. Sempre que um problema parecia impossível de resolver, a humanidade descobria que não era a realidade que estava errada. Era a linguagem matemática que precisava crescer.
+
+## Intervalos: recortando a reta real
+
+Em muitas situações práticas não precisamos de todos os números reais, mas apenas de um pedaço contínuo da reta. A esses pedaços damos o nome de **intervalos**. Sejam $a$ e $b$ reais, com $a<b$.
+
+::: {.eq .nivel-1 rotulo="Definição"}
+$$
+\begin{aligned}
+[a,b]&=\{x\in\mathbb R\;;\;a\le x\le b\} &&\text{(I) fechado}\\
+(a,b)&=\{x\in\mathbb R\;;\;a< x< b\} &&\text{(II) aberto}\\
+[a,b)&=\{x\in\mathbb R\;;\;a\le x< b\} &&\text{(III) fechado em }a\text{, aberto em }b\\
+(a,b]&=\{x\in\mathbb R\;;\;a< x\le b\} &&\text{(IV) aberto em }a\text{, fechado em }b
+\end{aligned}
+$$ {#eq-intervalos}
+:::
+
+![Os quatro tipos de intervalo limitado na reta real](figuras/cap01/intervalos.png){#fig-intervalos width="65%" fig-alt="Quatro retas numeradas de I a IV. Em todas, o trecho entre a e b está destacado. Em I, as duas extremidades são bolinhas cheias; em II, vazias; em III, a é cheia e b vazia; em IV, a é vazia e b cheia."}
+
+A bolinha cheia indica que a extremidade **pertence** ao intervalo; a vazia, que **não pertence**. Em (I), $a$ e $b$ pertencem ao intervalo. Em (II), nenhum dos dois pertence: o intervalo contém números tão próximos de $a$ e de $b$ quanto quisermos, mas não os próprios $a$ e $b$. Em (III) e (IV), apenas uma das extremidades pertence.
+
+::: tema
+Observação
+:::
+
+Intervalos ilimitados são indicados com o símbolo $\infty$, que nunca é incluído, porque não é um número:
+
+$$
+[a,+\infty)=\{x\in\mathbb R\;;\;x\ge a\}
+\qquad\qquad
+(-\infty,b)=\{x\in\mathbb R\;;\;x< b\}.
+$$
+
+::: {#exm-intervalos .nivel-2}
+Sejam $A=[-2,3)$ e $B=(1,+\infty)$. Determine $A\cap B$ e $A\cup B$ e represente-os na reta.
+
+![Os intervalos $A$ e $B$ e sua interseção](figuras/cap01/uniao-intersecao.png){#fig-uniao-intersecao width="65%" fig-alt="Três retas. Na primeira, A de menos 2, cheia, a 3, vazia. Na segunda, B a partir de 1, vazia, até o infinito. Na terceira, a interseção de 1 a 3, com as duas extremidades vazias."}
+
+*Resolução.* Em símbolos, $A=\{x\;;\;-2\le x<3\}$ e $B=\{x\;;\;x>1\}$.
+
+A **interseção** reúne os $x$ que satisfazem as duas condições ao mesmo tempo: $x\ge-2$, $x>1$ e $x<3$. A condição $x>1$ já garante $x\ge-2$, então sobra
+
+$$
+A\cap B=\{x\;;\;1<x<3\}=(1,3).
+$$
+
+O $1$ fica de fora porque não pertence a $B$; o $3$, porque não pertence a $A$.
+
+A **união** reúne os $x$ que estão em pelo menos um dos dois. Todo $x\ge-2$ está em $A$ (se $x<3$) ou em $B$ (se $x\ge3$, pois então $x>1$). Nenhum $x<-2$ está em algum deles. Logo,
+
+$$
+A\cup B=[-2,+\infty).
+$$
+
+:::
+
+::: tema
+Resumo do capítulo
+:::
+
+::: letlist
+1. $\mathbb N$ surgiu da necessidade de **contar**, nos ossos de Ishango e de Lebombo e nas pedrinhas do pastor. Por trás da contagem está a ideia de **correspondência um a um**.
+2. $\mathbb Z$ surgiu da necessidade de representar **perdas e dívidas**, das barras vermelhas e pretas da China antiga às fortunas e dívidas de Brahmagupta.
+3. $\mathbb Q$ surgiu da necessidade de representar **divisões e partes**, desde as frações unitárias do Papiro de Rhind. Os racionais são exatamente os números de decimal exata ou periódica.
+4. $\mathbb I$ surgiu da necessidade de representar **medidas que fogem às frações**, como a diagonal do quadrado. Seus números têm decimal infinita e não periódica, e $\sqrt2$ é o exemplo clássico, provado por absurdo.
+5. $\mathbb R=\mathbb Q\cup\mathbb I$ reúne tudo o que precisamos para descrever grandezas contínuas e será o cenário de todos os capítulos seguintes. Seus pedaços contínuos são os **intervalos**.
+:::
+
+Da pedrinha do pastor ao infinito de Cantor, cada etapa dessa história nasceu da mesma pergunta, repetida em diferentes disfarces ao longo de milênios: *os números que eu conheço bastam para descrever o mundo que estou vendo?* Sempre que a resposta foi não, a Matemática cresceu.
+
+## Simulação interativa {.unnumbered}
+
+::: {.simulacao}
+```{=html}
+<iframe class="simulacao-quadro" src="../../interativos/conjuntos.html" loading="lazy" title="Simulação: Conjuntos numéricos e intervalos"></iframe>
+<p class="simulacao-rodape"><span>Roda no seu navegador, sem instalar nada. A primeira abertura leva alguns segundos.</span> <a href="../../interativos/conjuntos.html" target="_blank" rel="noopener">Abrir em tela cheia ↗</a></p>
+```
+:::
+
+## Exercícios resolvidos
+
+::: {#exm-classificacao .nivel-1}
+Classifique cada número, indicando a quais conjuntos ($\mathbb N$, $\mathbb Z$, $\mathbb Q$, $\mathbb I$, $\mathbb R$) ele pertence:
+
+$$
+7,\qquad -3,\qquad \frac25,\qquad \sqrt9,\qquad \sqrt7,\qquad 0{,}333\ldots
+$$
+
+![Cada número na região mais interna a que pertence](figuras/cap01/classificacao.png){#fig-classificacao width="65%" fig-alt="Diagrama dos conjuntos numéricos com os números do exemplo: 7 e raiz de 9 dentro de N; menos 3 em Z fora de N; dois quintos e 0,333... em Q fora de Z; raiz de 7 em I."}
+
+*Resolução.*
+
+::: letlist
+1. $7$: natural, inteiro, racional e real, pois $7\in\mathbb N\subset\mathbb Z\subset\mathbb Q\subset\mathbb R$.
+2. $-3$: inteiro, racional e real, mas não natural.
+3. $\dfrac25=0{,}4$: racional e real, mas não inteiro.
+4. $\sqrt9=3$: atenção, a raiz é exata! Logo é natural, inteiro, racional e real.
+5. $\sqrt7$: irracional e real. Como $2^2=4<7<9=3^2$, temos $2<\sqrt7<3$, e $\sqrt7$ não é inteiro. A prova de que também não é uma fração segue o mesmo roteiro da de $\sqrt2$, trocando a paridade pela divisibilidade por $7$ — compare com o Exercício proposto (v), feito para $\sqrt3$.
+6. $0{,}333\ldots$: decimal periódica, logo racional (é igual a $\frac13$) e real.
+:::
+
+:::
+
+::: {#exm-solucao-z-q .nivel-1}
+Determine o conjunto solução de $2x-5=0$ em $\mathbb Z$ e depois em $\mathbb Q$.
+
+![A solução $\frac52$ cai entre dois inteiros](figuras/cap01/solucao-z-q.png){#fig-solucao-z-q width="60%" fig-alt="Reta com os inteiros de menos 1 a 5 marcados como bolinhas. O ponto cinco meios, entre 2 e 3, está destacado e não coincide com nenhum inteiro."}
+
+*Resolução.* Somando $5$ aos dois lados e depois dividindo por $2$:
+
+$$
+2x-5=0
+\quad\Longrightarrow\quad
+2x=5
+\quad\Longrightarrow\quad
+x=\frac52=2{,}5.
+$$
+
+Em $\mathbb Z$: como $\dfrac52\notin\mathbb Z$ (fica entre $2$ e $3$), nenhum inteiro satisfaz a equação, e $S=\varnothing$.
+
+Em $\mathbb Q$: como $\dfrac52\in\mathbb Q$, temos $S=\left\{\dfrac52\right\}$.
+
+Esse exemplo mostra, na prática, a ideia central deste capítulo: **o conjunto numérico escolhido determina quais problemas podem ser resolvidos.**
+:::
+
+::: {#exm-soma-irracionais .nivel-3}
+Prove que $\sqrt6$ é irracional e conclua que $\sqrt2+\sqrt3$ também é irracional.
+
+![$\sqrt2+\sqrt3\approx3{,}146$ como dois saltos na reta](figuras/cap01/soma-irracionais.png){#fig-soma-irracionais width="75%" fig-alt="Reta de 0 a 3,5 com dois saltos encadeados: de 0 até raiz de 2, cerca de 1,414, e daí mais raiz de 3, cerca de 1,732, chegando a aproximadamente 3,146."}
+
+*Resolução.* **1) $\sqrt6$ é irracional.** Suponha, por absurdo, $\sqrt6=\dfrac pq$, com $p,q$ inteiros positivos e a fração irredutível. Então
+
+$$
+p^2=6q^2=2\,(3q^2),
+$$
+
+logo $p^2$ é par e, pela @eq-lema-par, $p=2k$ para algum inteiro $k$. Substituindo:
+
+$$
+4k^2=6q^2
+\quad\Longrightarrow\quad
+2k^2=3q^2.
+$$
+
+O lado esquerdo é par, então $3q^2$ é par. Se $q$ fosse ímpar, $q^2$ seria ímpar e $3q^2$, produto de dois ímpares, também seria ímpar. Logo $q$ é par. Mas então $p$ e $q$ são pares, contradizendo a irredutibilidade. Portanto $\sqrt6\notin\mathbb Q$.
+
+**2) $\sqrt2+\sqrt3$ é irracional.** Suponha, por absurdo, que $\sqrt2+\sqrt3=r$, com $r$ racional. Elevando ao quadrado:
+
+$$
+(\sqrt2+\sqrt3)^2=2+2\sqrt2\sqrt3+3=5+2\sqrt6=r^2
+\quad\Longrightarrow\quad
+\sqrt6=\frac{r^2-5}{2}.
+$$
+
+Como $r$ é racional, $r^2-5$ também é, e dividir um racional por $2$ ainda dá um racional. Assim $\sqrt6$ seria racional, o que contradiz a parte 1. Logo $\sqrt2+\sqrt3$ é irracional. $\blacksquare$
+
+Na reta, $\sqrt2+\sqrt3\approx1{,}414+1{,}732=3{,}146$. O valor fica perto de $\pi\approx3{,}1416$, mas não é igual: são dois irracionais diferentes.
+:::
+
+## Exercícios propostos
+
+::: letlist
+1. Classifique os números $-8$, $\dfrac13$, $\sqrt{16}$, $\sqrt2$ e $\pi$ quanto aos conjuntos $\mathbb N$, $\mathbb Z$, $\mathbb Q$, $\mathbb I$ e $\mathbb R$.
+2. Escreva na forma de fração irredutível: (a) $0{,}777\ldots$; (b) $1{,}2525\ldots$; (c) $0{,}2777\ldots$
+3. Dê um exemplo de dois números irracionais cuja soma seja racional, e outro de dois irracionais cujo produto seja racional.
+4. Represente na reta numérica os intervalos $[-2,3)$ e $(-\infty,1]$ e determine sua interseção e sua união.
+5. (Desafio) Utilizando o mesmo tipo de argumento usado para $\sqrt2$, mostre que $\sqrt3$ é irracional. Sugestão: prove antes que, se $p^2$ é múltiplo de $3$, então $p$ é múltiplo de $3$, analisando os casos $p=3m+1$ e $p=3m+2$.
+6. Explique, com suas próprias palavras, por que $\mathbb N\subset\mathbb Z\subset\mathbb Q\subset\mathbb R$, mas $\mathbb I\not\subset\mathbb Q$.
+7. (Desafio) No Hotel de Hilbert, todos os quartos estão ocupados quando chegam dois ônibus, cada um com infinitos passageiros numerados $1,2,3,\ldots$ Proponha uma regra de mudança de quartos que acomode todos.
+:::

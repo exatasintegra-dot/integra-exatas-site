@@ -1,0 +1,142 @@
+project:
+  type: website
+  output-dir: _site
+  resources:
+    - matematica/algebra/apostila-algebra.pdf
+    - "matematica/**/*.pdf"
+    - "fisica/**/*.pdf"
+    - "experimentos/**/*.pdf"
+    - "interativos/*.html"
+
+website:
+  title: "Integra Exatas"
+  site-url: "https://exatasintegra-dot.github.io/integra-exatas-site/"
+  favicon: recursos/logo-integra-exatas.png
+  navbar:
+    logo: recursos/logo-integra-exatas.png
+    logo-alt: "Logo Integra Exatas"
+    title: "INTEGRA EXATAS"
+    background: "#173B68"
+    foreground: "#FFFFFF"
+    left:
+      - text: "Início"
+        href: index.qmd
+      - text: "Matemática"
+        menu:
+          - text: "Álgebra"
+            href: matematica/algebra/index.qmd
+          - text: "Aritmética"
+            href: matematica/aritmetica/index.qmd
+          - text: "Geometria"
+            href: matematica/geometria/index.qmd
+      - text: "Física"
+        menu:
+          - text: "Visão geral"
+            href: fisica/index.qmd
+          - text: "Mecânica"
+            href: fisica/mecanica/index.qmd
+          - text: "Termodinâmica"
+            href: fisica/termodinamica/index.qmd
+          - text: "Eletromagnetismo"
+            href: fisica/eletromagnetismo/index.qmd
+          - text: "Óptica"
+            href: fisica/optica/index.qmd
+          - text: "Ondulatória"
+            href: fisica/ondulatoria/index.qmd
+          - text: "Física Moderna"
+            href: fisica/fisica-moderna/index.qmd
+      - text: "Experimentos"
+        menu:
+          - text: "Visão geral"
+            href: experimentos/index.qmd
+          - text: "Mecânica"
+            href: experimentos/mecanica/index.qmd
+          - text: "Termodinâmica"
+            href: experimentos/termodinamica/index.qmd
+          - text: "Eletromagnetismo"
+            href: experimentos/eletromagnetismo/index.qmd
+          - text: "Óptica"
+            href: experimentos/optica/index.qmd
+    search: true
+    page-navigation: true
+  sidebar:
+    - title: "Matemática"
+      style: "docked"
+      background: light
+      contents:
+        - section: "Álgebra"
+          contents:
+            - matematica/algebra/index.qmd
+            - text: "1 · Conjuntos Numéricos"
+              href: matematica/algebra/cap01-conjuntos.qmd
+            - text: "2 · Equações do 1º Grau"
+              href: matematica/algebra/cap02-equacoes-primeiro-grau.qmd
+            - text: "3 · Equações do 2º Grau"
+              href: matematica/algebra/cap03-equacoes-segundo-grau.qmd
+        - section: "Aritmética"
+          contents:
+            - matematica/aritmetica/index.qmd
+        - section: "Geometria"
+          contents:
+            - matematica/geometria/index.qmd
+    - title: "Física"
+      contents:
+        - fisica/index.qmd
+        - section: "Mecânica"
+          contents:
+            - fisica/mecanica/index.qmd
+            - text: "1 · Introdução à Cinemática"
+              href: fisica/mecanica/cap01-cinematica.qmd
+            - text: "2 · Vetores"
+              href: fisica/mecanica/cap02-vetores.qmd
+            - text: "3 · Lançamentos"
+              href: fisica/mecanica/cap03-lancamentos.qmd
+        - section: "Outras áreas"
+          contents:
+            - fisica/termodinamica/index.qmd
+            - fisica/eletromagnetismo/index.qmd
+            - fisica/optica/index.qmd
+            - fisica/ondulatoria/index.qmd
+            - fisica/fisica-moderna/index.qmd
+    - title: "Experimentos"
+      contents:
+        - experimentos/index.qmd
+        - section: "Mecânica"
+          contents:
+            - experimentos/mecanica/index.qmd
+            - text: "Pêndulo Improvisado"
+              href: experimentos/mecanica/pendulo.qmd
+        - section: "Termodinâmica"
+          contents:
+            - experimentos/termodinamica/index.qmd
+            - text: "Garrafa e Balão"
+              href: experimentos/termodinamica/garrafa-balao.qmd
+        - section: "Eletromagnetismo"
+          contents:
+            - experimentos/eletromagnetismo/index.qmd
+            - text: "Eletroímã com Prego e Pilha"
+              href: experimentos/eletromagnetismo/eletroima.qmd
+        - section: "Óptica"
+          contents:
+            - experimentos/optica/index.qmd
+            - text: "Câmara Escura"
+              href: experimentos/optica/camara-escura.qmd
+
+format:
+  html:
+    theme:
+      - cosmo
+      - custom.scss
+      - estilo/apostila.scss
+    css: estilo/fontes.css
+    include-after-body: estilo/simulacoes.html
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    smooth-scroll: true
+    code-copy: true
+    math: mathjax
+    lang: pt-BR
+
+execute:
+  freeze: auto

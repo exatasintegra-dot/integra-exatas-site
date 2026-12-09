@@ -1,0 +1,8 @@
+---
+title: "Aritmética"
+subtitle: "Os números e as operações fundamentais"
+---
+
+Nesta seção ficarão os capítulos de Aritmética: sistemas de numeração, operações, divisibilidade, frações, potências, raízes e outros fundamentos numéricos.
+
+Os capítulos serão adicionados aqui à medida que os materiais estiverem prontos.

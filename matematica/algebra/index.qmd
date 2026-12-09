@@ -1,0 +1,40 @@
+---
+title: "Álgebra"
+subtitle: "Linguagem matemática, relações e estruturas"
+number-sections: false
+toc-title: "Nesta página"
+body-classes: algebra-inicio
+---
+
+A Álgebra permite representar quantidades, padrões e relações por meio de símbolos. Cada capítulo começa com uma história, constrói as ideias passo a passo, com exemplos resolvidos e demonstrações completas, e termina com um resumo, exercícios resolvidos e exercícios propostos.
+
+```{=html}
+<div class="chapter-cards">
+  <a class="chapter-card" href="cap01-conjuntos.html">
+    <span class="chapter-num">CAPÍTULO 1</span>
+    <h3>Conjuntos Numéricos</h3>
+    <p>Do osso de Ishango ao infinito de Cantor: naturais, inteiros, racionais, irracionais, reais e intervalos.</p>
+    <span class="chapter-go">Ler o capítulo ↗</span>
+  </a>
+  <a class="chapter-card" href="cap02-equacoes-primeiro-grau.html">
+    <span class="chapter-num">CAPÍTULO 2</span>
+    <h3>Expressões Algébricas e Equações do 1º Grau</h3>
+    <p>A balança de al-Khwarizmi, os princípios de equivalência, módulo e problemas contextualizados.</p>
+    <span class="chapter-go">Ler o capítulo ↗</span>
+  </a>
+  <a class="chapter-card" href="cap03-equacoes-segundo-grau.html">
+    <span class="chapter-num">CAPÍTULO 3</span>
+    <h3>Equações do 2º Grau</h3>
+    <p>Completar quadrados, a fórmula geral, o discriminante, as relações de Girard e o valor extremo.</p>
+    <span class="chapter-go">Ler o capítulo ↗</span>
+  </a>
+</div>
+
+<div class="downloads">
+  <a class="pdf-download" href="apostila-algebra.pdf" download>Baixar a apostila completa em PDF <span aria-hidden="true">↓</span></a>
+</div>
+```
+
+## Como ler as equações e os exemplos
+
+As equações e os exemplos trazem um marcador de nível, do I ao III. As equações são marcadas como **Definição**, **Propriedade** ou **Demonstrável**; quando são demonstráveis, a demonstração completa aparece logo em seguida, passo a passo.
