@@ -1,0 +1,314 @@
+---
+title: "Pêndulo Improvisado"
+subtitle: "Experimento de Mecânica · sequência de 4 aulas"
+number-sections: true
+number-depth: 0
+number-offset: [2]
+crossref:
+  chapters: true
+toc-title: "Neste roteiro"
+---
+
+```{=html}
+<div class="downloads">
+  <a class="pdf-download" href="roteiro-pendulo.pdf" download>Baixar o roteiro em PDF <span aria-hidden="true">↓</span></a>
+  <a class="pdf-download secundario" href="relatorio-pendulo.pdf" download>Modelo de relatório para imprimir <span aria-hidden="true">↓</span></a>
+  <a class="pdf-download secundario" href="../apostila-experimentos.pdf" download>Apostila completa <span aria-hidden="true">↓</span></a>
+</div>
+```
+
+## Objetivo
+
+Verificar experimentalmente que o período de um pêndulo simples depende do comprimento do fio, mas não depende da massa pendurada nem da amplitude (para pequenas oscilações), e utilizar essa relação para medir a aceleração da gravidade local.
+
+## Materiais
+
+- Barbante, linha de pipa ou fio dental (cerca de $1{,}5\ \text{m}$);
+- Um objeto pequeno e pesado para servir de massa: porca, parafuso grande, cadeado ou chaveiro de metal (de preferência dois objetos de massas diferentes);
+- Fita adesiva larga;
+- Fita métrica ou trena (pode ser a régua da lousa);
+- Cronômetro do celular;
+- Transferidor (opcional);
+- Uma mesa, porta ou batente onde o fio possa ser preso.
+
+## Descrição
+
+Os estudantes constroem um pêndulo prendendo uma pequena massa na extremidade de um fio, cuja outra ponta é fixada na borda de uma mesa ou no batente de uma porta. Em seguida, medem o tempo de dez oscilações completas para diferentes comprimentos de fio, trocam a massa e alteram a amplitude, observando quais dessas mudanças afetam o período. Com os dados, constroem o gráfico de $T^2$ em função de $L$ e obtêm um valor experimental para a aceleração da gravidade.
+
+![Pêndulo preso na borda da mesa: o comprimento $L$ vai do ponto de fixação até o **centro** da massa](figuras/pendulo-mesa.png){#fig-pendulo-mesa width="40%" fig-alt="Pêndulo preso na borda da mesa: o comprimento L vai do ponto de fixação até o centro da massa."}
+
+::: {.callout-tip}
+## Dica ao professor
+
+O comprimento $L$ deve ser medido do ponto de fixação até o **centro** da massa, e não até a ponta do fio. Esse detalhe sozinho costuma ser a maior fonte de erro da turma.
+:::
+
+## Aula 1 — Oscilações e movimento harmônico simples
+
+### Abertura
+
+O professor começa com uma pergunta: *se pendurarmos uma porca e um cadeado em fios de mesmo comprimento e os soltarmos juntos, qual deles vai e volta mais rápido?* As respostas são anotadas na lousa e ficam guardadas até a Aula 3. Em seguida, o professor apresenta exemplos de movimentos que se repetem: o balanço do parquinho, o pêndulo de um relógio antigo, uma criança pulando corda, uma mola com um peso pendurado.
+
+### Movimento periódico: período e frequência
+
+Um movimento é **periódico** quando se repete, igual, em intervalos de tempo iguais. Definem-se:
+
+- **Período** ($T$): tempo para completar uma oscilação completa (ida e volta), medido em segundos;
+- **Frequência** ($f$): número de oscilações completas por segundo, medida em hertz ($\text{Hz}$).
+
+Se em um intervalo $\Delta t$ ocorrem $n$ oscilações, então
+
+$$
+T = \frac{\Delta t}{n}, \qquad f = \frac{n}{\Delta t} \quad\Longrightarrow\quad f = \frac{1}{T}.
+$$ {#eq-pend-Tf}
+
+**Exemplo.** Um balanço faz 12 oscilações completas em $30\ \text{s}$. Então $T = 30/12 = 2{,}5\ \text{s}$ e $f = 1/2{,}5 = 0{,}4\ \text{Hz}$.
+
+A **amplitude** ($A$) é o afastamento máximo em relação à posição de equilíbrio. No pêndulo, ela pode ser dada como distância ou como o ângulo máximo $\theta_0$ que o fio faz com a vertical.
+
+### Força restauradora e lei de Hooke
+
+Em todo movimento oscilatório existe uma **posição de equilíbrio** e uma **força restauradora**: uma força que sempre aponta de volta para o equilíbrio. O exemplo mais simples é o de uma mola. Pela lei de Hooke, se a mola é deformada de $x$, ela exerce uma força
+
+$$
+F = -k\,x,
+$$ {#eq-pend-hooke}
+
+em que $k$ é a constante elástica (em $\text{N/m}$). O sinal negativo indica que a força tem sentido oposto ao deslocamento: se a massa vai para a direita ($x>0$), a força aponta para a esquerda, e vice-versa.
+
+Quando a força restauradora é *proporcional* ao deslocamento, como em ([-@eq-pend-hooke]), o movimento recebe o nome de **movimento harmônico simples** (MHS).
+
+### O período do MHS
+
+Para descobrir o período do MHS, usamos uma ideia clássica: *o MHS é a sombra de um movimento circular uniforme*. Imagine uma bolinha girando em uma circunferência de raio $A$ com velocidade angular constante $\omega$, iluminada de cima. A sombra dela no chão vai e volta sobre um segmento de comprimento $2A$.
+
+![O MHS como a sombra de um movimento circular uniforme de raio $A$](figuras/mhs-sombra.png){#fig-mhs-sombra width="35%" fig-alt="O MHS como a sombra de um movimento circular uniforme de raio A."}
+
+No instante $t$, o raio que liga o centro à bolinha faz um ângulo $\omega t$ com o eixo $x$, e a posição da sombra é
+
+$$
+x(t) = A\cos(\omega t).
+$$ {#eq-pendulo-1}
+
+No movimento circular uniforme, a aceleração é centrípeta, aponta para o centro e vale $a_c = \omega^2 A$. A projeção dessa aceleração sobre o eixo $x$ é
+
+$$
+a_x = -\,\omega^2 A\cos(\omega t) = -\,\omega^2 x.
+$$ {#eq-pend-ax}
+
+O sinal negativo aparece porque a aceleração aponta para o centro, ou seja, sempre contra o deslocamento da sombra.
+
+Agora comparamos com a massa presa à mola. Pela segunda lei de Newton, $F = m\,a$, e com ([-@eq-pend-hooke]),
+
+$$
+m\,a = -k\,x \quad\Longrightarrow\quad a = -\frac{k}{m}\,x.
+$$ {#eq-pendulo-2}
+
+Essa é exatamente a forma de ([-@eq-pend-ax]). Portanto, a massa na mola se move como a sombra de um movimento circular com
+
+$$
+\omega^2 = \frac{k}{m} \quad\Longrightarrow\quad \omega = \sqrt{\frac{k}{m}}.
+$$ {#eq-pendulo-3}
+
+Uma volta completa na circunferência corresponde a uma oscilação completa da sombra. Como uma volta tem $2\pi$ radianos, $\omega = 2\pi/T$, e então
+
+$$
+\boxed{\,T = 2\pi\sqrt{\frac{m}{k}}\,}
+$$ {#eq-pend-Tmola}
+
+Dois fatos importantes aparecem aqui e serão usados na próxima aula: o período do MHS **não depende da amplitude** (a amplitude $A$ desapareceu da conta) e depende apenas da razão entre a massa e a constante da força restauradora.
+
+### Fechamento
+
+Como tarefa, os estudantes medem em casa o período de algum movimento repetitivo (um balanço, uma rede, um ventilador oscilante), cronometrando dez oscilações e usando ([-@eq-pend-Tf]).
+
+## Aula 2 — O pêndulo simples e a previsão teórica
+
+### O modelo do pêndulo simples
+
+Um **pêndulo simples** é um modelo ideal: uma massa $m$ pequena (tratada como um ponto) presa a um fio de comprimento $L$, inextensível e de massa desprezível, oscilando sem atrito. O pêndulo do experimento se aproxima desse modelo quando a massa é pequena e pesada comparada ao fio.
+
+### Forças sobre a massa
+
+Quando o fio faz um ângulo $\theta$ com a vertical, atuam sobre a massa:
+
+- o **peso** $P = mg$, vertical, para baixo;
+- a **tração** $\vec T_{\text{fio}}$, ao longo do fio.
+
+![Forças sobre a massa do pêndulo e a decomposição do peso](figuras/pendulo-forcas.png){#fig-pendulo-forcas width="50%" fig-alt="Forças sobre a massa do pêndulo e a decomposição do peso."}
+
+Decompomos o peso em duas direções: ao longo do fio e tangente ao arco de circunferência que a massa descreve. A componente ao longo do fio, $mg\cos\theta$, é equilibrada (junto com a necessidade de força centrípeta) pela tração e não altera a velocidade ao longo da trajetória. A componente tangente,
+
+$$
+F_t = -\,m g \sin\theta,
+$$ {#eq-pend-Ft}
+
+é a força restauradora: ela sempre aponta para a posição mais baixa. O sinal negativo indica que, se a massa está à direita ($\theta > 0$), a força aponta para a esquerda.
+
+### A aproximação de pequenos ângulos
+
+A força ([-@eq-pend-Ft]) é proporcional a $\sin\theta$, e não ao deslocamento. Contudo, para ângulos pequenos, medidos em radianos, vale
+
+$$
+\sin\theta \approx \theta.
+$$ {#eq-pendulo-4}
+
+Os estudantes podem conferir isso na calculadora do celular (em modo radiano):
+
+| Ângulo (graus) | $\theta$ (rad) | $\sin\theta$ | Diferença (%) |
+|:-:|:-:|:-:|:-:|
+| $5^\circ$ | 0,0873 | 0,0872 | 0,13 |
+| $10^\circ$ | 0,1745 | 0,1736 | 0,51 |
+| $15^\circ$ | 0,2618 | 0,2588 | 1,15 |
+| $30^\circ$ | 0,5236 | 0,5000 | 4,72 |
+
+Até cerca de $15^\circ$ a diferença é pequena. Além disso, se a massa percorreu um arco $s$ a partir do ponto mais baixo, a definição de radiano dá $s = L\,\theta$, ou seja, $\theta = s/L$. Substituindo em ([-@eq-pend-Ft]):
+
+$$
+F_t \approx -\,m g\,\theta = -\,\frac{m g}{L}\, s.
+$$ {#eq-pendulo-5}
+
+Agora a força restauradora é proporcional ao deslocamento $s$, como na lei de Hooke. O pêndulo, para pequenas oscilações, realiza um MHS com uma “constante elástica equivalente”
+
+$$
+k_{\text{eq}} = \frac{m g}{L}.
+$$ {#eq-pendulo-6}
+
+### O período do pêndulo
+
+Substituindo $k_{\text{eq}}$ no período do MHS ([-@eq-pend-Tmola]):
+
+$$
+T = 2\pi\sqrt{\frac{m}{k_{\text{eq}}}} = 2\pi\sqrt{\frac{m}{\,mg/L\,}} = 2\pi\sqrt{\frac{m\,L}{m\,g}}
+  \quad\Longrightarrow\quad
+  \boxed{\,T = 2\pi\sqrt{\frac{L}{g}}\,}
+$$ {#eq-pend-T}
+
+A massa se cancela. Isso responde à pergunta da Aula 1: **a porca e o cadeado oscilam com o mesmo período**, desde que os fios tenham o mesmo comprimento. A explicação física é que uma massa maior sofre uma força restauradora maior (o peso é maior), mas também é mais difícil de acelerar (tem mais inércia), e os dois efeitos se compensam exatamente.
+
+Resumo das previsões:
+
+- $T$ **não depende** da massa;
+- $T$ **não depende** da amplitude, para ângulos pequenos;
+- $T$ **aumenta** com o comprimento, proporcionalmente a $\sqrt{L}$: para dobrar o período, é preciso quadruplicar o comprimento.
+
+### Linearização: medindo $g$ com um gráfico
+
+Elevando ([-@eq-pend-T]) ao quadrado,
+
+$$
+T^2 = \frac{4\pi^2}{g}\,L.
+$$ {#eq-pend-T2}
+
+O gráfico de $T^2$ (eixo vertical) em função de $L$ (eixo horizontal) deve ser uma **reta passando pela origem**, com inclinação
+
+$$
+a = \frac{4\pi^2}{g} \quad\Longrightarrow\quad g = \frac{4\pi^2}{a}.
+$$ {#eq-pend-g}
+
+Com $g = 9{,}8\ \text{m/s}^{2}$, a inclinação esperada é $a = 39{,}48/9{,}8 \approx 4{,}03\ \text{s}^{2}\text{/m}$.
+
+### Previsão teórica
+
+Antes do experimento, cada grupo completa a tabela de previsão usando ([-@eq-pend-T]) com $g = 9{,}8\ \text{m/s}^{2}$. Os valores esperados são:
+
+| $L$ ($\text{m}$) | $T$ previsto ($\text{s}$) | Tempo de 10 oscilações ($\text{s}$) | $T^2$ previsto ($\text{s}^{2}$) |
+|:-:|:-:|:-:|:-:|
+| 0,30 | 1,10 | 11,0 | 1,21 |
+| 0,50 | 1,42 | 14,2 | 2,01 |
+| 0,70 | 1,68 | 16,8 | 2,82 |
+| 0,90 | 1,90 | 19,0 | 3,63 |
+| 1,10 | 2,11 | 21,1 | 4,43 |
+
+**Exemplo resolvido** ($L = 0{,}50\ \text{m}$):
+
+$$
+T = 2\pi\sqrt{\frac{0{,}50}{9{,}8}} = 2\pi\sqrt{0{,}0510} = 2\pi \times 0{,}2259 = 1{,}42\ \text{s}.
+$$
+
+### Por que medir 10 oscilações?
+
+Ao acionar e parar o cronômetro, uma pessoa erra cerca de $0{,}2\ \text{s}$ por causa do tempo de reação. Se medir uma única oscilação de $1{,}4\ \text{s}$, esse erro corresponde a cerca de 14% do valor. Medindo 10 oscilações ($14\ \text{s}$) e dividindo por 10, o mesmo erro de $0{,}2\ \text{s}$ fica dividido entre as dez, e o erro no período cai para $0{,}02\ \text{s}$, ou seja, cerca de 1,4%.
+
+::: {.callout-tip}
+## Dica ao professor
+
+Para ângulos maiores, o período cresce um pouco. Uma aproximação útil é $T \approx T_0\left(1 + \theta_0^2/16\right)$, com $\theta_0$ em radianos: para $10^\circ$ o aumento é de apenas 0,2%, para $30^\circ$ chega a 1,7% e para $60^\circ$ passa de 7%. Vale mostrar isso aos alunos na Aula 3, soltando o pêndulo de um ângulo bem grande.
+:::
+
+## Aula 3 — Montagem e medições
+
+### Montagem (15 minutos)
+
+1. Amarrar a massa em uma das pontas do fio com um nó firme.
+2. Prender a outra ponta na borda da mesa com várias voltas de fita adesiva, de modo que o ponto de fixação não escorregue. Se possível, colocar um livro pesado por cima.
+3. Medir o comprimento $L$ do ponto de fixação até o centro da massa e ajustar para $1{,}10\ \text{m}$ (o maior comprimento). Os demais serão obtidos encurtando o fio, enrolando-o em um lápis preso com fita no ponto de fixação, ou refazendo a fixação.
+
+### Parte A — Influência do comprimento (20 minutos)
+
+1. Afastar a massa de modo que o fio faça um ângulo pequeno com a vertical (cerca de $10^\circ$; um afastamento horizontal de aproximadamente $L/6$).
+2. Soltar a massa sem empurrar. Esperar uma ou duas oscilações para o movimento estabilizar.
+3. Iniciar o cronômetro quando a massa passar pelo ponto mais baixo e contar 10 passagens completas pelo mesmo ponto, no mesmo sentido.
+4. Repetir a medida três vezes para cada comprimento, revezando quem cronometra.
+5. Repetir para $L = 0{,}90$; $0{,}70$; $0{,}50$ e $0{,}30\ \text{m}$.
+
+::: {.callout-tip}
+## Dica ao professor
+
+Iniciar o cronômetro no ponto mais baixo, e não no extremo, diminui o erro: ali a massa passa mais rápido, e o instante da passagem é mais fácil de identificar. Peça que um estudante conte em voz alta “zero, um, dois, …” a cada passagem.
+:::
+
+### Parte B — Influência da massa (5 minutos)
+
+Com $L = 0{,}70\ \text{m}$, trocar a massa por um objeto bem mais pesado (ou pendurar duas porcas juntas) e medir novamente o tempo de 10 oscilações.
+
+### Parte C — Influência da amplitude (5 minutos)
+
+Com $L = 0{,}70\ \text{m}$ e a massa original, medir 10 oscilações soltando a massa de cerca de $10^\circ$, $20^\circ$ e $45^\circ$.
+
+::: {.callout-warning}
+## Segurança
+
+Conferir que a fita segura bem o fio antes de soltar massas pesadas. Os estudantes não devem ficar na trajetória do pêndulo, principalmente nas amplitudes grandes da Parte C.
+:::
+
+## Simulação interativa
+
+::: {.simulacao}
+```{=html}
+<iframe class="simulacao-quadro" src="../../interativos/pendulo.html" loading="lazy" title="Simulação: Pêndulo: previsão e medida de g"></iframe>
+<p class="simulacao-rodape"><span>Roda no seu navegador, sem instalar nada. A primeira abertura leva alguns segundos.</span> <a href="../../interativos/pendulo.html" target="_blank" rel="noopener">Abrir em tela cheia ↗</a></p>
+```
+:::
+
+## Aula 4 — Análise dos dados e discussão
+
+### Tratamento dos dados
+
+1. Para cada comprimento, calcular a média das três medidas de 10 oscilações e dividir por 10 para obter $T$.
+
+2. Calcular $T^2$ e completar a tabela.
+
+3. Em papel quadriculado, construir o gráfico de $T^2$ em função de $L$. Os pontos devem ficar aproximadamente alinhados com a origem.
+
+4. Traçar com a régua a reta que melhor passa pelos pontos (deixando pontos dos dois lados) e passando pela origem. Escolher um ponto da reta (não um dado medido) longe da origem e calcular a inclinação $a = T^2/L$.
+
+5. Calcular $g_{\text{exp}} = 4\pi^2/a$ e o desvio percentual em relação a $9{,}8\ \text{m/s}^{2}$:
+
+   $$
+   \text{desvio} = \frac{|g_{\text{exp}} - 9{,}8|}{9{,}8}\times 100\%.
+   $$
+
+**Exemplo.** Se a reta passa por $L = 1{,}00\ \text{m}$ e $T^2 = 4{,}10\ \text{s}^{2}$, então $a = 4{,}10\ \text{s}^{2}\text{/m}$, $g_{\text{exp}} = 39{,}48/4{,}10 = 9{,}63\ \text{m/s}^{2}$ e o desvio é de $1{,}7\%$.
+
+### Discussão em grupo
+
+1. Os resultados da Parte B confirmaram que o período não depende da massa? A previsão feita na Aula 1 pela turma estava correta?
+2. Na Parte C, o período mudou ao aumentar a amplitude? A mudança foi maior ou menor do que a diferença entre as três medidas repetidas?
+3. Por que o gráfico de $T$ em função de $L$ seria uma curva, enquanto o de $T^2$ em função de $L$ é uma reta?
+4. Quais as principais fontes de erro? (Tempo de reação, medida de $L$, fixação que balança, resistência do ar, oscilação em elipse em vez de plano.)
+5. Como um relojoeiro deveria ajustar um relógio de pêndulo que está atrasando?
+
+O relatório ([modelo de relatório (PDF)](relatorio-pendulo.pdf)) é finalizado em grupo e entregue ao final da aula.
+
+[← Voltar aos experimentos de Mecânica](index.qmd)

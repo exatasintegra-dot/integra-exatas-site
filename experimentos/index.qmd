@@ -1,0 +1,85 @@
+---
+title: "Experimentos"
+subtitle: "Aprender fazendo: Física experimental com materiais de baixo custo"
+page-layout: full
+---
+
+```{=html}
+<div class="experiments-hero">
+  <div class="experiments-hero-copy">
+    <p class="chapter-label">APRENDER FAZENDO</p>
+    <h1>Investigue. Meça. Compreenda.</h1>
+    <p>Roteiros experimentais para o Ensino Médio, montados com materiais simples, baratos ou reaproveitados. Cada experimento é uma sequência de quatro aulas, da teoria à medida, com previsão numérica e modelo de relatório para imprimir.</p>
+  </div>
+  <div class="experiments-hero-mark" aria-hidden="true">⚗</div>
+</div>
+```
+
+<div class="section-kicker">BIBLIOTECA EXPERIMENTAL</div>
+
+## Os experimentos
+
+```{=html}
+<div class="experiment-grid">
+  <a class="experiment-card" href="mecanica/pendulo.html">
+    <span class="experiment-number">01 / MECÂNICA</span><span class="experiment-symbol">↗</span>
+    <h3>Pêndulo Improvisado</h3><p>Com barbante e uma porca, a turma mede o período do pêndulo, descobre do que ele depende e calcula a aceleração da gravidade.</p><span class="experiment-meta">4 aulas · materiais de baixo custo</span><span class="experiment-link">Abrir o roteiro <b>↗</b></span>
+  </a>
+  <a class="experiment-card" href="termodinamica/garrafa-balao.html">
+    <span class="experiment-number">02 / TERMODINÂMICA</span><span class="experiment-symbol">◌</span>
+    <h3>Dilatação do Ar com Garrafa e Balão</h3><p>Uma garrafa PET e um balão em água quente e gelada mostram que o ar dilata e verificam a lei de Charles e Gay-Lussac.</p><span class="experiment-meta">4 aulas · materiais de baixo custo</span><span class="experiment-link">Abrir o roteiro <b>↗</b></span>
+  </a>
+  <a class="experiment-card" href="eletromagnetismo/eletroima.html">
+    <span class="experiment-number">03 / ELETROMAGNETISMO</span><span class="experiment-symbol">ϟ</span>
+    <h3>Eletroímã com Prego e Pilha</h3><p>Um prego, um fio e uma pilha viram um ímã que liga e desliga, e o celular mede como o campo cresce com o número de voltas.</p><span class="experiment-meta">4 aulas · materiais de baixo custo</span><span class="experiment-link">Abrir o roteiro <b>↗</b></span>
+  </a>
+  <a class="experiment-card" href="optica/camara-escura.html">
+    <span class="experiment-number">04 / ÓPTICA</span><span class="experiment-symbol">◎</span>
+    <h3>Câmara Escura de Orifício</h3><p>Uma caixa de sapato forma uma imagem invertida e, por semelhança de triângulos, permite medir a altura de objetos distantes.</p><span class="experiment-meta">4 aulas · materiais de baixo custo</span><span class="experiment-link">Abrir o roteiro <b>↗</b></span>
+  </a>
+</div>
+
+<div class="downloads">
+  <a class="pdf-download" href="apostila-experimentos.pdf" download>Baixar a apostila completa em PDF <span aria-hidden="true">↓</span></a>
+</div>
+```
+
+## Apresentação
+
+Este material tem como finalidade apoiar professores na elaboração e aplicação de experimentos nas quatro grandes áreas da Física: Mecânica, Termodinâmica, Eletromagnetismo e Óptica. Todos os experimentos foram pensados para serem montados com materiais simples, baratos ou reaproveitados, que podem ser encontrados em casa, no comércio do bairro ou na própria escola.
+
+Para cada experimento, o professor encontra um guia completo, que inclui a fundamentação teórica, instruções detalhadas para a montagem e a execução, previsões numéricas que podem ser comparadas com os resultados da turma e, ao final do material, um anexo com um modelo de relatório que pode ser impresso e utilizado como instrumento de avaliação.
+
+> “A ciência não é apenas um conjunto de conhecimentos; é uma maneira de pensar. É um modo de interrogar o universo com ceticismo e abertura, de testar ideias, de buscar evidências e de aceitar os resultados, mesmo quando eles contrariam nossas expectativas.”
+>
+>  — Carl Sagan
+
+## Como cada experimento está organizado
+
+Cada experimento ocupa uma sequência de quatro aulas, divididas em dois blocos:
+
+- **Aulas 1 e 2 — Conteúdo.** O professor apresenta o conteúdo completo que sustenta o experimento: os conceitos, as leis físicas envolvidas, as deduções necessárias e exemplos numéricos. A Aula 2 termina com uma *previsão teórica*, isto é, com os estudantes calculando o que esperam observar.
+- **Aulas 3 e 4 — Experimento.** Na Aula 3 a turma monta o aparato e realiza as medições. Na Aula 4 os dados são organizados, analisados e comparados com a previsão feita na Aula 2, e o relatório é finalizado.
+
+Cada experimento traz ainda o objetivo, a lista de materiais, uma descrição geral da atividade e caixas de destaque com dicas para o professor e orientações de segurança.
+
+## Objetivos
+
+- Incentivar a aprendizagem ativa, colocando o estudante como protagonista na construção do conhecimento científico.
+- Relacionar conceitos teóricos da Física com situações práticas e observáveis do cotidiano.
+- Desenvolver habilidades investigativas, como formulação de hipóteses, coleta e análise de dados e interpretação de resultados.
+- Estimular o pensamento crítico e o raciocínio científico por meio da experimentação.
+- Facilitar a compreensão de fenômenos físicos abstratos por meio de atividades concretas e interativas.
+- Oferecer suporte didático ao professor com roteiros estruturados e de fácil aplicação.
+- Utilizar a experimentação como ferramenta avaliativa, por meio da produção de relatórios científicos.
+- Promover a interdisciplinaridade e a contextualização do ensino de Física.
+- Estimular o trabalho colaborativo entre os estudantes durante a realização dos experimentos.
+- Desenvolver a autonomia dos alunos no processo de aprendizagem científica.
+
+## Considerações finais
+
+Os experimentos deste material foram pensados para mostrar que não é preciso um laboratório equipado para fazer Física experimental na escola. Um barbante e uma porca medem a gravidade; uma garrafa e um balão mostram o comportamento de um gás; um prego e uma pilha revelam a ligação entre eletricidade e magnetismo; e uma caixa de sapato permite reconstruir o princípio da fotografia e do olho humano.
+
+Em todos eles, a sequência de quatro aulas segue a mesma lógica: primeiro o conteúdo, construído com os estudantes até chegar a uma previsão numérica; depois o experimento, em que essa previsão é colocada à prova. A comparação entre o previsto e o medido é o momento mais importante da sequência. É ali que os estudantes percebem que um modelo físico tem limites, que toda medida tem incertezas e que uma diferença entre teoria e experimento não é um fracasso, mas uma informação a ser interpretada.
+
+Os modelos de relatório, disponíveis em PDF na página de cada experimento, podem ser impressos e usados como instrumento de avaliação. Recomenda-se que o professor valorize, mais do que a proximidade entre os valores medidos e os previstos, a qualidade da discussão feita pelos grupos sobre as fontes de erro e sobre o significado físico dos resultados.

@@ -1,0 +1,770 @@
+---
+title: "Introdução à Cinemática"
+number-offset: [1]
+---
+
+```{=html}
+<header class="capitulo-cabecalho">
+  <span class="capitulo-numero">1</span>
+  <span class="capitulo-rotulo">capítulo</span>
+  <h1 class="capitulo-titulo">Introdução à Cinemática</h1>
+</header>
+<div class="downloads">
+  <a class="pdf-download" href="pdf/cap01-cinematica.pdf" download>Baixar este capítulo em PDF <span aria-hidden="true">↓</span></a>
+  <a class="pdf-download secundario" href="pdf/apostila-mecanica.pdf" download>Apostila completa <span aria-hidden="true">↓</span></a>
+</div>
+```
+
+::: abertura
+Na Grécia antiga, por volta do século V a.C., um filósofo chamado Zenão de Eleia propôs um desafio que intrigaria pensadores por mais de dois mil anos. Imagine, dizia ele, uma corrida entre o herói Aquiles — o homem mais veloz da Grécia — e uma tartaruga. Para ser justo, Aquiles dá à tartaruga uma vantagem inicial de, digamos, cem metros.
+
+A corrida começa. Quando Aquiles percorre os cem metros até o ponto de partida da tartaruga, ela já avançou um pouco — digamos, dez metros. Quando Aquiles percorre esses dez metros, a tartaruga já avançou mais um pouco. E assim, argumentava Zenão, por mais que Aquiles se aproxime, sempre haverá uma distância — cada vez menor, mas nunca nula — que ainda o separa da tartaruga. Logo, concluía ele, Aquiles jamais poderia alcançá-la.
+
+Qualquer pessoa que já correu atrás de um ônibus sabe, na prática, que essa conclusão está errada. Mas o *argumento* de Zenão, formalmente, parecia impecável — e foi preciso um desenvolvimento matemático maduro para explicar exatamente onde o raciocínio falhava.
+
+Esse paradoxo revela algo importante: descrever o movimento — algo que parece tão simples e cotidiano — é, na verdade, um dos problemas mais profundos que a humanidade já enfrentou. Neste capítulo construiremos a linguagem que a Física utiliza para descrever precisamente como as coisas se movem: a **Cinemática**.
+:::
+
+## O que significa descrever um movimento?
+
+Antes de qualquer fórmula, precisamos responder a uma pergunta aparentemente ingênua: *o que significa dizer que um objeto está em movimento?*
+
+Imagine-se sentado dentro de um trem parado na estação. No trem vizinho, também parado, um passageiro observa você pela janela. De repente, um dos trens começa a se mover suavemente. Por um instante — quase todo mundo já viveu essa sensação — você não sabe dizer se foi o **seu** trem que partiu ou se foi o **outro** trem que partiu, na direção contrária.
+
+Essa confusão momentânea não é um defeito da sua percepção. Ela revela uma verdade física fundamental: **não existe movimento sem um referencial.** Dizer que algo se move só faz sentido quando dizemos *em relação a quê* esse algo se move.
+
+::: tema
+Um pouco de história — o navio de Galileu
+:::
+
+Em 1632, Galileu Galilei publicou um livro de diálogos defendendo o modelo em que a Terra gira e se move ao redor do Sol. Um dos argumentos contrários mais comuns era simples: se a Terra realmente estivesse em movimento a uma velocidade tão grande, por que não sentimos nada disso?
+
+Galileu respondeu com um experimento mental célebre: trancado no porão de um grande navio, sem janelas, observando borboletas voando, peixes nadando e uma gota d'água caindo de um frasco suspenso, seria impossível notar qualquer diferença nesse comportamento entre o navio parado e o navio em movimento retilíneo e suave. Esse argumento, hoje conhecido como *princípio da relatividade de Galileu*, mostra que a pergunta “isto está se movendo?” só ganha sentido quando perguntamos “movendo-se em relação a quê?”
+
+::: tema
+Definição — Referencial
+:::
+
+Um **referencial** é um sistema de coordenadas, associado a um corpo (real ou imaginário), em relação ao qual descrevemos a posição e o movimento de outros corpos.
+
+::: tema
+Observação
+:::
+
+Uma mala, esquecida sobre a esteira rolante de um aeroporto, está **parada** em relação à esteira, mas **em movimento** em relação ao chão do saguão. Ambas as afirmações estão corretas — descrevem o mesmo evento a partir de referenciais diferentes.
+
+## Trajetória: o caminho depende de quem observa
+
+Considere uma pessoa dentro de um vagão de um trem que viaja em linha reta e horizontal, com velocidade constante. Nesse trem há uma janelinha pela qual um observador de fora pode acompanhar tudo o que ocorre dentro do vagão. Lá dentro, uma pessoa joga uma moeda para cima, por algum motivo místico. Como deve ser a trajetória dessa moeda? E a resposta, caro leitor, seria algo como “depende”.
+
+Na situação abaixo, somos o observador de dentro do vagão. No referencial dele, a moeda jogada para cima percorre uma trajetória retilínea. Isso acontece porque o observador se desloca junto com o vagão: se ele não tivesse a visão de fora, seria como se estivesse parado, ou seja, ele está em repouso em relação ao vagão.
+
+![Situação 1 — observador **dentro** do vagão](figuras/cap01/vagao-observador-dentro.png){#fig-vagao-dentro width="75%" fig-alt="Situação 1 — observador dentro do vagão."}
+
+Já nesta outra situação, somos o observador de fora do vagão, vendo uma pessoa misteriosamente jogar uma moeda para cima. Para esse observador, o vagão se move na horizontal enquanto a moeda é lançada na vertical. Quando juntamos os dois movimentos, a trajetória da moeda é parabólica, ou seja, meio “curvadinha”, em vez de retilínea como no caso anterior.
+
+![Situação 2 — observador **fora** do vagão](figuras/cap01/vagao-observador-fora.png){#fig-vagao-fora width="65%" fig-alt="Situação 2 — observador fora do vagão."}
+
+Ou seja, nenhum dos dois observadores está errado: a trajetória, assim como o próprio movimento, é uma descrição relativa ao referencial escolhido.
+
+## Posição, distância percorrida e deslocamento
+
+Para descrever o movimento com precisão, associamos a cada instante $t$ uma **posição** $s$ do objeto ao longo de sua trajetória — como marcos de quilometragem ao longo de uma estrada. Imagine uma pessoa que, no instante $t=0\text{ s}$, está na posição de $0$ metro. Se essa pessoa se “mexe” $1$ metro a cada segundo, podemos inferir naturalmente que em $t=1\text{ s}$ ela estará na posição de $1$ metro, em $t=2\text{ s}$ na posição de $2$ metros e, após $t=30\text{ s}$, na posição de $30$ metros. Ainda vamos caracterizar melhor esse “movimento” mais para a frente. Por ora, imagine que a posição $s$ ocorre **em função** do tempo. Associamos, assim, a posição dessa pessoa ao tempo pela **função horária da posição**:
+
+::: {.eq .nivel-1 rotulo="Definição"}
+$$
+s=s(t)
+$$ {#eq-funcao-horaria}
+:::
+
+::: tema
+Atenção — deslocamento não é o mesmo que distância percorrida
+:::
+
+Um carro parte do marco $s_0=10\text{ km}$, avança até $s_1=70\text{ km}$, dá meia-volta, retorna até $s_2=40\text{ km}$ e, por fim, chega ao destino em $s_3=50\text{ km}$, onde a viagem termina.
+
+Chamemos de $d_1$ o trajeto percorrido de $s_0$ até $s_1$, de $d_2$ o trajeto de $s_1$ até $s_2$ e de $d_3$ o trajeto de $s_2$ até $s_3$, como mostra a figura:
+
+![Trajetos percorridos](figuras/cap01/distancia-percorrida.png){#fig-trajetos width="83%" fig-alt="Trajetos percorridos."}
+
+Podemos afirmar, então, que:
+
+- $d_1$: de $10\text{ km}$ até $70\text{ km}$ $=60\text{ km}$ percorridos;
+- $d_2$: de $70\text{ km}$ até $40\text{ km}$ $=30\text{ km}$ percorridos;
+- $d_3$: de $40\text{ km}$ até $50\text{ km}$ $=10\text{ km}$ percorridos.
+
+A **distância percorrida** soma todo o caminho, incluindo ida e volta:
+
+$$
+d_{\text{total}}=d_1+d_2+d_3=60+30+10=100\text{ km}.
+$$
+
+O **deslocamento total** considera apenas o início e o fim:
+
+$$
+\Delta s=50-10=40\text{ km}.
+$$
+
+Deslocamento é uma grandeza vetorial (tem sinal, associado a um sentido); distância percorrida é sempre positiva e nunca diminui. Essa distinção será essencial para tudo o que segue.
+
+## Velocidade escalar média
+
+::: tema
+Um pouco de história — o teorema da velocidade média
+:::
+
+Já no século XIV, um grupo de estudiosos ligados ao Merton College, em Oxford, formulou o *teorema da velocidade média*: um corpo com aceleração constante percorre, em certo intervalo de tempo, a mesma distância que percorreria mantendo, durante todo esse intervalo, uma velocidade constante igual à **média** entre sua velocidade inicial e final. Pouco depois, o filósofo francês Nicole Oresme teve a ideia de representar velocidade $\times$ tempo em um gráfico, de modo que a distância percorrida correspondesse à **área** sob a curva — a mesma ideia geométrica que hoje ensinamos, mas formulada trezentos anos antes do cálculo integral de Newton e Leibniz.
+
+A **velocidade escalar média** é definida como a razão entre o deslocamento total e o intervalo de tempo total necessário para realizá-lo:
+
+::: {.eq .nivel-1 rotulo="Definição"}
+$$
+v_m=\frac{\Delta s}{\Delta t}=\frac{s_f-s_0}{t_f-t_0}
+$$ {#eq-vm}
+:::
+
+Essa definição é enganosamente simples. Vamos explorá-la com cuidado, porque ela esconde algumas armadilhas clássicas.
+
+### A velocidade média é uma média ponderada pelo tempo {.unnumbered}
+
+Suponha que um movimento seja dividido em vários trechos, cada um percorrido com velocidade constante $v_1,v_2,\ldots,v_n$, durante intervalos de tempo $\Delta t_1,\Delta t_2,\ldots,\Delta t_n$. O deslocamento total é a soma dos deslocamentos parciais, $\Delta s=v_1\Delta t_1+v_2\Delta t_2+\cdots+v_n\Delta t_n$, e o tempo total é $\Delta t=\Delta t_1+\Delta t_2+\cdots+\Delta t_n$. Logo:
+
+::: {.eq .nivel-2}
+$$
+v_m=\frac{\Delta s}{\Delta t}=\frac{v_1\Delta t_1+v_2\Delta t_2+\cdots+v_n\Delta t_n}{\Delta t_1+\Delta t_2+\cdots+\Delta t_n}
+$$ {#eq-vm-ponderada}
+:::
+
+Ou seja: a velocidade média **não** é a simples média aritmética das velocidades envolvidas — é uma média **ponderada pelo tempo** gasto em cada uma delas. Trechos mais demorados pesam mais no resultado final.
+
+::: {#exm-tempos-iguais .nivel-1}
+Um carro percorre a primeira metade do **tempo** de viagem a $40\text{ km/h}$ e a segunda metade do **tempo** a $80\text{ km/h}$. Se o tempo total é $\Delta t=2\text{ h}$ (uma hora em cada trecho), a velocidade média é
+
+$$
+v_m=\frac{40\cdot1+80\cdot1}{1+1}=\frac{120}{2}=60\text{ km/h}.
+$$
+
+Nesse caso específico — tempos iguais em cada trecho —, a velocidade média *coincide* com a média aritmética simples das velocidades. Mas isso só ocorreu porque dividimos o percurso por **tempo** igual, e não por **distância** igual. Veja a seguir o que acontece quando a divisão é por distância.
+:::
+
+### A armadilha clássica: ida e volta com velocidades diferentes {.unnumbered}
+
+Um erro extremamente comum é supor que, se um trajeto de ida e volta é feito com velocidade $v_1$ na ida e $v_2$ na volta, a velocidade média da viagem completa é simplesmente $\dfrac{v_1+v_2}{2}$. Isso está **errado** — e vale a pena entender exatamente por quê.
+
+Imagine que a distância entre duas cidades é $D$. Na ida, o carro mantém velocidade constante $v_1$; na volta, pelo mesmo caminho, mantém velocidade constante $v_2$. O tempo de ida é $t_1=D/v_1$ e o tempo de volta é $t_2=D/v_2$. O deslocamento total da viagem completa é zero (o carro volta ao ponto de partida!), mas a **distância percorrida** total é $2D$, e é essa distância que normalmente interessa quando falamos em “velocidade média da viagem”. Nesse caso,
+
+$$
+v_m=\frac{d_{\text{total}}}{t_{\text{total}}}=\frac{2D}{\dfrac{D}{v_1}+\dfrac{D}{v_2}}=\frac{2}{\dfrac{1}{v_1}+\dfrac{1}{v_2}}.
+$$
+
+Somando as frações do denominador, $\dfrac{1}{v_1}+\dfrac{1}{v_2}=\dfrac{v_1+v_2}{v_1v_2}$, chegamos a:
+
+::: {.eq .nivel-2 rotulo="Demonstrável"}
+$$
+v_m=\frac{2v_1v_2}{v_1+v_2}
+$$ {#eq-media-harmonica}
+:::
+
+Essa expressão é conhecida, em Matemática, como **média harmônica** entre $v_1$ e $v_2$ — e ela é sempre **menor ou igual** à média aritmética $\dfrac{v_1+v_2}{2}$.
+
+::: {#exm-ciclista .nivel-2}
+Um ciclista vai de uma cidade a outra a $v_1=10\text{ km/h}$ e retorna pelo mesmo caminho a $v_2=30\text{ km/h}$. A média aritmética ingênua daria $20\text{ km/h}$. A velocidade média correta é
+
+$$
+v_m=\frac{2\cdot10\cdot30}{10+30}=\frac{600}{40}=15\text{ km/h}.
+$$
+
+Note que o resultado correto ($15\text{ km/h}$) é puxado para **mais perto da velocidade mais baixa**, não fica no meio do caminho. Isso faz sentido fisicamente: o ciclista passa *mais tempo* viajando devagar (na ida) do que rápido (na volta), então esse trecho lento pesa mais na média.
+:::
+
+### Interpretação gráfica {.unnumbered}
+
+No gráfico posição $\times$ tempo, quando a velocidade se mantém constante ao longo de todo o percurso, o espaço percorrido cresce sempre na mesma taxa. Imagine uma pessoa que se move a uma velocidade constante de $5\text{ m/s}$: ela sempre andará $5$ **metros** a cada **segundo** que se passar. Vamos analisar os pontos **A**, **B**, **C** e **D**.
+
+![Ilustração da situação descrita](figuras/cap01/pessoa-correndo.png){#fig-pessoa width="100%" fig-alt="Ilustração da situação descrita."}
+
+Quando observamos o gráfico da posição (eixo $y$) pelo tempo (eixo $x$), nota-se uma figura já conhecida na Matemática: a função afim, ou função de 1.º grau — uma reta, naturalmente. Vamos discutir a relevância dessa reta ainda neste capítulo.
+
+![Gráfico $s\times t$](figuras/cap01/grafico-pessoa-correndo.png){#fig-pessoa-grafico width="85%" fig-alt="Gráfico s × t."}
+
+## Velocidade instantânea: da intuição física ao cálculo
+
+Quando olhamos para o velocímetro de um carro, ele nos indica a velocidade em um instante *exato*. Mas, do ponto de vista matemático, isso gera um dilema fascinante:
+
+$$
+v=\frac{\text{distância}}{\text{tempo}}
+$$
+
+Em um único instante de tempo, a variação do tempo é zero ($\Delta t=0$) e a distância percorrida também é zero ($\Delta s=0$). Se tentássemos aplicar a fórmula diretamente, obteríamos a indeterminação $\frac{0}{0}$, que não possui significado numérico.
+
+Para resolver essa aparente contradição, precisamos analisar o comportamento da velocidade **média** quando reduzimos o intervalo de tempo $\Delta t$ até que ele fique arbitrariamente próximo de zero.
+
+### Investigação algébrica e numérica {.unnumbered}
+
+::: {#exm-limite .nivel-2}
+Considere um objeto cuja posição em relação ao tempo é dada pela função $s(t)=t^2$ (com $s$ em metros e $t$ em segundos). Queremos determinar a velocidade exata no instante $t_0=2\text{ s}$.
+
+Em vez de olhar apenas para um instante $t$ genérico, vamos definir o instante final como $t=t_0+\Delta t$, onde $\Delta t$ é um pequeno intervalo de tempo. A variação da posição será:
+
+$$
+\Delta s=s(t_0+\Delta t)-s(t_0)=(2+\Delta t)^2-2^2
+$$
+
+Desenvolvendo o produto notável:
+
+$$
+\Delta s=\left(4+4\Delta t+(\Delta t)^2\right)-4=4\Delta t+(\Delta t)^2
+$$
+
+Agora, calculamos a velocidade média $v_m$:
+
+$$
+v_m=\frac{\Delta s}{\Delta t}=\frac{4\Delta t+(\Delta t)^2}{\Delta t}
+$$
+
+Como $\Delta t\neq0$ nos nossos testes intermediários, podemos colocar $\Delta t$ em evidência e simplificar a fração:
+
+$$
+v_m=\frac{\Delta t\,(4+\Delta t)}{\Delta t}=4+\Delta t
+$$
+
+Esta simplificação algébrica é fundamental! Ela mostra que a velocidade média em qualquer intervalo a partir de $t_0=2\text{ s}$ é dada simplesmente por $4+\Delta t$.
+
+Acompanhe na tabela abaixo o comportamento de $v_m$ à medida que fazemos $\Delta t$ encolher:
+
+| $t$ (s) | $\Delta t=t-t_0$ (s) | Cálculo da média $\frac{\Delta s}{\Delta t}$ | $v_m$ (m/s) |
+|:-:|:-:|:-:|:-:|
+| $3{,}0$ | $1{,}0$ | $4+1{,}0$ | $5{,}0$ |
+| $2{,}5$ | $0{,}5$ | $4+0{,}5$ | $4{,}5$ |
+| $2{,}1$ | $0{,}1$ | $4+0{,}1$ | $4{,}1$ |
+| $2{,}01$ | $0{,}01$ | $4+0{,}01$ | $4{,}01$ |
+| $2{,}001$ | $0{,}001$ | $4+0{,}001$ | $4{,}001$ |
+| $\downarrow$ | $\downarrow$ | $\downarrow$ | $\downarrow$ |
+| $\to 2$ | $\to 0$ | $4+0$ | $\mathbf{4{,}000}$ |
+
+Conforme o intervalo de tempo $\Delta t$ se aproxima de zero, a velocidade média “aponta” e converge para o valor exato de $4\text{ m/s}$.
+:::
+
+### Formalização: o limite e a derivada {.unnumbered}
+
+Para expressar matematicamente essa ideia de “aproximar-se sem tocar”, o Cálculo utiliza o conceito de **limite**, que indica a tendência de uma expressão quando a variável se aproxima de um determinado valor. No nosso caso, quando $\Delta t$ tende a zero:
+
+$$
+v=\lim_{\Delta t\to0}(4+\Delta t)=4+0=4\text{ m/s}
+$$
+
+A **derivada** ($\frac{ds}{dt}$) é o operador que representa essa taxa de variação instantânea. A notação introduzida por Gottfried Leibniz utiliza a letra “$d$” para indicar variações infinitamente pequenas (*infinitesimais*), em contraste com o “$\Delta$” (delta), usado para variações mensuráveis.
+
+O gráfico abaixo mostra a ideia que queremos concluir. A **Reta 1** é a secante que liga os pontos da curva em $t_0=2\text{ s}$ e $t=3\text{ s}$, onde $s(2)=4\text{ m}$ e $s(3)=9\text{ m}$; sua inclinação é $\frac{9-4}{3-2}=5\text{ m/s}$. A **Reta 2** liga $t_0=2\text{ s}$ a $t=2{,}5\text{ s}$, onde $s(2{,}5)=6{,}25\text{ m}$; sua inclinação é $\frac{6{,}25-4}{0{,}5}=4{,}5\text{ m/s}$. A **Reta 3** faz o mesmo com um intervalo ainda menor, e poderíamos continuar com infinitas secantes, escolhendo pontos cada vez mais próximos de $t_0$. Como indica a nossa tabela, quanto mais próximo de $t_0$ estamos, mais a secante gira em direção à reta **tangente** à curva em $t_0=2\text{ s}$, cuja inclinação é exatamente $4\text{ m/s}$.
+
+![Retas secantes se aproximando da tangente](figuras/cap01/retas-secantes.png){#fig-secantes width="75%" fig-alt="Retas secantes se aproximando da tangente."}
+
+A inclinação dessa reta tangente é o que Newton e Leibniz formalizaram, cada um a seu modo, como a **derivada** da curva naquele ponto. Definimos, portanto, a velocidade instantânea como a **derivada da posição em relação ao tempo**:
+
+::: {.eq .nivel-2 rotulo="Definição"}
+$$
+v(t)=\lim_{\Delta t\to0}\frac{\Delta s}{\Delta t}=\frac{ds}{dt}
+$$ {#eq-v-instantanea}
+:::
+
+::: tema
+Cálculo prático via regras de derivação
+:::
+
+Na prática, o Cálculo nos fornece regras para calcular derivadas sem a necessidade de construir tabelas ou calcular limites manualmente. A regra mais fundamental é a **regra do tombo**, para funções potência:
+
+$$
+\text{Se } s(t)=t^n \implies \frac{ds}{dt}=n\cdot t^{n-1}
+$$
+
+Aplicando diretamente ao nosso problema, em que $s(t)=t^2$ ($n=2$):
+
+$$
+v(t)=\frac{ds}{dt}=2\cdot t^{2-1}=2t
+$$
+
+Avaliando a velocidade exatamente no instante $t_0=2\text{ s}$:
+
+$$
+v(2)=2\cdot2=4\text{ m/s}
+$$
+
+Obtemos exatamente o mesmo valor deduzido pela álgebra e pelo gráfico, porém de forma direta e elegante. Quando a função é uma soma de termos, derivamos cada termo separadamente, e uma constante que multiplica o termo é mantida.
+
+::: {#exm-regra-tombo .nivel-1}
+Sabendo que um objeto se comporta segundo a equação horária da posição $s(t)=t^3+2t$, calcule a velocidade instantânea em $t=3\text{ s}$.
+
+*Resolução.* Usaremos a regra do tombo para encontrar a função da velocidade e, por fim, substituiremos o instante pedido.
+
+*Derivada.*
+
+$$
+s(t)=t^3+2t \;\longrightarrow\; v(t)=3t^{3-1}+2\cdot1\cdot t^{1-1}
+$$
+
+Como $t^0=1$, temos que $v(t)=3t^2+2$.
+
+*Substituindo $t=3\text{ s}$ na equação da velocidade.*
+
+$$
+v(3)=3\cdot3^2+2=27+2=29\text{ m/s}
+$$
+
+*Conclusão.* A velocidade no instante $t=3\text{ s}$ é de $29\text{ m/s}$.
+:::
+
+## Movimento Retilíneo Uniforme (MRU)
+
+O caso mais simples de movimento é aquele em que a velocidade escalar se mantém constante ao longo de todo o percurso, em uma trajetória retilínea — o **Movimento Retilíneo Uniforme**, ou MRU. Nesse caso particular, velocidade média e velocidade instantânea coincidem em todo instante. Para entendermos melhor a **equação horária da posição**, é importante lembrarmos que ela é muito parecida com a fórmula geral de uma função afim.
+
+::: {.eq .nivel-1 rotulo="Demonstrável"}
+$$
+s(t)=s_0+v\,t \quad\longleftrightarrow\quad f(x)=b+ax
+$$ {#eq-mru}
+:::
+
+::: tema
+Demonstração
+:::
+
+Como a velocidade é constante, ela é igual à velocidade média em qualquer intervalo. Tomando $t_0=0$ na @eq-vm:
+
+$$
+v=\frac{s(t)-s_0}{t-0}
+\quad\Longrightarrow\quad
+v\,t=s(t)-s_0
+\quad\Longrightarrow\quad
+s(t)=s_0+v\,t.
+$$
+
+Aqui, $s_0$ faz o papel do coeficiente linear, $v$ faz o papel do coeficiente angular e $t$ é a nossa variável.
+
+Assim como na função afim, o coeficiente linear ($b$) é o valor em que a reta corta o eixo $y$. Aqui, $s_0$ faz esse papel: do ponto de vista físico, é o ponto onde o movimento tem início, o nosso **espaço inicial**. Já $v$ indica a inclinação da reta gerada por essa função. Assim como o coeficiente angular $a$ da função afim é a tangente do ângulo $\theta$ de inclinação da reta, dada pela variação de $y$ sobre a variação de $x$, aqui ocorre o mesmo:
+
+::: {.eq .nivel-1 rotulo="Demonstrável"}
+$$
+a=\tan\theta=\frac{\Delta y}{\Delta x} \quad\longrightarrow\quad v=\tan\theta=\frac{\Delta s}{\Delta t}
+$$ {#eq-inclinacao}
+:::
+
+::: tema
+Desenhando o problema
+:::
+
+Imagine um carro, partindo de um ponto inicial $s_0=0\text{ m}$, movendo-se a uma velocidade de $10\text{ m/s}$. Podemos montar uma tabela que representa a posição desse objeto com o passar do tempo, para verificarmos a relação de linearidade. Veja:
+
+| $t$ (s) | $s$ (m) |
+|:-:|:-:|
+| $0{,}0$ | $0{,}0$ |
+| $1{,}0$ | $10{,}0$ |
+| $2{,}0$ | $20{,}0$ |
+| $3{,}0$ | $30{,}0$ |
+| $4{,}0$ | $40{,}0$ |
+| $5{,}0$ | $50{,}0$ |
+
+O gráfico abaixo representa exatamente os dados obtidos:
+
+![Gráfico obtido a partir dos dados da tabela](figuras/cap01/grafico-mru.png){#fig-mru width="62%" fig-alt="Gráfico obtido a partir dos dados da tabela."}
+
+Perceba que, se tomarmos a inclinação em qualquer trecho do gráfico, obteremos a mesma velocidade, afinal:
+
+![Inclinações](figuras/cap01/inclinacoes-mru.png){#fig-inclinacoes width="95%" fig-alt="Inclinações."}
+
+- $v_1=\dfrac{\Delta s_1}{\Delta t_1}=\dfrac{10-0}{1-0}=10\text{ m/s}$
+- $v_2=\dfrac{\Delta s_2}{\Delta t_2}=\dfrac{20-10}{2-1}=10\text{ m/s}$
+- $v_3=\dfrac{\Delta s_3}{\Delta t_3}=\dfrac{30-20}{3-2}=10\text{ m/s}$
+- $v_4=\dfrac{\Delta s_4}{\Delta t_4}=\dfrac{40-30}{4-3}=10\text{ m/s}$
+- $v_5=\dfrac{\Delta s_5}{\Delta t_5}=\dfrac{50-40}{5-4}=10\text{ m/s}$
+
+## Aceleração escalar média
+
+Assim como a velocidade mede a rapidez com que a **posição** muda, a **aceleração** mede a rapidez com que a **velocidade** muda. A ideia é estruturalmente idêntica à da seção anterior — só “sobe um andar”.
+
+::: {.eq .nivel-1 rotulo="Definição"}
+$$
+a_m=\frac{\Delta v}{\Delta t}=\frac{v-v_0}{t-t_0}
+$$ {#eq-am}
+:::
+
+### Aceleração média também é uma média ponderada pelo tempo {.unnumbered}
+
+Exatamente como fizemos para a velocidade, se um movimento passa por trechos com acelerações constantes $a_1,a_2,\ldots,a_n$ durante intervalos $\Delta t_1,\Delta t_2,\ldots,\Delta t_n$, a aceleração média do processo completo é
+
+::: {.eq .nivel-2 rotulo="Demonstrável"}
+$$
+a_m=\frac{a_1\Delta t_1+a_2\Delta t_2+\cdots+a_n\Delta t_n}{\Delta t_1+\Delta t_2+\cdots+\Delta t_n}
+$$ {#eq-am-ponderada}
+:::
+
+Novamente, trechos mais longos no tempo pesam mais no resultado — a aceleração média **não** é obtida simplesmente somando as acelerações de cada trecho e dividindo pela quantidade de trechos.
+
+::: {#exm-aceleracao-trechos .nivel-2}
+Um carro acelera de $v_0=0$ a $v_1=20\text{ m/s}$ em $4\text{ s}$ (trecho 1) e, em seguida, continua acelerando de $20\text{ m/s}$ a $30\text{ m/s}$ em $10\text{ s}$ (trecho 2). Calcule a aceleração média de **cada** trecho e a aceleração média do processo **completo**.
+
+*Resolução.* No trecho 1: $a_1=\dfrac{20-0}{4}=5\text{ m/s}^2$. No trecho 2: $a_2=\dfrac{30-20}{10}=1\text{ m/s}^2$.
+
+Para o processo completo, **não** basta fazer $\dfrac{5+1}{2}=3\text{ m/s}^2$ — esse valor ignora que o trecho 2 durou muito mais tempo que o trecho 1. O correto é usar diretamente a definição, com o $\Delta v$ e o $\Delta t$ totais:
+
+$$
+a_m=\frac{v_{\text{final}}-v_{\text{inicial}}}{t_{\text{total}}}=\frac{30-0}{4+10}=\frac{30}{14}\approx2{,}14\text{ m/s}^2.
+$$
+
+Repare que esse é exatamente o resultado da média ponderada pelo tempo:
+
+$$
+a_m=\frac{5\cdot4+1\cdot10}{4+10}=\frac{20+10}{14}=\frac{30}{14}\approx2{,}14\text{ m/s}^2.\;\checkmark
+$$
+
+O valor ficou mais próximo de $a_2=1\text{ m/s}^2$ do que de $a_1=5\text{ m/s}^2$, justamente porque o trecho 2 (mais lento para acelerar) durou muito mais tempo.
+:::
+
+### O sinal da aceleração: acelerando ou freando? {.unnumbered}
+
+Um erro comum é associar aceleração **negativa** diretamente à ideia de “freando”. Isso só é verdade em certas condições. O que realmente determina se um corpo está ganhando ou perdendo rapidez é a relação entre os **sinais** de $v$ e de $a$:
+
+::: tema
+Regra do sinal
+:::
+
+::: letlist
+1. Se $v$ e $a$ têm o **mesmo sinal** (ambos positivos ou ambos negativos), o corpo está **acelerando** (ganhando rapidez), independentemente da direção do movimento.
+2. Se $v$ e $a$ têm **sinais opostos**, o corpo está **retardando** (freando), mesmo que $a$ seja, por exemplo, positiva.
+:::
+
+::: {#exm-sinal .nivel-1}
+Um carro anda para trás ($v<0$, por convenção) e sua velocidade está ficando cada vez mais negativa — ou seja, ele está indo para trás cada vez mais rápido. Isso significa que $a<0$ também: como $v$ e $a$ têm o mesmo sinal, o carro está **acelerando** (em módulo), mesmo com uma aceleração “negativa”. Já se esse mesmo carro, andando para trás ($v<0$), começa a diminuir a velocidade (ficando cada vez menos negativa, tendendo a zero), sua aceleração é $a>0$ — sinais opostos, e o carro está **freando**.
+:::
+
+### Interpretação gráfica: aceleração média como inclinação da secante {.unnumbered}
+
+Assim como fizemos com a velocidade, no gráfico velocidade $\times$ tempo a aceleração escalar média entre dois instantes é a inclinação da **reta secante** que liga os dois pontos correspondentes da curva $v(t)$. No limite em que o intervalo de tempo tende a zero, essa secante se transforma na reta **tangente**, definindo a **aceleração instantânea**:
+
+::: {.eq .nivel-2 rotulo="Definição"}
+$$
+a=\lim_{\Delta t\to0}\frac{\Delta v}{\Delta t}=\frac{dv}{dt}
+$$ {#eq-a-instantanea}
+:::
+
+Quando a aceleração instantânea é a mesma em todo instante do movimento (isto é, quando $a=a_m$ sempre), dizemos que o movimento é **uniformemente variado** — o caso que estudaremos na próxima seção.
+
+## Movimento Retilíneo Uniformemente Variado (MRUV)
+
+::: tema
+Um pouco de história — o plano inclinado de Galileu
+:::
+
+Existe uma lenda famosa segundo a qual Galileu teria subido ao topo da Torre de Pisa e derrubado simultaneamente duas esferas de massas diferentes, contrariando Aristóteles — que afirmava que corpos mais pesados caem mais rápido. Não há registro histórico confiável de que esse experimento específico tenha ocorrido dessa forma.
+
+O que sabemos com bastante certeza é algo mais engenhoso. A queda livre é rápida demais para ser cronometrada com os relógios de água do início do século XVII. Galileu então construiu planos inclinados extremamente lisos e soltava esferas a partir do repouso — uma forma de “diluir” a queda livre, tornando-a lenta o suficiente para ser cronometrada. Medindo cuidadosamente as distâncias percorridas em intervalos de tempo iguais, ele percebeu que essas distâncias cresciam sempre na proporção $1,3,5,7,9\ldots$ — a sequência dos números ímpares, exatamente o que se obtém de uma **aceleração constante**. Havia nascido, experimentalmente, o conceito de aceleração constante, décadas antes de existir qualquer formalismo de cálculo para expressá-lo.
+
+Quando a aceleração se mantém constante ao longo de todo o movimento, valem as três equações a seguir — e, diferente do que costuma acontecer, vamos deduzir as três, não só apresentá-las.
+
+::: {.eq .nivel-2 rotulo="Demonstrável"}
+$$
+v(t)=v_0+at
+$$ {#eq-mruv-v}
+:::
+
+::: tema
+Demonstração
+:::
+
+Partimos da definição de aceleração média, @eq-am. Como o movimento é uniformemente variado, a aceleração é a mesma em qualquer instante, ou seja, $a_m=a$ para todo intervalo considerado. Tomando $t_0=0$:
+
+$$
+\begin{aligned}
+a&=\frac{v(t)-v_0}{t-0}\\
+at&=v(t)-v_0\\
+v(t)&=v_0+at.
+\end{aligned}
+$$
+
+::: {.eq .nivel-2 rotulo="Demonstrável"}
+$$
+s(t)=s_0+v_0t+\frac{at^2}{2}
+$$ {#eq-mruv-s}
+:::
+
+::: tema
+Demonstração
+:::
+
+Aqui entra em cena o teorema da velocidade média que já vimos — o mesmo que os calculadores de Oxford demonstraram no século XIV. Como $v(t)=v_0+at$ é uma função **linear** do tempo (o gráfico $v\times t$ é uma reta), a velocidade cresce de forma uniforme entre $v_0$ e $v(t)$, e o teorema garante que a velocidade escalar média nesse intervalo é simplesmente a média aritmética entre a velocidade inicial e a final:
+
+$$
+\begin{aligned}
+v_m&=\frac{v_0+v(t)}{2}\\
+&=\frac{v_0+(v_0+at)}{2}\\
+&=v_0+\frac{at}{2}.
+\end{aligned}
+$$
+
+Pela própria definição de velocidade média (deslocamento dividido pelo tempo), $\Delta s=v_m\cdot t$. Logo:
+
+$$
+\begin{aligned}
+s(t)-s_0&=\left(v_0+\frac{at}{2}\right)t\\
+&=v_0t+\frac{at^2}{2}\\
+s(t)&=s_0+v_0t+\frac{at^2}{2}.
+\end{aligned}
+$$
+
+::: {.eq .nivel-3 rotulo="Demonstrável"}
+$$
+v^2=v_0^2+2a\,\Delta s
+$$ {#eq-torricelli}
+:::
+
+::: tema
+Demonstração
+:::
+
+Partimos, de novo, de $\Delta s=v_m\cdot t$, com $v_m=\dfrac{v_0+v}{2}$ (mesmo argumento da demonstração anterior). E, da primeira equação do MRUV, isolamos o tempo: $t=\dfrac{v-v_0}{a}$, válido sempre que $a\neq0$. Substituindo os dois na expressão do deslocamento:
+
+$$
+\begin{aligned}
+\Delta s&=\left(\frac{v_0+v}{2}\right)\left(\frac{v-v_0}{a}\right)\\
+&=\frac{(v+v_0)(v-v_0)}{2a}\\
+&=\frac{v^2-v_0^2}{2a}.
+\end{aligned}
+$$
+
+Isolando $v^2$:
+
+$$
+\begin{aligned}
+2a\,\Delta s&=v^2-v_0^2\\
+v^2&=v_0^2+2a\,\Delta s.
+\end{aligned}
+$$
+
+Repare no truque algébrico: $(v+v_0)(v-v_0)=v^2-v_0^2$ é apenas o produto da soma pela diferença.
+
+::: tema
+Observação
+:::
+
+A última equação, conhecida como **equação de Torricelli** (em homenagem ao físico italiano Evangelista Torricelli, discípulo de Galileu), é extremamente útil quando o tempo de movimento não é conhecido nem precisa ser calculado — o que a demonstração acima deixa claro: $t$ foi eliminado de propósito, substituído antes do resultado final.
+
+## Queda livre
+
+::: tema
+Definição — queda livre
+:::
+
+**Queda livre** é o movimento de um corpo que é **solto a partir do repouso** — ou seja, $v_0=0$ — e sujeito exclusivamente à aceleração da gravidade, sem qualquer resistência do ar. É importante não confundir esse caso com o **lançamento vertical**, em que o corpo é arremessado (para cima ou para baixo) com alguma velocidade inicial diferente de zero: a queda livre é o caso particular, mais simples, em que tudo começa parado.
+
+Perto da superfície da Terra, a aceleração da gravidade é aproximadamente constante:
+
+::: {.eq .nivel-1 rotulo="Experimental"}
+$$
+g\approx9{,}8\text{ m/s}^2
+$$ {#eq-g}
+:::
+
+O resultado central de Galileu é que **todos os corpos, independentemente da massa, caem com a mesma aceleração**, quando a resistência do ar pode ser desprezada.
+
+::: tema
+Um pouco de história — o martelo, a pena e a Lua
+:::
+
+Em 2 de agosto de 1971, durante a missão Apollo 15, o astronauta David Scott, sobre a superfície da Lua — onde não há atmosfera —, segurou um martelo de geologia em uma mão e uma pena de falcão na outra, soltando os dois ao mesmo tempo, da mesma altura, diante das câmeras transmitindo ao vivo para a Terra. Martelo e pena atingiram o solo lunar praticamente no mesmo instante, confirmando de forma visual e definitiva a afirmação de Galileu, mais de três séculos depois.
+
+### O cenário: dois momentos bem definidos {.unnumbered}
+
+Para transformar a definição em equações, é útil fixar exatamente o que acontece em **dois instantes** do movimento — o começo e o fim da queda.
+
+![Queda livre: início e fim](figuras/cap01/queda-livre.png){#fig-queda width="85%" fig-alt="Queda livre: início e fim."}
+
+::: tema
+Os dois momentos
+:::
+
+Adotando o sentido **para baixo** como positivo, e chamando de $h(t)$ a distância já percorrida na queda (com $h(0)=0$ no momento inicial), a queda livre nada mais é do que um MRUV particular, com posição inicial nula, $v_0=0$ e $a=g$. No momento final $t=T$, a distância percorrida é justamente a altura total: $h(T)=h$.
+
+### Deduzindo as equações da queda livre {.unnumbered}
+
+As três equações a seguir não são novidade: são as próprias equações do MRUV, já demonstradas na seção anterior, com $v_0=0$ substituído diretamente.
+
+::: {.eq .nivel-2 rotulo="Demonstrável"}
+$$
+v(t)=gt
+$$ {#eq-queda-v}
+:::
+
+::: tema
+Demonstração
+:::
+
+Partindo da @eq-mruv-v, com $v_0=0$ e $a=g$:
+
+$$
+\begin{aligned}
+v(t)&=0+gt\\
+v(t)&=gt.
+\end{aligned}
+$$
+
+::: {.eq .nivel-2 rotulo="Demonstrável"}
+$$
+h(t)=\frac{gt^2}{2}
+$$ {#eq-queda-h}
+:::
+
+::: tema
+Demonstração
+:::
+
+Partindo da @eq-mruv-s, com $s_0=0$, $v_0=0$, $a=g$, e renomeando a posição $s(t)$ para $h(t)$ (distância já caída):
+
+$$
+\begin{aligned}
+h(t)&=0+0\cdot t+\frac{gt^2}{2}\\
+h(t)&=\frac{gt^2}{2}.
+\end{aligned}
+$$
+
+Em particular, no momento final $t=T$, a altura total caída é $h=h(T)=\dfrac{gT^2}{2}$ — a relação entre a altura de queda e o tempo total até o impacto.
+
+::: {.eq .nivel-3 rotulo="Demonstrável"}
+$$
+v^2=2gh
+$$ {#eq-queda-torricelli}
+:::
+
+::: tema
+Demonstração
+:::
+
+Partindo da equação de Torricelli, @eq-torricelli, com $v_0=0$, $a=g$ e $\Delta s=h$ (o deslocamento total entre os dois momentos):
+
+$$
+\begin{aligned}
+v^2&=0^2+2gh\\
+v^2&=2gh.
+\end{aligned}
+$$
+
+Essa é, de longe, a mais útil das três: relaciona diretamente a velocidade de impacto $v$ (momento final) com a altura de queda $h$, sem precisar calcular o tempo $T$ em nenhum momento.
+
+## Lendo gráficos do movimento
+
+::: tema
+Regras práticas
+:::
+
+::: letlist
+1. No gráfico $s\times t$: a **inclinação da secante** entre dois pontos fornece a velocidade **média** nesse intervalo; a **inclinação da tangente** em um ponto fornece a velocidade **instantânea** naquele instante.
+
+2. No gráfico $v\times t$: a **inclinação da secante** fornece a aceleração **média**; a **inclinação da tangente** fornece a aceleração **instantânea**. A **área** sob a curva fornece o deslocamento no intervalo considerado.
+
+   ![Gráfico $v\times t$](figuras/cap01/grafico-v-t.png){#fig-v-t width="45%" fig-alt="Gráfico v × t."}
+
+3. No gráfico $a\times t$: a **área** sob a curva fornece a variação de velocidade no intervalo considerado.
+
+   ![Gráfico $a\times t$](figuras/cap01/grafico-a-t.png){#fig-a-t width="45%" fig-alt="Gráfico a × t."}
+:::
+
+Essas regras refletem exatamente a relação de derivada (inclinação) e integral (área) entre posição, velocidade e aceleração — a mesma relação que Oresme já intuía geometricamente, sem cálculo, mais de seiscentos anos atrás.
+
+::: tema
+Resumo do capítulo
+:::
+
+::: letlist
+1. Todo movimento só existe em relação a um **referencial**; até a trajetória de um objeto depende do observador.
+2. **Deslocamento** e **distância percorrida** não são a mesma coisa: o primeiro depende só do início e do fim; a segunda soma todo o caminho.
+3. A **velocidade escalar média** é uma **média ponderada pelo tempo**, não a média aritmética simples das velocidades — e, em percursos de ida e volta com velocidades diferentes, ela é dada pela **média harmônica**, menor que a média aritmética.
+4. Graficamente, velocidade e aceleração **médias** correspondem à inclinação de uma reta **secante**; velocidade e aceleração **instantâneas** correspondem à inclinação da reta **tangente** — o limite da secante quando $\Delta t\to0$.
+5. O **sinal** da aceleração, por si só, não diz se um corpo acelera ou freia: o que importa é a relação entre os sinais de $v$ e $a$.
+6. No **MRU**, a velocidade é constante; no **MRUV**, a aceleração é constante — como Galileu descobriu experimentalmente com seus planos inclinados.
+7. A **queda livre** é um MRUV em que $a=g$, e todos os corpos caem com a mesma aceleração na ausência de resistência do ar — como o martelo e a pena de David Scott mostraram na Lua.
+:::
+
+## Simulação interativa {.unnumbered}
+
+::: {.simulacao}
+```{=html}
+<iframe class="simulacao-quadro" src="../../interativos/cinematica.html" loading="lazy" title="Simulação: Da velocidade média à instantânea"></iframe>
+<p class="simulacao-rodape"><span>Roda no seu navegador, sem instalar nada. A primeira abertura leva alguns segundos.</span> <a href="../../interativos/cinematica.html" target="_blank" rel="noopener">Abrir em tela cheia ↗</a></p>
+```
+:::
+
+## Exercícios resolvidos
+
+::: {#exm-aviao .nivel-1}
+Um avião voa a $600\text{ km/h}$ durante $3\text{ h}$ e depois a $900\text{ km/h}$ durante $1\text{ h}$, por causa de um trecho com vento favorável. Calcule a velocidade escalar média de toda a viagem.
+
+*Resolução.* Ponderando pelo tempo de cada trecho:
+
+$$
+v_m=\frac{600\cdot3+900\cdot1}{3+1}=\frac{1800+900}{4}=\frac{2700}{4}=675\text{ km/h}.
+$$
+
+Note que o resultado ($675\text{ km/h}$) está mais próximo de $600\text{ km/h}$ do que de $900\text{ km/h}$ — exatamente porque o avião passou **mais tempo** voando na velocidade menor. A média aritmética simples, $\dfrac{600+900}{2}=750\text{ km/h}$, estaria errada.
+:::
+
+::: {#exm-nadador .nivel-2}
+Um nadador atravessa uma piscina a $1\text{ m/s}$ e retorna, pelo mesmo trajeto, a $2\text{ m/s}$. Determine sua velocidade escalar média (em relação à distância total percorrida) na travessia completa.
+
+*Resolução.* Usando a média harmônica:
+
+$$
+v_m=\frac{2v_1v_2}{v_1+v_2}=\frac{2\cdot1\cdot2}{1+2}=\frac{4}{3}\approx1{,}33\text{ m/s}.
+$$
+
+Note que $1{,}33\text{ m/s}$ é diferente (e menor) do que a média aritmética $1{,}5\text{ m/s}$, e mais próximo da velocidade mais baixa, exatamente como esperado.
+:::
+
+::: {#exm-particula .nivel-2}
+Uma partícula tem velocidade $v_0=-10\text{ m/s}$ no instante $t_0=0$ e, no instante $t=5\text{ s}$, sua velocidade é $v=-2\text{ m/s}$. Calcule a aceleração média e diga se a partícula está acelerando ou freando.
+
+*Resolução.*
+
+$$
+a_m=\frac{v-v_0}{t-t_0}=\frac{-2-(-10)}{5-0}=\frac{8}{5}=1{,}6\text{ m/s}^2.
+$$
+
+A velocidade tem sinal negativo ao longo de todo o intervalo, e a aceleração tem sinal **positivo**. Como os sinais são **opostos**, a partícula está **freando** — coerente com o fato de que sua velocidade, em módulo, caiu de $10\text{ m/s}$ para $2\text{ m/s}$.
+:::
+
+::: {#exm-carro-repouso .nivel-1}
+Um carro parte do repouso ($v_0=0$) com aceleração constante de $a=2\text{ m/s}^2$. Determine sua velocidade e a distância percorrida após $5\text{ s}$.
+
+*Resolução.*
+
+$$
+v=v_0+at=0+2\cdot5=10\text{ m/s}
+$$
+
+$$
+s=s_0+v_0t+\frac{at^2}{2}=0+0+\frac{2\cdot5^2}{2}=25\text{ m}.
+$$
+
+Conferindo com Torricelli: $v^2=v_0^2+2a\,\Delta s\Rightarrow10^2=2\cdot2\cdot25\Rightarrow100=100.\;\checkmark$
+:::
+
+::: {#exm-penhasco .nivel-1}
+Uma pedra é solta do alto de um penhasco e leva $3\text{ s}$ para atingir a água. Considerando $g=10\text{ m/s}^2$, determine a altura do penhasco e a velocidade de impacto.
+
+*Resolução.*
+
+$$
+h=\frac{gt^2}{2}=\frac{10\cdot3^2}{2}=45\text{ m}
+$$
+
+$$
+v=gt=10\cdot3=30\text{ m/s}.
+$$
+:::
+
+## Exercícios propostos
+
+::: letlist
+1. Um ônibus roda a $80\text{ km/h}$ durante $2\text{ h}$ e depois a $40\text{ km/h}$ durante $1\text{ h}$, por causa de obras na pista. Calcule a velocidade escalar média de toda a viagem e compare com a média aritmética simples.
+2. Sabe-se que um carro se comporta segundo a equação horária $s(t)=3t^3+2t^2+t$. Calcule sua velocidade e sua aceleração instantâneas em $t=2\text{ s}$.
+3. Um caminhão vai carregado de uma cidade a outra a $60\text{ km/h}$ e retorna vazio, pelo mesmo caminho, a $90\text{ km/h}$. Calcule a velocidade escalar média da viagem completa (use a média harmônica) e explique, em palavras, por que ela não é $75\text{ km/h}$.
+4. Uma partícula tem velocidade $v_0=5\text{ m/s}$ em $t_0=0$ e $v=-3\text{ m/s}$ em $t=4\text{ s}$ (ela inverteu o sentido do movimento no meio do caminho). Calcule a aceleração escalar média nesse intervalo.
+5. Um trem freia uniformemente de $v_0=30\text{ m/s}$ até parar, percorrendo $225\text{ m}$. Determine sua aceleração (em módulo).
+6. (Desafio) Um ciclista percorre os primeiros $10\text{ km}$ de um percurso a $20\text{ km/h}$ e os $10\text{ km}$ seguintes a $30\text{ km/h}$ (note que, dessa vez, a divisão é por **distância**, não por tempo). Calcule o tempo gasto em cada trecho, depois a velocidade escalar média da viagem inteira, e compare com o @exm-aviao.
+:::

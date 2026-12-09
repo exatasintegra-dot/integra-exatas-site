@@ -1,0 +1,243 @@
+---
+title: "Eletroímã com Prego e Pilha"
+subtitle: "Experimento de Eletromagnetismo · sequência de 4 aulas"
+number-sections: true
+number-depth: 0
+number-offset: [4]
+crossref:
+  chapters: true
+toc-title: "Neste roteiro"
+---
+
+```{=html}
+<div class="downloads">
+  <a class="pdf-download" href="roteiro-eletroima.pdf" download>Baixar o roteiro em PDF <span aria-hidden="true">↓</span></a>
+  <a class="pdf-download secundario" href="relatorio-eletroima.pdf" download>Modelo de relatório para imprimir <span aria-hidden="true">↓</span></a>
+  <a class="pdf-download secundario" href="../apostila-experimentos.pdf" download>Apostila completa <span aria-hidden="true">↓</span></a>
+</div>
+```
+
+## Objetivo
+
+Mostrar que a corrente elétrica produz campo magnético, construir um eletroímã com materiais simples e investigar como a intensidade do campo depende do número de voltas da bobina, comparando o resultado com a previsão $B \propto N\,i$ para um solenoide.
+
+## Materiais
+
+- Um prego grande de ferro ($10\ \text{cm}$ a $15\ \text{cm}$), sem pintura;
+- Cerca de $3\ \text{m}$ de fio de cobre fino: fio esmaltado de $0{,}5\ \text{mm}$ (de motores ou transformadores velhos) ou fio flexível encapado de $0{,}5\ \text{mm}^{2}$, vendido por metro em lojas de material elétrico;
+- Duas pilhas de $1{,}5\ \text{V}$ (AA ou D) e um suporte de pilhas, ou fita isolante para prender os fios diretamente;
+- Uma caixa de clipes de metal pequenos (todos iguais);
+- Lixa fina (se o fio for esmaltado) ou tesoura/estilete para descascar o fio encapado;
+- Uma bússola ou um celular com aplicativo de bússola;
+- Um celular com aplicativo de magnetômetro, como o gratuito *phyphox* (opcional, mas recomendado para a parte quantitativa);
+- Régua e fita adesiva.
+
+## Descrição
+
+Primeiro, os estudantes reproduzem a experiência de Oersted: um fio ligado à pilha, passando sobre uma bússola, faz a agulha se mover. Depois enrolam o fio em torno de um prego, formando uma bobina, e ligam as pontas à pilha. O prego passa a atrair clipes como um ímã, e deixa de atraí-los quando a corrente é interrompida. Variando o número de voltas, a turma conta quantos clipes o eletroímã levanta e, com o magnetômetro do celular, mede o campo a uma distância fixa, verificando se ele cresce proporcionalmente ao número de voltas.
+
+![Eletroímã de prego e pilha levantando clipes, com o celular a uma distância fixa da ponta](figuras/eletroima.png){#fig-eletroima width="70%" fig-alt="Eletroímã de prego e pilha levantando clipes, com o celular a uma distância fixa da ponta."}
+
+::: {.callout-tip}
+## Dica ao professor
+
+Use sempre o mesmo pedaço de fio em todas as medidas, apenas enrolando mais ou menos voltas e deixando o restante esticado. Assim a resistência elétrica do circuito não muda, a corrente fica praticamente a mesma, e a única variável alterada é o número de voltas.
+:::
+
+## Aula 1 — Ímãs e campo magnético
+
+### Abertura
+
+O professor mostra um ímã de geladeira atraindo um clipe e pergunta: *é possível fabricar um ímã que liga e desliga? Como os ferros-velhos levantam carros inteiros com um guindaste e depois os soltam?* As hipóteses são registradas.
+
+### Ímãs e polos
+
+Todo ímã possui duas regiões em que a atração é mais intensa, os **polos**, chamados **norte** e **sul**. Observam-se três propriedades:
+
+- polos de mesmo nome se repelem e polos de nomes diferentes se atraem;
+- um ímã atrai materiais **ferromagnéticos** (ferro, níquel, cobalto e suas ligas, como o aço), mas não atrai alumínio, cobre, plástico ou madeira;
+- os polos são **inseparáveis**: quebrando um ímã ao meio, obtêm-se dois ímãs menores, cada um com seu norte e seu sul. Não existe um polo isolado.
+
+### Campo magnético e linhas de campo
+
+Um ímã modifica o espaço à sua volta: em cada ponto ao redor dele aparece um **campo magnético** $\vec B$, uma grandeza vetorial que indica a direção e a intensidade da ação magnética naquele ponto. Sua unidade no Sistema Internacional é o **tesla** ($\text{T}$).
+
+O campo é representado por **linhas de campo**, que, por convenção:
+
+- saem do polo norte e entram no polo sul, do lado de fora do ímã;
+- são tangentes, em cada ponto, à direção do campo;
+- ficam mais próximas onde o campo é mais intenso.
+
+![Linhas de campo de um ímã em barra, com bússolas alinhadas a elas](figuras/linhas-ima.png){#fig-linhas-ima width="55%" fig-alt="Linhas de campo de um ímã em barra, com bússolas alinhadas a elas."}
+
+Uma bússola é um pequeno ímã que gira livremente e se alinha às linhas de campo, com seu polo norte apontando no sentido do campo. Se houver palha de aço, o professor pode raspá-la sobre uma folha de papel colocada em cima de um ímã: os pedacinhos se alinham e revelam as linhas de campo.
+
+### O campo magnético da Terra
+
+A Terra se comporta como um grande ímã. A agulha da bússola aponta para o norte geográfico porque ali, próximo do polo norte geográfico, está o polo **sul** magnético da Terra, que atrai o polo norte da agulha. No estado de São Paulo, o campo magnético terrestre tem intensidade da ordem de $25\ \text{µT}$, ou seja, $2{,}5\times 10^{-5}\ \text{T}$. Esse valor servirá de comparação para os campos que vamos produzir.
+
+### Fechamento
+
+A turma lista objetos da escola e de casa que contêm ímãs (portas de geladeira, alto-falantes, fones de ouvido, motores de ventilador, discos rígidos) e discute para que o ímã serve em cada um.
+
+## Aula 2 — A corrente elétrica gera campo magnético e a previsão teórica
+
+### A experiência de Oersted
+
+Em 1820, o dinamarquês Hans Christian Oersted percebeu que a agulha de uma bússola se movia quando uma corrente elétrica passava por um fio próximo. Foi a primeira evidência de que eletricidade e magnetismo estão ligados: **toda corrente elétrica cria um campo magnético ao seu redor**. O professor reproduz essa experiência diante da turma, com um fio esticado sobre a bússola, alinhado com a agulha, e ligado por um instante a uma pilha.
+
+### Corrente elétrica
+
+A **corrente elétrica** é o movimento ordenado de cargas. Sua intensidade é a carga que atravessa uma seção do fio por unidade de tempo:
+
+$$
+i = \frac{\Delta Q}{\Delta t}, \qquad [i] = \text{C/s} = \text{A}\ (\text{ampère}).
+$$ {#eq-eletroima-1}
+
+Em um circuito simples com uma pilha de força eletromotriz $\varepsilon$ e resistência interna $r$, ligada a um fio de resistência $R$, a corrente é
+
+$$
+i = \frac{\varepsilon}{R + r}.
+$$ {#eq-ima-circuito}
+
+Um fio de cobre curto tem resistência muito pequena (décimos de ohm), e por isso a corrente é alta, de alguns ampères. É essa corrente alta que torna o eletroímã forte, mas também faz o fio e a pilha esquentarem.
+
+### Campo de um fio retilíneo
+
+As linhas de campo de um fio retilíneo são circunferências centradas no fio. O sentido é dado pela **regra da mão direita**: com o polegar apontando no sentido da corrente, os outros dedos, ao se fecharem, indicam o sentido do campo.
+
+![Linhas de campo de um fio retilíneo e a regra da mão direita](figuras/fio-mao-direita.png){#fig-fio-mao-direita width="50%" fig-alt="Linhas de campo de um fio retilíneo e a regra da mão direita."}
+
+A intensidade do campo a uma distância $d$ do fio é
+
+$$
+B = \frac{\mu_0\, i}{2\pi d},
+  \qquad \mu_0 = 4\pi \times 10^{-7}\ \text{T·m/A},
+$$ {#eq-ima-fio}
+
+em que $\mu_0$ é a permeabilidade magnética do vácuo (praticamente igual à do ar).
+
+**Exemplo.** Para $i = 2\ \text{A}$, a $d = 1\ \text{cm} = 0{,}01\ \text{m}$ do fio:
+
+$$
+B = \frac{4\pi \times 10^{-7} \times 2}{2\pi \times 0{,}01} = \frac{2 \times 10^{-7} \times 2}{0{,}01} = 4\times 10^{-5}\ \text{T} = 40\ \text{µT}.
+$$
+
+Esse campo é comparável ao campo da Terra, e por isso a bússola desvia bastante na experiência de Oersted.
+
+### O solenoide
+
+Enrolando o fio em forma de espiras lado a lado, os campos de todas as voltas se somam no interior da bobina. Esse enrolamento é o **solenoide**. Seu campo é muito parecido com o de um ímã em barra: uma das pontas se comporta como polo norte e a outra como polo sul. Para identificar o norte, usa-se novamente a mão direita: com os dedos curvados no sentido da corrente nas espiras, o polegar aponta para o polo norte.
+
+No interior de um solenoide longo, de comprimento $\ell$ e com $N$ voltas, o campo é praticamente uniforme e vale
+
+$$
+\boxed{\,B = \mu_0\,\frac{N}{\ell}\, i\,}
+$$ {#eq-ima-solenoide}
+
+Essa expressão mostra que o campo cresce na mesma proporção que o número de voltas $N$ e que a corrente $i$, e diminui se as mesmas voltas forem espalhadas em um comprimento maior.
+
+**Exemplo.** Para $N = 60$ voltas em $\ell = 6\ \text{cm}$, com $i = 2\ \text{A}$:
+
+$$
+B = 4\pi \times 10^{-7} \times \frac{60}{0{,}06} \times 2 = 4\pi \times 10^{-7} \times 2000 \approx 2{,}5\times 10^{-3}\ \text{T} = 2500\ \text{µT},
+$$
+
+cerca de cem vezes o campo da Terra, e isso ainda sem o prego.
+
+### O papel do núcleo de ferro
+
+Dentro do ferro existem pequenas regiões, os **domínios magnéticos**, que funcionam como minúsculos ímãs. Normalmente eles apontam em direções aleatórias e seus efeitos se cancelam. Quando o prego é colocado dentro do solenoide, o campo da bobina alinha boa parte desses domínios, e os campos deles se somam ao da bobina. O resultado é um campo dezenas a centenas de vezes mais intenso do que o da bobina sozinha.
+
+Quando a corrente é desligada, a maior parte dos domínios volta a se desorganizar e o prego deixa de ser um ímã. Esse é o princípio do **eletroímã**, presente em guindastes de ferro-velho, campainhas, fechaduras elétricas, relés, alto-falantes e motores.
+
+Há, porém, um limite: quando praticamente todos os domínios já estão alinhados, o ferro atinge a **saturação magnética** e o campo deixa de crescer na mesma proporção.
+
+### Previsão teórica
+
+Como a corrente e o comprimento da bobina ficam fixos (mesmo fio e mesmo prego), a equação ([-@eq-ima-solenoide]) prevê que o campo é diretamente proporcional ao número de voltas:
+
+$$
+B \propto N \quad\Longrightarrow\quad \frac{B_N}{B_{20}} = \frac{N}{20}.
+$$ {#eq-ima-prev}
+
+O mesmo vale, aproximadamente, para o campo medido do lado de fora, a uma distância fixa da ponta do prego, desde que o ferro não esteja saturado.
+
+| $N$ (voltas) | $B_N/B_{20}$ previsto | Campo previsto, se $B_{20} = 100\ \text{µT}$ |
+|:-:|:-:|:-:|
+| 20 | 1 | $100\ \text{µT}$ |
+| 40 | 2 | $200\ \text{µT}$ |
+| 60 | 3 | $300\ \text{µT}$ |
+| 80 | 4 | $400\ \text{µT}$ |
+
+Quanto ao número de clipes levantados, a previsão é apenas qualitativa: deve aumentar com $N$. A força que o eletroímã faz sobre um clipe cresce mais rápido do que o campo, porque o próprio clipe se magnetiza ao ser aproximado, e a saturação limita o efeito para muitas voltas. Descobrir como o número de clipes varia é parte da investigação da turma.
+
+## Aula 3 — Montagem e medições
+
+::: {.callout-warning}
+## Segurança
+
+Usar **apenas pilhas**, nunca a tomada. Com o fio ligado diretamente à pilha, a corrente é alta: manter o circuito fechado por no máximo 10 segundos de cada vez e esperar esfriar entre as medidas. Fio e pilha podem esquentar bastante. Não usar baterias de celular ou de moto.
+:::
+
+### Parte A — Experiência de Oersted (10 minutos)
+
+1. Descascar (ou lixar) cerca de $2\ \text{cm}$ de cada ponta do fio.
+2. Colocar a bússola sobre a mesa e esticar um trecho do fio por cima dela, alinhado com a agulha.
+3. Encostar as pontas do fio nos polos da pilha por um instante e observar a agulha.
+4. Inverter as ligações da pilha e observar de novo. Registrar o que acontece.
+
+### Parte B — Construção do eletroímã e contagem de clipes (20 minutos)
+
+1. Deixando cerca de $30\ \text{cm}$ livres em uma das pontas, enrolar 20 voltas de fio em torno do prego, bem juntas, sempre no mesmo sentido, a partir da cabeça. Prender com fita. Medir o comprimento $\ell$ ocupado pelas voltas.
+2. Ligar as pontas à pilha, aproximar a ponta do prego da caixa de clipes, levantar e contar quantos clipes ficam presos. Desligar e observar os clipes caírem.
+3. Repetir três vezes e anotar a média.
+4. Acrescentar voltas (sem cortar o fio) até completar 40, 60 e 80 voltas, repetindo a contagem para cada caso. Se as voltas não couberem em uma camada, enrolar a segunda camada **no mesmo sentido** da primeira.
+
+### Parte C — Medida do campo com o celular (15 minutos)
+
+1. Abrir o aplicativo de magnetômetro e deitar o celular sobre a mesa. Marcar com fita a posição do celular e a posição do prego, deixando cerca de $10\ \text{cm}$ entre a ponta do prego e o celular, sempre na mesma direção.
+2. Com o circuito desligado, anotar a leitura do campo, $B_0$ (é o campo da Terra somado ao de objetos de ferro próximos).
+3. Ligar o circuito e anotar a nova leitura, $B_1$. O campo produzido pelo eletroímã é a diferença $B = B_1 - B_0$ (usar a componente do campo que mais variou, se o aplicativo mostrar $x$, $y$ e $z$).
+4. Repetir para 20, 40, 60 e 80 voltas, sem mexer na posição do celular e do prego.
+
+::: {.callout-tip}
+## Dica ao professor
+
+Se a leitura passar de alguns milhares de $\text{µT}$, o sensor pode saturar: afaste o celular. Se a variação for muito pequena, aproxime-o. O importante é que a distância seja a mesma em todas as medidas.
+:::
+
+### Parte D — Identificação dos polos (5 minutos)
+
+Com o eletroímã ligado, aproximar a bússola da ponta do prego e identificar se ali está o polo norte ou o sul. Conferir com a regra da mão direita. Inverter a pilha e verificar o que acontece com os polos.
+
+## Simulação interativa
+
+::: {.simulacao}
+```{=html}
+<iframe class="simulacao-quadro" src="../../interativos/eletroima.html" loading="lazy" title="Simulação: Eletroímã: campo e número de voltas"></iframe>
+<p class="simulacao-rodape"><span>Roda no seu navegador, sem instalar nada. A primeira abertura leva alguns segundos.</span> <a href="../../interativos/eletroima.html" target="_blank" rel="noopener">Abrir em tela cheia ↗</a></p>
+```
+:::
+
+## Aula 4 — Análise dos dados e discussão
+
+### Tratamento dos dados
+
+1. Construir o gráfico do campo medido $B$ em função do número de voltas $N$. Pela previsão ([-@eq-ima-prev]), os pontos devem ficar próximos de uma reta que passa pela origem.
+2. Calcular a razão $B_N/B_{20}$ para cada caso e comparar com a razão prevista $N/20$.
+3. Construir também o gráfico do número médio de clipes em função de $N$ e descrever o formato: os pontos ficam em uma reta, crescem cada vez mais rápido, ou tendem a se estabilizar?
+
+**Exemplo.** Se $B_{20} = 85\ \text{µT}$ e $B_{60} = 240\ \text{µT}$, a razão medida é $240/85 = 2{,}8$, contra $3$ previsto: uma diferença de cerca de 6%.
+
+### Discussão em grupo
+
+1. A experiência de Oersted mostrou que a corrente gera campo magnético? O que mudou quando a pilha foi invertida, e por quê?
+2. O campo medido cresceu proporcionalmente ao número de voltas? Se para muitas voltas o crescimento foi menor, qual a explicação? (Saturação do ferro, segunda camada mais afastada do prego, pilha descarregando ao longo das medidas.)
+3. Por que foi importante usar sempre o mesmo pedaço de fio? Use a equação ([-@eq-ima-circuito]) para justificar.
+4. Se forem usadas duas pilhas em série, a corrente dobra? Considere que a resistência interna das pilhas também dobra e que a resistência do fio é muito pequena.
+5. Por que um guindaste de ferro-velho usa um eletroímã e não um ímã comum?
+
+O relatório ([modelo de relatório (PDF)](relatorio-eletroima.pdf)) é finalizado em grupo e entregue ao final da aula.
+
+[← Voltar aos experimentos de Eletromagnetismo](index.qmd)
