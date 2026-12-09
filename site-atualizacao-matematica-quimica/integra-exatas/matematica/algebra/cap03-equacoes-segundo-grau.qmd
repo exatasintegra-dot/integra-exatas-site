@@ -1,0 +1,805 @@
+---
+title: "Equações do 2º Grau"
+number-offset: [3]
+---
+
+```{=html}
+<header class="capitulo-cabecalho">
+  <span class="capitulo-numero">3</span>
+  <span class="capitulo-rotulo">capítulo</span>
+  <h1 class="capitulo-titulo">Equações do 2º Grau</h1>
+</header>
+<div class="downloads">
+  <a class="pdf-download" href="pdf/cap03-equacoes-segundo-grau.pdf" download>Baixar este capítulo em PDF <span aria-hidden="true">↓</span></a>
+  <a class="pdf-download secundario" href="apostila-algebra.pdf" download>Apostila completa <span aria-hidden="true">↓</span></a>
+</div>
+```
+
+::: abertura
+A fórmula que você vai deduzir neste capítulo é conhecida, no Brasil, como "fórmula de Bhaskara". É um nome curioso. Bhaskara II, também chamado Bhaskaracharya, foi um matemático indiano do século XII que nunca escreveu essa fórmula na forma em que a conhecemos — ninguém poderia, antes que as letras passassem a representar números, no século XVI —, e ele também não foi o primeiro a resolver equações do segundo grau. Escribas babilônicos já faziam isso, com receitas numéricas, cerca de três mil anos antes dele. Fora do Brasil, a fórmula costuma ser chamada simplesmente de *fórmula quadrática*, e o nome de Bhaskara parece ser um costume dos livros didáticos brasileiros.
+
+Contamos isso não para diminuir ninguém, mas porque a história real é mais bonita do que o mito: nenhuma pessoa sozinha "inventou" essa fórmula. Ela foi lapidada, geração após geração — por babilônios, gregos, indianos, árabes e europeus —, até chegar à forma compacta que vamos deduzir a seguir, com todo o rigor e passo a passo.
+:::
+
+## Da equação do 1º ao 2º grau
+
+Uma tábua de argila babilônica de cerca de 1800 a.C., hoje no Museu Britânico, traz o seguinte problema: *"a área de um quadrado, subtraída do seu lado, vale $870$; qual é o lado?"* Em símbolos modernos, é a equação
+
+$$
+x^2-x=870,
+$$
+
+em que a incógnita aparece **elevada ao quadrado**. Nenhuma das ferramentas do capítulo anterior dá conta sozinha desse tipo de equação: os princípios de equivalência mexem nos dois lados por igual, mas não existe uma única operação que "desfaça" ao mesmo tempo o $x^2$ e o $-x$. Precisamos de uma ferramenta nova.
+
+::: {#exm-babilonia .nivel-2}
+A tábua resolve o problema com a seguinte receita: *tome a metade de $1$, que é $\frac12$; multiplique $\frac12$ por $\frac12$, obtendo $\frac14$; some $\frac14$ a $870$; a raiz quadrada do resultado é $29\frac12$; some $\frac12$, e o lado é $30$.* Verifique que $30$ é solução e explique por que a receita funciona.
+
+![$x^2-x=x(x-1)$: um retângulo de lados $30$ e $29$](figuras/cap03/babilonia.png){#fig-babilonia width="50%" fig-alt="Retângulo de lados x igual a 30 e x menos 1 igual a 29, cuja área é 870."}
+
+*Resolução.* Com $x=30$: $30^2-30=900-30=870$. $\checkmark$ Na figura, retirar do quadrado de lado $x$ uma faixa de largura $1$ deixa um retângulo de lados $x$ e $x-1$, e $30\cdot29=870$.
+
+A receita é a técnica que vamos chamar de **completar quadrados**. Pela segunda identidade da [Equação 2.4](cap02-equacoes-primeiro-grau.qmd#eq-produtos-notaveis),
+
+$$
+\left(x-\frac12\right)^2=x^2-x+\frac14.
+$$
+
+Somando $\frac14$ aos dois lados da equação, o lado esquerdo vira esse quadrado perfeito:
+
+$$
+x^2-x+\frac14=870+\frac14
+\quad\Longrightarrow\quad
+\left(x-\frac12\right)^2=870{,}25.
+$$
+
+Como o lado é positivo, $x-\frac12=\sqrt{870{,}25}=29{,}5$, porque $29{,}5^2=870{,}25$. Logo $x=30$. Cada passo da receita babilônica é um passo dessa conta.
+:::
+
+## Definição e forma geral
+
+::: tema
+Definição — equação do 2º grau
+:::
+
+Uma **equação do 2º grau** (ou equação quadrática) na incógnita $x$ é toda equação que pode ser reduzida à forma
+
+::: {.eq .nivel-1 rotulo="Definição"}
+$$
+ax^2+bx+c=0,\qquad a,b,c\in\mathbb R,\;\;a\neq0
+$$ {#eq-segundo-grau}
+:::
+
+O coeficiente $a$ é o **coeficiente quadrático**, $b$ é o **coeficiente linear** e $c$ é o **termo independente**. Assim como no capítulo anterior, a condição $a\neq0$ não é um detalhe: se $a=0$, o termo em $x^2$ desaparece e a equação deixa de ser do 2º grau.
+
+::: {#exm-coeficientes .nivel-1}
+Identifique os coeficientes de (i) $3x^2-5x+2=0$ e (ii) $x^2-9=0$.
+
+![$3x^2-5x+2$ em peças: $a=3$ quadrados, $|b|=5$ faixas negativas e $c=2$ unidades](figuras/cap03/coeficientes.png){#fig-coeficientes width="65%" fig-alt="Peças de área representando 3x ao quadrado menos 5x mais 2: três quadrados grandes, cinco faixas vermelhas marcadas com sinal de menos e dois quadradinhos unitários."}
+
+*Resolução.* (i) $a=3$, $b=-5$ e $c=2$. O sinal faz parte do coeficiente: o termo é $-5x$, então $b=-5$, e não $5$. (ii) $a=1$, $b=0$ (não há termo em $x$) e $c=-9$.
+:::
+
+## Equações incompletas
+
+Uma equação do 2º grau é **incompleta** quando $b=0$, $c=0$ ou ambos. Esses casos se resolvem por técnicas diretas, mais rápidas que a fórmula geral. Todas se apoiam em um fato simples, mas poderoso.
+
+::: {.eq .nivel-1 rotulo="Demonstrável"}
+$$
+u\cdot v=0\;\Longleftrightarrow\;u=0\;\;\text{ou}\;\;v=0
+$$ {#eq-produto-nulo}
+:::
+
+::: tema
+Demonstração
+:::
+
+$(\Leftarrow)$ Basta ver que $0\cdot v=0$ para todo $v$. Pela distributiva, $0\cdot v=(0+0)\,v=0\cdot v+0\cdot v$. Subtraindo $0\cdot v$ dos dois lados, sobra $0=0\cdot v$. O caso $u\cdot0=0$ é igual.
+
+$(\Rightarrow)$ Suponha $uv=0$. Se $u=0$, não há nada a provar. Se $u\neq0$, multiplicamos os dois lados por $\dfrac1u$:
+
+$$
+\frac1u\,(uv)=\frac1u\cdot0
+\quad\Longrightarrow\quad
+v=0.
+$$
+
+Em qualquer caso, $u=0$ ou $v=0$. $\blacksquare$
+
+### Caso $c=0$: fatoração
+
+::: {.eq .nivel-1 rotulo="Demonstrável"}
+$$
+ax^2+bx=0\;\Longleftrightarrow\;x=0\;\;\text{ou}\;\;x=-\frac ba
+$$ {#eq-incompleta-c}
+:::
+
+::: tema
+Demonstração
+:::
+
+O fator $x$ é comum aos dois termos. Colocando-o em evidência (distributiva) e usando a @eq-produto-nulo:
+
+$$
+ax^2+bx=0
+\;\Longleftrightarrow\;
+x\,(ax+b)=0
+\;\Longleftrightarrow\;
+x=0\;\;\text{ou}\;\;ax+b=0
+\;\Longleftrightarrow\;
+x=0\;\;\text{ou}\;\;x=-\frac ba.
+$$
+
+A última passagem é a [Equação 2.7](cap02-equacoes-primeiro-grau.qmd#eq-solucao-primeiro-grau), válida porque $a\neq0$. $\blacksquare$
+
+::: {#exm-incompleta-c .nivel-1}
+Resolva $x^2-7x=0$.
+
+![Cada raiz anula um dos fatores de $x(x-7)$](figuras/cap03/incompleta-c.png){#fig-incompleta-c width="65%" fig-alt="Reta com as raízes 0 e 7 destacadas; acima de cada uma, o fator que se anula: x igual a 0 e x menos 7 igual a 0."}
+
+*Resolução.* Fatorando, $x(x-7)=0$. Pela @eq-produto-nulo, $x=0$ ou $x-7=0$, isto é, $x=7$. $S=\{0,7\}$.
+
+Um erro comum é "cortar o $x$" dos dois lados de $x^2=7x$, chegando a $x=7$. Dividir por $x$ só é permitido se $x\neq0$, e é exatamente a solução $x=0$ que se perde nessa divisão.
+:::
+
+### Caso $b=0$: raiz quadrada
+
+::: {.eq .nivel-1 rotulo="Demonstrável"}
+$$
+ax^2+c=0\;\Longleftrightarrow\;x=\pm\sqrt{-\frac ca}\qquad\left(\text{se }-\frac ca\ge0\right)
+$$ {#eq-incompleta-b}
+:::
+
+::: tema
+Demonstração
+:::
+
+Isolando $x^2$ pelos princípios de equivalência, $ax^2+c=0\Longleftrightarrow x^2=k$, com $k=-\dfrac ca$.
+
+Se $k<0$, não há solução real, porque $x^2\ge0$ para todo $x$ real. Se $k\ge0$, escrevemos $k=\left(\sqrt k\right)^2$ e usamos o terceiro produto notável:
+
+$$
+x^2=k
+\;\Longleftrightarrow\;
+x^2-\left(\sqrt k\right)^2=0
+\;\Longleftrightarrow\;
+\left(x-\sqrt k\right)\left(x+\sqrt k\right)=0
+\;\Longleftrightarrow\;
+x=\sqrt k\;\;\text{ou}\;\;x=-\sqrt k.
+$$
+
+A última passagem é a @eq-produto-nulo. $\blacksquare$
+
+Essa demonstração explica de onde vem o $\pm$: a equação $x^2=k$ tem **duas** raízes, e não uma só. O símbolo $\sqrt k$, por sua vez, indica sempre a raiz **não negativa**: $\sqrt{16}=4$, e não $\pm4$.
+
+::: {#exm-incompleta-b .nivel-1}
+Resolva $x^2-16=0$.
+
+![O quadrado de área $16$ e as duas raízes $\pm4$](figuras/cap03/incompleta-b.png){#fig-incompleta-b width="65%" fig-alt="Quadrado de área 16 e lado 4. Ao lado, uma reta com as duas raízes, menos 4 e 4, à mesma distância do zero."}
+
+*Resolução.* $x^2=16$, logo $x=\pm\sqrt{16}=\pm4$, e $S=\{-4,4\}$. O quadrado da figura tem lado $4$, mas a equação não fala de lados: $(-4)^2=16$ também, e as duas raízes ficam à mesma distância do zero.
+:::
+
+### Caso $b=c=0$
+
+A equação fica $ax^2=0$. Como $a\neq0$, dividimos por $a$ e obtemos $x^2=x\cdot x=0$, e pela @eq-produto-nulo a única solução é $x=0$. Ela aparece "duas vezes", uma em cada fator $x$, e por isso é chamada de **raiz dupla**.
+
+## Completando quadrados
+
+Antes de deduzir a fórmula geral, vale a pena ver a técnica por trás dela funcionando em números concretos. A ideia é transformar uma expressão do tipo $x^2+px$ em um quadrado perfeito, somando a mesma constante aos dois lados da equação. Pela primeira identidade da [Equação 2.4](cap02-equacoes-primeiro-grau.qmd#eq-produtos-notaveis),
+
+$$
+x^2+px+\left(\frac p2\right)^2=\left(x+\frac p2\right)^2,
+$$
+
+então a constante que falta é sempre $\left(\dfrac p2\right)^2$, o quadrado da metade do coeficiente de $x$.
+
+::: tema
+Um pouco de história — o quadrado de al-Khwarizmi
+:::
+
+Al-Khwarizmi justificava esse passo com uma figura. Para resolver $x^2+10x=39$, ele desenhava um quadrado de lado $x$ e colava, em dois de seus lados, retângulos de dimensões $x$ e $5$ — as duas metades de $10x$. A figura em forma de L tinha área $39$, e para completá-la até um quadrado faltava um canto de $5\cdot5=25$. O quadrado completo, de área $39+25=64$, tinha lado $8$, logo $x+5=8$ e $x=3$. A raiz negativa, $x=-13$, não era considerada: para al-Khwarizmi, $x$ era um comprimento.
+
+::: {#exm-completar .nivel-2}
+Resolva $x^2+6x-7=0$ completando quadrados, sem usar a fórmula geral.
+
+![$x^2+6x$ completado até o quadrado $(x+3)^2$](figuras/cap03/completar.png){#fig-completar width="45%" fig-alt="Quadrado de lado x, com dois retângulos de dimensões x e 3 colados em dois lados e um quadradinho de canto de área 9, formando um quadrado maior de lado x mais 3 e área 16."}
+
+*Resolução.* Isolamos os termos com $x$ de um lado:
+
+$$
+x^2+6x=7.
+$$
+
+Na figura, $x^2+6x$ é o quadrado de lado $x$ com dois retângulos de área $3x$. Falta o canto de área $\left(\dfrac62\right)^2=9$, que somamos aos dois lados:
+
+$$
+\begin{aligned}
+x^2+6x+9&=7+9\\
+(x+3)^2&=16.
+\end{aligned}
+$$
+
+Pela @eq-incompleta-b, aplicada a $u=x+3$:
+
+$$
+x+3=\pm4
+\quad\Longrightarrow\quad
+x=-3+4=1\;\;\text{ou}\;\;x=-3-4=-7.
+$$
+
+$S=\{-7,1\}$. A figura, por ser feita de comprimentos, só "enxerga" a raiz positiva $x=1$; a álgebra encontra as duas.
+:::
+
+Quando o coeficiente de $x^2$ não é $1$, basta antes dividir a equação inteira por ele. É o que faremos agora com a equação **geral** $ax^2+bx+c=0$, e o resultado será uma fórmula que resolve qualquer equação do 2º grau de uma vez por todas.
+
+## Dedução da fórmula geral
+
+::: tema
+Demonstração — dedução da fórmula geral
+:::
+
+Partimos da forma geral, com $a\neq0$, e dividimos tudo por $a$ (princípio multiplicativo) para que o coeficiente de $x^2$ seja $1$. Depois, passamos o termo independente para o outro lado (princípio aditivo):
+
+$$
+\begin{aligned}
+ax^2+bx+c&=0\\
+x^2+\frac ba\,x+\frac ca&=0\\
+x^2+\frac ba\,x&=-\frac ca.
+\end{aligned}
+$$
+
+O coeficiente de $x$ é $\dfrac ba$; sua metade é $\dfrac b{2a}$. Completamos o quadrado somando $\left(\dfrac b{2a}\right)^2$ aos dois lados:
+
+$$
+\begin{aligned}
+x^2+\frac ba\,x+\left(\frac{b}{2a}\right)^2&=\left(\frac{b}{2a}\right)^2-\frac ca\\
+\left(x+\frac{b}{2a}\right)^2&=\frac{b^2}{4a^2}-\frac ca.
+\end{aligned}
+$$
+
+Colocamos o lado direito sobre o denominador comum $4a^2$, multiplicando o numerador e o denominador de $\dfrac ca$ por $4a$:
+
+$$
+\left(x+\frac{b}{2a}\right)^2=\frac{b^2}{4a^2}-\frac{4ac}{4a^2}=\frac{b^2-4ac}{4a^2}.
+$$
+
+O numerador $b^2-4ac$ aparece com tanta frequência que ganha nome e símbolo próprios: é o **discriminante**, indicado pela letra grega $\Delta$ (delta maiúscula). A equação ficou
+
+$$
+\left(x+\frac{b}{2a}\right)^2=\frac{\Delta}{4a^2}.
+$$
+
+Até aqui, todos os passos foram equivalências. Agora há dois casos.
+
+*Se $\Delta<0$*, o lado direito é negativo (porque $4a^2>0$), enquanto o lado esquerdo, sendo um quadrado, é sempre $\ge0$. A igualdade nunca acontece: **não há raiz real**.
+
+*Se $\Delta\ge0$*, existe $\sqrt\Delta$, e o lado direito é ele mesmo um quadrado:
+
+$$
+\frac{\Delta}{4a^2}=\frac{\left(\sqrt\Delta\right)^2}{(2a)^2}=\left(\frac{\sqrt\Delta}{2a}\right)^2.
+$$
+
+A equação tem a forma $u^2=v^2$, com $u=x+\dfrac b{2a}$ e $v=\dfrac{\sqrt\Delta}{2a}$. Como $u^2-v^2=(u-v)(u+v)$, a @eq-produto-nulo dá $u=v$ ou $u=-v$:
+
+$$
+x+\frac{b}{2a}=\pm\frac{\sqrt\Delta}{2a}
+\quad\Longleftrightarrow\quad
+x=-\frac{b}{2a}\pm\frac{\sqrt\Delta}{2a}=\frac{-b\pm\sqrt\Delta}{2a}.
+$$
+
+Repare que não foi preciso calcular $\sqrt{4a^2}$, que vale $2|a|$ e não $2a$ quando $a<0$: ao escrever o lado direito como $(\dots)^2$ e usar o $\pm$, os dois sinais aparecem de qualquer forma, e a fórmula vale para $a$ positivo ou negativo. $\blacksquare$
+
+::: {.eq .nivel-2 rotulo="Definição"}
+$$
+\Delta=b^2-4ac
+$$ {#eq-delta}
+:::
+
+::: {.eq .nivel-2 rotulo="Demonstrável"}
+$$
+ax^2+bx+c=0\;\Longleftrightarrow\;x=\frac{-b\pm\sqrt\Delta}{2a}\qquad(\Delta\ge0)
+$$ {#eq-formula-geral}
+:::
+
+A fórmula também tem uma leitura geométrica: as duas raízes ficam à mesma distância $\dfrac{\sqrt\Delta}{2|a|}$, uma de cada lado, do ponto $-\dfrac b{2a}$.
+
+::: {#exm-formula .nivel-1}
+Resolva $x^2-5x+6=0$ usando a fórmula geral.
+
+![As raízes $2$ e $3$, simétricas em torno de $-\frac b{2a}=\frac52$](figuras/cap03/formula.png){#fig-formula width="55%" fig-alt="Reta com o ponto central 5 meios e as raízes 2 e 3, cada uma a distância um meio do centro."}
+
+*Resolução.* Aqui $a=1$, $b=-5$ e $c=6$.
+
+$$
+\begin{aligned}
+\Delta&=(-5)^2-4(1)(6)=25-24=1\\
+x&=\frac{-(-5)\pm\sqrt1}{2(1)}=\frac{5\pm1}{2}.
+\end{aligned}
+$$
+
+Logo $x=\dfrac62=3$ ou $x=\dfrac42=2$, e $S=\{2,3\}$. Na figura, as raízes ficam a $\dfrac{\sqrt1}{2}=\dfrac12$ do centro $\dfrac52$.
+:::
+
+## O discriminante e os três casos
+
+O sinal de $\Delta$ diz quantas soluções reais a equação tem, sem que seja preciso calcular as raízes.
+
+::: {.eq .nivel-2 rotulo="Demonstrável"}
+$$
+\begin{aligned}
+\Delta>0&\;\Longrightarrow\;\text{duas raízes reais distintas}\\
+\Delta=0&\;\Longrightarrow\;\text{uma raiz real (dupla)}\\
+\Delta<0&\;\Longrightarrow\;\text{nenhuma raiz real}
+\end{aligned}
+$$ {#eq-casos-delta}
+:::
+
+::: tema
+Demonstração
+:::
+
+O caso $\Delta<0$ foi provado na dedução da fórmula. Se $\Delta\ge0$, as raízes são
+
+$$
+x_1=\frac{-b+\sqrt\Delta}{2a}
+\qquad\text{e}\qquad
+x_2=\frac{-b-\sqrt\Delta}{2a},
+\qquad\text{com}\qquad
+x_1-x_2=\frac{2\sqrt\Delta}{2a}=\frac{\sqrt\Delta}{a}.
+$$
+
+Se $\Delta>0$, então $\sqrt\Delta>0$ e $x_1-x_2\neq0$: as raízes são distintas. Se $\Delta=0$, então $x_1=x_2=-\dfrac b{2a}$, e as "duas metades" da fórmula colapsam em uma só. Nesse caso, a dedução mostra que a equação é $a\left(x+\dfrac b{2a}\right)^2=0$: o fator $x+\dfrac b{2a}$ aparece duas vezes, daí o nome raiz dupla. $\blacksquare$
+
+::: tema
+Uma imagem do próximo capítulo
+:::
+
+No próximo capítulo estudaremos a curva $y=ax^2+bx+c$, chamada **parábola**. As raízes da equação são os pontos em que essa curva corta o eixo horizontal, e os três casos têm uma imagem simples: com $\Delta>0$ a parábola corta o eixo em dois pontos; com $\Delta=0$ ela apenas o toca; com $\Delta<0$ ela passa inteira acima ou inteira abaixo dele. Usaremos esses esboços nos próximos exemplos.
+
+::: {#exm-delta-negativo .nivel-2}
+Sem resolver, determine quantas raízes reais tem $x^2+2x+5=0$.
+
+![$y=x^2+2x+5$ nunca chega ao eixo: seu menor valor é $4$](figuras/cap03/delta-negativo.png){#fig-delta-negativo width="45%" fig-alt="Esboço da parábola y igual a x ao quadrado mais 2x mais 5, inteira acima do eixo horizontal, com o ponto mais baixo em (menos 1, 4)."}
+
+*Resolução.* $\Delta=2^2-4(1)(5)=4-20=-16<0$. Pela @eq-casos-delta, não existe raiz real: $S=\varnothing$ em $\mathbb R$.
+
+Completando o quadrado, vemos o motivo: $x^2+2x+5=(x+1)^2+4$. Como $(x+1)^2\ge0$, a expressão vale sempre pelo menos $4$ e nunca pode ser zero.
+:::
+
+## Relações de Girard
+
+Existe uma conexão direta entre os coeficientes de uma equação do 2º grau e a soma e o produto de suas raízes. No Brasil, elas são chamadas de relações de Girard, em homenagem ao matemático francês Albert Girard, que as generalizou para equações de qualquer grau em 1629. Para as equações do 2º grau, François Viète já as conhecia algumas décadas antes, e em muitos países elas levam o nome dele.
+
+::: {.eq .nivel-2 rotulo="Demonstrável"}
+$$
+x_1+x_2=-\frac ba\qquad\qquad x_1\cdot x_2=\frac ca
+$$ {#eq-girard}
+:::
+
+::: tema
+Demonstração
+:::
+
+Seja $\Delta\ge0$ e sejam $x_1=\dfrac{-b+\sqrt\Delta}{2a}$ e $x_2=\dfrac{-b-\sqrt\Delta}{2a}$ as raízes dadas pela fórmula geral (se $\Delta=0$, as duas coincidem). Na soma, as raízes quadradas se cancelam:
+
+$$
+x_1+x_2=\frac{(-b+\sqrt\Delta)+(-b-\sqrt\Delta)}{2a}=\frac{-2b}{2a}=-\frac ba.
+$$
+
+No produto, usamos $(u+v)(u-v)=u^2-v^2$, com $u=-b$ e $v=\sqrt\Delta$:
+
+$$
+x_1\cdot x_2=\frac{(-b+\sqrt\Delta)(-b-\sqrt\Delta)}{4a^2}=\frac{b^2-\Delta}{4a^2}=\frac{b^2-(b^2-4ac)}{4a^2}=\frac{4ac}{4a^2}=\frac ca.
+$$
+
+$\blacksquare$
+
+As relações de Girard permitem também fazer o caminho inverso: **fatorar** o trinômio a partir de suas raízes.
+
+::: {.eq .nivel-2 rotulo="Demonstrável"}
+$$
+ax^2+bx+c=a\,(x-x_1)(x-x_2)
+$$ {#eq-fatoracao}
+:::
+
+::: tema
+Demonstração
+:::
+
+Expandindo o lado direito pela [Equação 2.3](cap02-equacoes-primeiro-grau.qmd#eq-produto-binomios) e usando a @eq-girard:
+
+$$
+a(x-x_1)(x-x_2)=a\big[x^2-(x_1+x_2)\,x+x_1x_2\big]=a\left[x^2+\frac ba\,x+\frac ca\right]=ax^2+bx+c.
+$$
+
+$\blacksquare$
+
+Em particular, dois números de soma $S$ e produto $P$ são as raízes de $x^2-Sx+P=0$.
+
+::: {#exm-girard .nivel-2}
+Sem resolver a equação $3x^2-7x+2=0$, calcule a soma e o produto de suas raízes. Depois, confira resolvendo diretamente e escreva a forma fatorada do trinômio.
+
+![As raízes $\frac13$ e $2$: soma $\frac73$ e produto $\frac23$](figuras/cap03/girard.png){#fig-girard width="70%" fig-alt="Reta com as raízes um terço e 2 destacadas, acompanhadas das anotações: soma igual a sete terços e produto igual a dois terços."}
+
+*Resolução.* $a=3$, $b=-7$ e $c=2$. Pelas relações de Girard,
+
+$$
+x_1+x_2=-\frac{-7}{3}=\frac73
+\qquad\qquad
+x_1x_2=\frac23.
+$$
+
+Resolvendo diretamente: $\Delta=49-24=25$ e $x=\dfrac{7\pm5}{6}$, logo $x=2$ ou $x=\dfrac13$. Soma: $2+\dfrac13=\dfrac73$. $\checkmark$ Produto: $2\cdot\dfrac13=\dfrac23$. $\checkmark$
+
+Pela @eq-fatoracao, $3x^2-7x+2=3(x-2)\left(x-\frac13\right)=(x-2)(3x-1)$.
+:::
+
+## O valor mínimo ou máximo de $ax^2+bx+c$
+
+Completar quadrados revela outra informação útil: o menor (ou o maior) valor que a expressão $ax^2+bx+c$ pode assumir e para qual $x$ isso acontece. Ela será importante nos problemas de otimização.
+
+::: {.eq .nivel-2 rotulo="Demonstrável"}
+$$
+ax^2+bx+c=a\left(x+\frac{b}{2a}\right)^2-\frac{\Delta}{4a}\qquad\text{para todo }x\in\mathbb R
+$$ {#eq-forma-canonica}
+:::
+
+::: tema
+Demonstração — forma canônica
+:::
+
+Diferentemente da dedução da fórmula, aqui não partimos de uma equação: vamos transformar a **expressão** $ax^2+bx+c$, para qualquer $x$. Colocamos $a$ em evidência nos dois primeiros termos e completamos o quadrado dentro dos colchetes, somando e subtraindo $\left(\frac b{2a}\right)^2$, o que não altera o valor:
+
+$$
+\begin{aligned}
+ax^2+bx+c&=a\left[x^2+\frac ba\,x\right]+c\\
+&=a\left[x^2+\frac ba\,x+\left(\frac{b}{2a}\right)^2-\left(\frac{b}{2a}\right)^2\right]+c\\
+&=a\left[\left(x+\frac{b}{2a}\right)^2-\frac{b^2}{4a^2}\right]+c\\
+&=a\left(x+\frac{b}{2a}\right)^2-\frac{b^2}{4a}+\frac{4ac}{4a}\\
+&=a\left(x+\frac{b}{2a}\right)^2-\frac{b^2-4ac}{4a}.
+\end{aligned}
+$$
+
+Como $b^2-4ac=\Delta$, chegamos à igualdade, válida para todo $x$ real. $\blacksquare$
+
+Essa é a **forma canônica** do trinômio. Ela mostra o valor extremo. Como $\left(x+\frac b{2a}\right)^2\ge0$ para todo $x$, e vale $0$ apenas em $x=-\frac b{2a}$:
+
+::: letlist
+1. se $a>0$, o termo $a\left(x+\frac b{2a}\right)^2$ é sempre $\ge0$. Ele só **aumenta** o valor da expressão, que é mínimo quando esse termo é zero;
+2. se $a<0$, o termo é sempre $\le0$. Ele só **diminui** o valor da expressão, que é máximo quando esse termo é zero.
+:::
+
+::: {.eq .nivel-2 rotulo="Demonstrável"}
+$$
+\text{em }x=-\frac b{2a}:\quad ax^2+bx+c=-\frac{\Delta}{4a}\quad\begin{cases}\text{mínimo, se }a>0\\\text{máximo, se }a<0\end{cases}
+$$ {#eq-extremo}
+:::
+
+::: {#exm-minimo .nivel-2}
+Determine o valor mínimo ou máximo da expressão $2x^2-8x+5$ e o valor de $x$ em que ele ocorre.
+
+![O menor valor de $2x^2-8x+5$ é $-3$, em $x=2$](figuras/cap03/minimo.png){#fig-minimo width="45%" fig-alt="Esboço da parábola y igual a 2x ao quadrado menos 8x mais 5, com o ponto mais baixo destacado em (2, menos 3)."}
+
+*Resolução.* $a=2$, $b=-8$ e $c=5$, logo $\Delta=64-40=24$. Pela @eq-extremo,
+
+$$
+x=-\frac{-8}{2\cdot2}=2
+\qquad\qquad
+-\frac{\Delta}{4a}=-\frac{24}{8}=-3.
+$$
+
+Conferindo por substituição: $2(2)^2-8(2)+5=8-16+5=-3$. Como $a=2>0$, esse é um valor **mínimo**. Na forma canônica, $2x^2-8x+5=2(x-2)^2-3$: a expressão nunca fica abaixo de $-3$, e chega a $-3$ exatamente em $x=2$.
+:::
+
+## Muitas equações, todos os casos
+
+Vamos agora praticar, cobrindo cada um dos casos possíveis: $\Delta>0$, $\Delta=0$, $\Delta<0$ e as equações incompletas.
+
+### Bloco 1 — $\Delta>0$: duas raízes reais distintas
+
+::: {#exm-bloco-dois .nivel-2}
+Resolva:
+
+$$
+\begin{gathered}
+\text{(i)}\;\; x^2-7x+10=0\qquad \text{(ii)}\;\; x^2-x-6=0\qquad \text{(iii)}\;\; 2x^2-3x-5=0\\[4pt]
+\text{(iv)}\;\; 3x^2+5x-2=0\qquad \text{(v)}\;\; 6x^2-x-2=0
+\end{gathered}
+$$
+
+![Os pares de raízes dos cinco itens](figuras/cap03/bloco-dois.png){#fig-bloco-dois width="85%" fig-alt="Cinco retas, uma por item, com o par de raízes de cada equação: 2 e 5; menos 2 e 3; menos 1 e cinco meios; menos 2 e um terço; menos um meio e dois terços."}
+
+*Resolução.*
+
+$$
+\begin{aligned}
+&\text{(i)} &\Delta&=49-40=9, & x&=\frac{7\pm3}{2} &&\Rightarrow\;x=5\;\text{ou}\;x=2\\
+&\text{(ii)} &\Delta&=1+24=25, & x&=\frac{1\pm5}{2} &&\Rightarrow\;x=3\;\text{ou}\;x=-2\\
+&\text{(iii)} &\Delta&=9+40=49, & x&=\frac{3\pm7}{4} &&\Rightarrow\;x=\tfrac52\;\text{ou}\;x=-1\\
+&\text{(iv)} &\Delta&=25+24=49, & x&=\frac{-5\pm7}{6} &&\Rightarrow\;x=\tfrac13\;\text{ou}\;x=-2\\
+&\text{(v)} &\Delta&=1+48=49, & x&=\frac{1\pm7}{12} &&\Rightarrow\;x=\tfrac23\;\text{ou}\;x=-\tfrac12
+\end{aligned}
+$$
+
+Uma conferência rápida usa Girard. No item (iv), por exemplo, a soma das raízes é $\frac13-2=-\frac53=-\frac ba$ e o produto é $-\frac23=\frac ca$. $\checkmark$
+:::
+
+### Bloco 2 — $\Delta=0$: raiz dupla
+
+::: {#exm-bloco-dupla .nivel-1}
+Resolva (i) $x^2-6x+9=0$;  (ii) $4x^2-4x+1=0$;  (iii) $x^2+10x+25=0$.
+
+![Com $\Delta=0$, a parábola apenas toca o eixo](figuras/cap03/bloco-dupla.png){#fig-bloco-dupla width="80%" fig-alt="Três esboços de parábolas, cada uma apenas tocando o eixo horizontal em um ponto: em 3, em um meio e em menos 5."}
+
+*Resolução.*
+
+$$
+\begin{aligned}
+&\text{(i)} &\Delta&=36-36=0, & x&=\frac{6}{2}=3\\
+&\text{(ii)} &\Delta&=16-16=0, & x&=\frac{4}{8}=\frac12\\
+&\text{(iii)} &\Delta&=100-100=0, & x&=\frac{-10}{2}=-5
+\end{aligned}
+$$
+
+Os três trinômios são quadrados perfeitos: $(x-3)^2$, $(2x-1)^2$ e $(x+5)^2$. Reconhecer isso resolve as equações sem fórmula alguma.
+:::
+
+### Bloco 3 — $\Delta<0$: sem solução real
+
+::: {#exm-bloco-sem .nivel-1}
+Mostre que não têm raiz real: (i) $x^2-2x+2=0$;  (ii) $x^2-4x+13=0$;  (iii) $2x^2+x+3=0$.
+
+![Com $\Delta<0$ e $a>0$, a parábola fica inteira acima do eixo](figuras/cap03/bloco-sem.png){#fig-bloco-sem width="80%" fig-alt="Três esboços de parábolas, todas acima do eixo horizontal, com os pontos mais baixos em (1, 1), (2, 9) e (menos um quarto, vinte e três oitavos)."}
+
+*Resolução.*
+
+$$
+\text{(i)}\;\;\Delta=4-8=-4
+\qquad\quad
+\text{(ii)}\;\;\Delta=16-52=-36
+\qquad\quad
+\text{(iii)}\;\;\Delta=1-24=-23.
+$$
+
+Os três discriminantes são negativos, e em cada caso $S=\varnothing$. Pela @eq-extremo, os menores valores das expressões são $-\frac{-4}{4}=1$, $-\frac{-36}{4}=9$ e $-\frac{-23}{8}=\frac{23}8$, todos positivos.
+:::
+
+### Bloco 4 — Equações incompletas
+
+::: {#exm-bloco-incompletas .nivel-1}
+Resolva:
+
+$$
+\begin{gathered}
+\text{(i)}\;\; x^2-49=0\qquad \text{(ii)}\;\; 2x^2-18=0\qquad \text{(iii)}\;\; 3x^2+9x=0\\[4pt]
+\text{(iv)}\;\; 5x^2+20=0\qquad \text{(v)}\;\; x^2-11x=0
+\end{gathered}
+$$
+
+![As raízes das cinco equações incompletas](figuras/cap03/bloco-incompletas.png){#fig-bloco-incompletas width="85%" fig-alt="Cinco retas, uma por item: raízes menos 7 e 7; menos 3 e 3; menos 3 e 0; nenhuma raiz; 0 e 11."}
+
+*Resolução.*
+
+$$
+\begin{aligned}
+&\text{(i)} & x^2&=49 &&\Rightarrow\;x=\pm7\\
+&\text{(ii)} & x^2&=9 &&\Rightarrow\;x=\pm3\\
+&\text{(iii)} & 3x(x+3)&=0 &&\Rightarrow\;x=0\;\text{ou}\;x=-3\\
+&\text{(iv)} & x^2&=-4 &&\Rightarrow\;S=\varnothing\\
+&\text{(v)} & x(x-11)&=0 &&\Rightarrow\;x=0\;\text{ou}\;x=11
+\end{aligned}
+$$
+
+No item (iv), nenhum número real tem quadrado negativo. É o caso $\Delta<0$ (aqui, $\Delta=0^2-4\cdot5\cdot20=-400$), mas concluído sem montar a fórmula — a vantagem das equações incompletas.
+:::
+
+## Aplicação: problemas contextualizados
+
+::: {#exm-area-retangulo .nivel-1}
+Um retângulo tem área de $60$ m², e o comprimento é $4$ m maior que a largura. Determine as dimensões.
+
+![O retângulo de $6$ m por $10$ m](figuras/cap03/area-retangulo.png){#fig-area-retangulo width="35%" fig-alt="Retângulo de largura 6 metros e comprimento 10 metros, com área 60 metros quadrados."}
+
+*Resolução.* Largura $=x$; comprimento $=x+4$.
+
+$$
+\begin{aligned}
+x(x+4)&=60\\
+x^2+4x-60&=0\\
+\Delta&=16+240=256\\
+x&=\frac{-4\pm16}{2}\;\Rightarrow\;x=6\;\text{ou}\;x=-10
+\end{aligned}
+$$
+
+Uma largura não pode ser negativa, então descartamos $x=-10$. Largura $6$ m e comprimento $10$ m.
+:::
+
+::: {#exm-numero .nivel-1}
+A soma de um número com o seu quadrado é $42$. Determine esse número.
+
+![$x^2+x=x(x+1)$: para $x=6$, um retângulo $6\times7$](figuras/cap03/numero.png){#fig-numero width="35%" fig-alt="Retângulo de lados x igual a 6 e x mais 1 igual a 7, cuja área é 42, mostrando que x ao quadrado mais x é x vezes x mais 1."}
+
+*Resolução.*
+
+$$
+\begin{aligned}
+x+x^2&=42\\
+x^2+x-42&=0\\
+\Delta&=1+168=169\\
+x&=\frac{-1\pm13}{2}\;\Rightarrow\;x=6\;\text{ou}\;x=-7
+\end{aligned}
+$$
+
+Diferentemente do exemplo anterior, nada no enunciado impede um número negativo, então as duas respostas valem. A figura mostra o $6$: $x^2+x=x(x+1)=6\cdot7=42$. Para o $-7$: $(-7)\cdot(-6)=42$. $\checkmark$
+:::
+
+::: {#exm-pedra .nivel-2}
+Uma pedra é lançada verticalmente para cima, de uma plataforma a $25$ m de altura, com velocidade inicial de $20$ m/s. Usando $g=10\text{ m/s}^2$, sua altura em relação ao chão obedece a $h(t)=25+20t-5t^2$, com $h$ em metros e $t$ em segundos. Em que instante a pedra atinge o solo? Qual é a altura máxima?
+
+![A altura da pedra ao longo do tempo](figuras/cap03/pedra.png){#fig-pedra width="55%" fig-alt="Gráfico da altura em função do tempo: a curva começa em 25 metros, sobe até 45 metros em t igual a 2 segundos e desce até o solo em t igual a 5 segundos."}
+
+*Resolução.* A pedra atinge o solo quando $h(t)=0$:
+
+$$
+\begin{aligned}
+25+20t-5t^2&=0\\
+t^2-4t-5&=0 &&\text{(dividindo tudo por }-5\text{)}\\
+\Delta&=16+20=36\\
+t&=\frac{4\pm6}{2}\;\Rightarrow\;t=5\;\text{ou}\;t=-1
+\end{aligned}
+$$
+
+O movimento começa em $t=0$, então $t=-1$ não tem sentido físico: a pedra atinge o solo em $t=5$ s.
+
+Para a altura máxima, $a=-5<0$, e pela @eq-extremo o máximo ocorre em $t=-\frac{20}{2(-5)}=2$ s, com
+
+$$
+h(2)=25+20\cdot2-5\cdot2^2=25+40-20=45\text{ m}.
+$$
+
+:::
+
+::: {#exm-pitagoras .nivel-3}
+Os catetos de um triângulo retângulo medem $x$ e $x+7$, e a hipotenusa mede $13$. Determine os catetos.
+
+![O triângulo $5$, $12$, $13$](figuras/cap03/pitagoras.png){#fig-pitagoras width="35%" fig-alt="Triângulo retângulo com catetos 5 e 12 e hipotenusa 13."}
+
+*Resolução.* Pelo teorema de Pitágoras:
+
+$$
+\begin{aligned}
+x^2+(x+7)^2&=13^2\\
+x^2+x^2+14x+49&=169\\
+2x^2+14x-120&=0\\
+x^2+7x-60&=0 &&\text{(dividindo tudo por }2\text{)}\\
+\Delta&=49+240=289\\
+x&=\frac{-7\pm17}{2}\;\Rightarrow\;x=5\;\text{ou}\;x=-12
+\end{aligned}
+$$
+
+Descartando o valor negativo, os catetos medem $5$ e $12$ — o famoso trio pitagórico $5$, $12$, $13$. Conferindo: $25+144=169$. $\checkmark$
+:::
+
+::: tema
+Resumo do capítulo
+:::
+
+::: letlist
+1. Uma equação do 2º grau tem a forma $ax^2+bx+c=0$, com $a\neq0$.
+2. Tudo se apoia no **produto nulo**: $uv=0$ só quando $u=0$ ou $v=0$.
+3. As equações **incompletas** ($b=0$ ou $c=0$) se resolvem por fatoração ou por raiz quadrada, mais rápido que pela fórmula geral.
+4. A fórmula geral, $x=\dfrac{-b\pm\sqrt\Delta}{2a}$, nasce de **completar quadrados**, a mesma técnica dos babilônios e de al-Khwarizmi.
+5. O **discriminante** $\Delta=b^2-4ac$ decide tudo: $\Delta>0$ dá duas raízes distintas; $\Delta=0$, uma raiz dupla; $\Delta<0$, nenhuma raiz real.
+6. As **relações de Girard**, $x_1+x_2=-\dfrac ba$ e $x_1x_2=\dfrac ca$, dão informações sobre as raízes sem resolver a equação e permitem fatorar o trinômio.
+7. Pela **forma canônica**, $ax^2+bx+c$ atinge seu mínimo (se $a>0$) ou máximo (se $a<0$) em $x=-\dfrac b{2a}$, valendo $-\dfrac{\Delta}{4a}$.
+:::
+
+## Exercícios resolvidos
+
+::: {#exm-parametro .nivel-3}
+Determine os valores reais de $m$ para os quais a equação $x^2-(m+1)x+m=0$ tem duas raízes reais distintas, ambas positivas.
+
+![A resposta: $m>0$ e $m\neq1$](figuras/cap03/parametro.png){#fig-parametro width="70%" fig-alt="Reta do parâmetro m com a semirreta m maior que 0 destacada, mas com uma bolinha vazia em m igual a 1, que fica de fora."}
+
+*Resolução.* Primeiro, o discriminante:
+
+$$
+\Delta=(m+1)^2-4m=m^2+2m+1-4m=m^2-2m+1=(m-1)^2.
+$$
+
+Como $\Delta=(m-1)^2\ge0$ para todo $m$, a equação sempre tem raízes reais. Para que sejam **distintas**, é preciso $\Delta>0$, isto é, $m\neq1$.
+
+Para o sinal das raízes, usamos Girard: $S=x_1+x_2=m+1$ e $P=x_1x_2=m$. Se $P>0$, as raízes têm o mesmo sinal (o produto de números de sinais opostos é negativo, e se alguma fosse $0$ o produto seria $0$). Tendo o mesmo sinal, elas são ambas positivas exatamente quando a soma é positiva. Assim, a condição é
+
+$$
+P=m>0
+\qquad\text{e}\qquad
+S=m+1>0.
+$$
+
+A segunda decorre da primeira. Juntando com $m\neq1$: **$m>0$ e $m\neq1$**.
+
+*Conferência.* Pela @eq-fatoracao, a equação é $(x-1)(x-m)=0$, cujas raízes são $1$ e $m$. Ambas positivas: $m>0$. Distintas: $m\neq1$.
+:::
+
+::: {#exm-soma-quadrados .nivel-3}
+Sejam $x_1$ e $x_2$ as raízes de $2x^2-7x+3=0$. Sem resolver a equação, calcule $x_1^2+x_2^2$.
+
+![$x_1^2+x_2^2$ com $x_1=3$ e $x_2=\frac12$: $9+\frac14=\frac{37}4$](figuras/cap03/soma-quadrados.png){#fig-soma-quadrados width="40%" fig-alt="Dois quadrados: um de lado 3 e área 9, outro de lado um meio e área um quarto. Juntos somam trinta e sete quartos."}
+
+*Resolução.* Pelas relações de Girard, $S=x_1+x_2=\dfrac72$ e $P=x_1x_2=\dfrac32$. Da identidade $(x_1+x_2)^2=x_1^2+2x_1x_2+x_2^2$, isolamos o que queremos:
+
+$$
+x_1^2+x_2^2=(x_1+x_2)^2-2x_1x_2=S^2-2P=\left(\frac72\right)^2-2\cdot\frac32=\frac{49}{4}-\frac{12}{4}=\frac{37}{4}.
+$$
+
+*Conferência.* $\Delta=49-24=25$ e $x=\dfrac{7\pm5}{4}$, logo $x_1=3$ e $x_2=\dfrac12$. De fato, $3^2+\left(\dfrac12\right)^2=9+\dfrac14=\dfrac{37}{4}$. $\checkmark$
+:::
+
+::: {#exm-cerca .nivel-3}
+Um fazendeiro tem $40$ m de cerca e quer cercar um terreno retangular aproveitando um muro já existente como um dos lados, que não precisa de cerca. Qual é a maior área que ele pode cercar?
+
+![A melhor escolha: $10$ m, $20$ m e $10$ m de cerca](figuras/cap03/cerca.png){#fig-cerca width="50%" fig-alt="Muro horizontal em cima; abaixo dele, um retângulo cercado com dois lados de 10 metros perpendiculares ao muro e um lado de 20 metros paralelo ao muro, com área de 200 metros quadrados."}
+
+*Resolução.* Sejam $x$ as medidas dos dois lados perpendiculares ao muro. A cerca cobre esses dois lados e o lado paralelo ao muro, que mede $40-2x$. Para que o terreno exista, $0<x<20$. A área é
+
+$$
+A=x(40-2x)=-2x^2+40x.
+$$
+
+Essa expressão tem $a=-2<0$, $b=40$ e $c=0$. Pela @eq-extremo, ela atinge seu valor **máximo** em
+
+$$
+x=-\frac{b}{2a}=-\frac{40}{2(-2)}=10,
+$$
+
+que está entre $0$ e $20$. A área máxima é
+
+$$
+A=-2(10)^2+40(10)=-200+400=200\text{ m}^2,
+$$
+
+o que confere com $-\dfrac{\Delta}{4a}=-\dfrac{1600}{-8}=200$. O fazendeiro deve usar $10$ m em cada lado perpendicular ao muro e $20$ m no lado paralelo.
+:::
+
+::: {#exm-biquadrada .nivel-3}
+Resolva, em $\mathbb R$, a equação $x^4-13x^2+36=0$.
+
+![Cada raiz positiva em $y$ gera duas raízes em $x$](figuras/cap03/biquadrada.png){#fig-biquadrada width="90%" fig-alt="Duas retas: na de cima, os valores y igual a 4 e y igual a 9; setas levam cada um a dois pontos da reta de baixo, menos 2 e 2, e menos 3 e 3."}
+
+*Resolução.* A equação é de 4º grau, mas só envolve potências **pares** de $x$. Fazendo a substituição $y=x^2$, com $y^2=x^4$, ela vira uma equação do 2º grau em $y$:
+
+$$
+\begin{aligned}
+y^2-13y+36&=0\\
+\Delta&=169-144=25\\
+y&=\frac{13\pm5}{2}\;\Rightarrow\;y=9\;\text{ou}\;y=4
+\end{aligned}
+$$
+
+Agora desfazemos a substituição. Pela @eq-incompleta-b, cada valor positivo de $y=x^2$ gera **duas** soluções em $x$:
+
+$$
+x^2=9\;\Rightarrow\;x=\pm3
+\qquad\qquad
+x^2=4\;\Rightarrow\;x=\pm2.
+$$
+
+$S=\{-3,-2,2,3\}$. Se algum valor de $y$ fosse negativo, ele não geraria solução real em $x$.
+:::
+
+## Exercícios propostos
+
+::: letlist
+1. Resolva $x^2-8x+15=0$.
+2. Resolva $4x^2-12x+9=0$ e identifique o tipo de raiz encontrada.
+3. Mostre que $x^2+x+1=0$ não tem solução real, de dois modos: pelo discriminante e pela forma canônica.
+4. Resolva as equações incompletas: (a) $x^2-64=0$; (b) $x^2+5x=0$; (c) $3x^2+12=0$.
+5. Sem resolver, calcule a soma e o produto das raízes de $5x^2-3x-2=0$. Depois, resolva diretamente, confira e escreva a forma fatorada do trinômio.
+6. Um terreno retangular tem área de $96$ m² e perímetro de $40$ m. Determine suas dimensões. Sugestão: os lados têm soma $20$ e produto $96$, então são as raízes de $x^2-20x+96=0$.
+7. (Nível ITA) Determine os valores reais de $k$ para os quais a equação $x^2-2kx+(k^2-1)=0$ tem duas raízes reais distintas, ambas negativas.
+8. (Nível IME) Resolva, em $\mathbb R$, a equação biquadrada $x^4-5x^2+4=0$.
+9. (Desafio) Um retângulo tem lados $x$ e $x+2$. Aumentando cada lado em $3$ unidades, a nova área supera a original em $45$ unidades. Determine $x$. Atenção: o resultado pode surpreender — nem toda equação que parece do 2º grau continua sendo, depois de simplificada.
+:::
+
+No próximo capítulo, vamos formalizar a ideia de **função** e revisitar tudo o que vimos aqui — raízes, discriminante, valor mínimo ou máximo — sob uma nova luz: a do gráfico da parábola, com domínio, imagem e muito mais.
