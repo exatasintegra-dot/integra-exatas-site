@@ -1,8 +1,0 @@
----
-title: "Geometria"
-subtitle: "Formas, medidas e relações espaciais"
----
-
-Nesta seção ficarão os capítulos de Geometria, desde os conceitos básicos de ponto, reta e plano até figuras planas, sólidos, perímetros, áreas e volumes.
-
-Os capítulos serão adicionados aqui à medida que os materiais estiverem prontos.

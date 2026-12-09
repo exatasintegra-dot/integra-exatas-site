@@ -1,9 +1,0 @@
-# Vale para todas as páginas desta pasta (os capítulos da apostila).
-# Cada capítulo informa seu número em `number-offset: [N]`, o que faz
-# seções, exemplos, equações e figuras saírem numerados como no PDF (N.1, N.2...).
-number-sections: true
-number-depth: 2
-crossref:
-  chapters: true
-body-classes: apostila
-toc-title: "Neste capítulo"
