@@ -57,25 +57,19 @@ Uma mala, esquecida sobre a esteira rolante de um aeroporto, está **parada** em
 
 Considere uma pessoa dentro de um vagão de um trem que viaja em linha reta e horizontal, com velocidade constante. Nesse trem há uma janelinha pela qual um observador de fora pode acompanhar tudo o que ocorre dentro do vagão. Lá dentro, uma pessoa joga uma moeda para cima, por algum motivo místico. Como deve ser a trajetória dessa moeda? E a resposta, caro leitor, seria algo como “depende”.
 
-Na situação abaixo, somos o observador de dentro do vagão. No referencial dele, a moeda jogada para cima percorre uma trajetória retilínea. Isso acontece porque o observador se desloca junto com o vagão: se ele não tivesse a visão de fora, seria como se estivesse parado, ou seja, ele está em repouso em relação ao vagão.
+Na situação abaixo, somos o observador de **dentro** do vagão. No referencial dele, a moeda jogada para cima percorre uma trajetória retilínea. Isso acontece porque o observador se desloca junto com o vagão: se ele não tivesse a visão de fora, seria como se estivesse parado, ou seja, ele está em repouso em relação ao vagão.
 
 ![Situação 1 — observador **dentro** do vagão](figuras/cap01/vagao-observador-dentro.png){#fig-vagao-dentro width="75%" fig-alt="Situação 1 — observador dentro do vagão."}
 
-Já nesta outra situação, somos o observador de fora do vagão, vendo uma pessoa misteriosamente jogar uma moeda para cima. Para esse observador, o vagão se move na horizontal enquanto a moeda é lançada na vertical. Quando juntamos os dois movimentos, a trajetória da moeda é parabólica, ou seja, meio “curvadinha”, em vez de retilínea como no caso anterior.
+Já nesta outra situação, somos o observador de **fora** do vagão, parado no chão, vendo a pessoa jogar a moeda para cima. Na figura, o **mesmo** vagão aparece em três instantes sucessivos, cada vez mais à frente: em (I) a moeda sai da mão, em (II) está no ponto mais alto e em (III) volta à mão. Para esse observador, o vagão se move na horizontal enquanto a moeda sobe e desce na vertical. Juntando os dois movimentos, a trajetória da moeda é parabólica, ou seja, meio “curvadinha”, em vez de retilínea como no caso anterior.
 
-![Situação 2 — observador **fora** do vagão](figuras/cap01/vagao-observador-fora.png){#fig-vagao-fora width="65%" fig-alt="Situação 2 — observador fora do vagão."}
+![Situação 2 — observador **fora** do vagão: o mesmo vagão em três instantes e a trajetória parabólica da moeda](figuras/cap01/vagao-observador-fora.png){#fig-vagao-fora width="95%" fig-alt="Situação 2 — observador fora do vagão: o mesmo vagão em três instantes e a trajetória parabólica da moeda."}
 
 Ou seja, nenhum dos dois observadores está errado: a trajetória, assim como o próprio movimento, é uma descrição relativa ao referencial escolhido.
 
 ## Posição, distância percorrida e deslocamento
 
-Para descrever o movimento com precisão, associamos a cada instante $t$ uma **posição** $s$ do objeto ao longo de sua trajetória — como marcos de quilometragem ao longo de uma estrada. Imagine uma pessoa que, no instante $t=0\text{ s}$, está na posição de $0$ metro. Se essa pessoa se “mexe” $1$ metro a cada segundo, podemos inferir naturalmente que em $t=1\text{ s}$ ela estará na posição de $1$ metro, em $t=2\text{ s}$ na posição de $2$ metros e, após $t=30\text{ s}$, na posição de $30$ metros. Ainda vamos caracterizar melhor esse “movimento” mais para a frente. Por ora, imagine que a posição $s$ ocorre **em função** do tempo. Associamos, assim, a posição dessa pessoa ao tempo pela **função horária da posição**:
-
-::: {.eq .nivel-1 rotulo="Definição"}
-$$
-s=s(t)
-$$ {#eq-funcao-horaria}
-:::
+Para descrever o movimento com precisão, associamos a cada instante $t$ uma **posição** $s$ do objeto ao longo de sua trajetória — como marcos de quilometragem ao longo de uma estrada. Imagine uma pessoa que, no instante $t=0\text{ s}$, está na posição de $0$ metro. Se essa pessoa se “mexe” $1$ metro a cada segundo, podemos inferir naturalmente que em $t=1\text{ s}$ ela estará na posição de $1$ metro, em $t=2\text{ s}$ na posição de $2$ metros e, após $t=30\text{ s}$, na posição de $30$ metros. Ainda vamos caracterizar melhor esse “movimento” mais para a frente. Por ora, repare que a posição $s$ depende do tempo: a cada instante corresponde uma posição. Por isso, a partir de agora escrevemos a posição como $s(t)$ (lê-se “$s$ de $t$”), e chamamos essa relação de **função horária da posição**. No exemplo da pessoa, $s(t)=1\cdot t$, com $s$ em metros e $t$ em segundos.
 
 ::: tema
 Atenção — deslocamento não é o mesmo que distância percorrida
@@ -85,7 +79,7 @@ Um carro parte do marco $s_0=10\text{ km}$, avança até $s_1=70\text{ km}$, dá
 
 Chamemos de $d_1$ o trajeto percorrido de $s_0$ até $s_1$, de $d_2$ o trajeto de $s_1$ até $s_2$ e de $d_3$ o trajeto de $s_2$ até $s_3$, como mostra a figura:
 
-![Trajetos percorridos](figuras/cap01/distancia-percorrida.png){#fig-trajetos width="83%" fig-alt="Trajetos percorridos."}
+![Os três trechos da viagem: $d_1$, a ida até o marco de $70$ km; $d_2$, a volta até $40$ km; e $d_3$, de novo para a frente, até $50$ km](figuras/cap01/distancia-percorrida.png){#fig-trajetos width="83%" fig-alt="Os três trechos da viagem: d1, a ida até o marco de 70 km; d2, a volta até 40 km; e d3, de novo para a frente, até 50 km."}
 
 Podemos afirmar, então, que:
 
@@ -186,11 +180,11 @@ Note que o resultado correto ($15\text{ km/h}$) é puxado para **mais perto da v
 
 No gráfico posição $\times$ tempo, quando a velocidade se mantém constante ao longo de todo o percurso, o espaço percorrido cresce sempre na mesma taxa. Imagine uma pessoa que se move a uma velocidade constante de $5\text{ m/s}$: ela sempre andará $5$ **metros** a cada **segundo** que se passar. Vamos analisar os pontos **A**, **B**, **C** e **D**.
 
-![Ilustração da situação descrita](figuras/cap01/pessoa-correndo.png){#fig-pessoa width="100%" fig-alt="Ilustração da situação descrita."}
+![A pessoa, a $5$ m/s, avança distâncias iguais em intervalos de tempo iguais](figuras/cap01/pessoa-correndo.png){#fig-pessoa width="100%" fig-alt="A pessoa, a 5 m/s, avança distâncias iguais em intervalos de tempo iguais."}
 
 Quando observamos o gráfico da posição (eixo $y$) pelo tempo (eixo $x$), nota-se uma figura já conhecida na Matemática: a função afim, ou função de 1.º grau — uma reta, naturalmente. Vamos discutir a relevância dessa reta ainda neste capítulo.
 
-![Gráfico $s\times t$](figuras/cap01/grafico-pessoa-correndo.png){#fig-pessoa-grafico width="85%" fig-alt="Gráfico s × t."}
+![Gráfico $s\times t$ da pessoa que anda a $5$ m/s: os pontos A, B, C e D ficam alinhados sobre uma reta](figuras/cap01/grafico-pessoa-correndo.png){#fig-pessoa-grafico width="85%" fig-alt="Gráfico s × t da pessoa que anda a 5 m/s: os pontos A, B, C e D ficam alinhados sobre uma reta."}
 
 ## Velocidade instantânea: da intuição física ao cálculo
 
@@ -258,17 +252,17 @@ $$
 v=\lim_{\Delta t\to0}(4+\Delta t)=4+0=4\text{ m/s}
 $$
 
-A **derivada** ($\frac{ds}{dt}$) é o operador que representa essa taxa de variação instantânea. A notação introduzida por Gottfried Leibniz utiliza a letra “$d$” para indicar variações infinitamente pequenas (*infinitesimais*), em contraste com o “$\Delta$” (delta), usado para variações mensuráveis.
+A **derivada** ($\frac{d\,s(t)}{dt}$) é o operador que representa essa taxa de variação instantânea. A notação introduzida por Gottfried Leibniz utiliza a letra “$d$” para indicar variações infinitamente pequenas (*infinitesimais*), em contraste com o “$\Delta$” (delta), usado para variações mensuráveis.
 
-O gráfico abaixo mostra a ideia que queremos concluir. A **Reta 1** é a secante que liga os pontos da curva em $t_0=2\text{ s}$ e $t=3\text{ s}$, onde $s(2)=4\text{ m}$ e $s(3)=9\text{ m}$; sua inclinação é $\frac{9-4}{3-2}=5\text{ m/s}$. A **Reta 2** liga $t_0=2\text{ s}$ a $t=2{,}5\text{ s}$, onde $s(2{,}5)=6{,}25\text{ m}$; sua inclinação é $\frac{6{,}25-4}{0{,}5}=4{,}5\text{ m/s}$. A **Reta 3** faz o mesmo com um intervalo ainda menor, e poderíamos continuar com infinitas secantes, escolhendo pontos cada vez mais próximos de $t_0$. Como indica a nossa tabela, quanto mais próximo de $t_0$ estamos, mais a secante gira em direção à reta **tangente** à curva em $t_0=2\text{ s}$, cuja inclinação é exatamente $4\text{ m/s}$.
+O gráfico abaixo mostra a ideia que queremos concluir. A **Reta 1** é a secante que liga os pontos da curva em $t_0=2\text{ s}$ e $t=3\text{ s}$, onde $s(2)=4\text{ m}$ e $s(3)=9\text{ m}$; sua inclinação é $\frac{9-4}{3-2}=5\text{ m/s}$. A **Reta 2** liga $t_0=2\text{ s}$ a $t=2{,}5\text{ s}$, onde $s(2{,}5)=6{,}25\text{ m}$; sua inclinação é $\frac{6{,}25-4}{0{,}5}=4{,}5\text{ m/s}$. A **Reta 3** liga $t_0=2\text{ s}$ a $t=2{,}2\text{ s}$, onde $s(2{,}2)=4{,}84\text{ m}$, com inclinação $4{,}2\text{ m/s}$, e poderíamos continuar com infinitas secantes, escolhendo pontos cada vez mais próximos de $t_0$. Como indica a nossa tabela, quanto mais próximo de $t_0$ estamos, mais a secante gira em direção à reta **tangente** à curva em $t_0=2\text{ s}$, cuja inclinação é exatamente $4\text{ m/s}$.
 
-![Retas secantes se aproximando da tangente](figuras/cap01/retas-secantes.png){#fig-secantes width="75%" fig-alt="Retas secantes se aproximando da tangente."}
+![Secantes que passam por $t_0=2$ s: suas inclinações ($5$; $4{,}5$; $4{,}2$) se aproximam da inclinação da tangente, $4$ m/s](figuras/cap01/retas-secantes.png){#fig-secantes width="88%" fig-alt="Secantes que passam por t0=2 s: suas inclinações (5; 4,5; 4,2) se aproximam da inclinação da tangente, 4 m/s."}
 
 A inclinação dessa reta tangente é o que Newton e Leibniz formalizaram, cada um a seu modo, como a **derivada** da curva naquele ponto. Definimos, portanto, a velocidade instantânea como a **derivada da posição em relação ao tempo**:
 
 ::: {.eq .nivel-2 rotulo="Definição"}
 $$
-v(t)=\lim_{\Delta t\to0}\frac{\Delta s}{\Delta t}=\frac{ds}{dt}
+v(t)=\lim_{\Delta t\to0}\frac{\Delta s}{\Delta t}=\frac{d\,s(t)}{dt}
 $$ {#eq-v-instantanea}
 :::
 
@@ -279,13 +273,13 @@ Cálculo prático via regras de derivação
 Na prática, o Cálculo nos fornece regras para calcular derivadas sem a necessidade de construir tabelas ou calcular limites manualmente. A regra mais fundamental é a **regra do tombo**, para funções potência:
 
 $$
-\text{Se } s(t)=t^n \implies \frac{ds}{dt}=n\cdot t^{n-1}
+\text{Se } s(t)=t^n \implies \frac{d\,s(t)}{dt}=n\cdot t^{n-1}
 $$
 
 Aplicando diretamente ao nosso problema, em que $s(t)=t^2$ ($n=2$):
 
 $$
-v(t)=\frac{ds}{dt}=2\cdot t^{2-1}=2t
+v(t)=\frac{d\,s(t)}{dt}=2\cdot t^{2-1}=2t
 $$
 
 Avaliando a velocidade exatamente no instante $t_0=2\text{ s}$:
@@ -372,13 +366,13 @@ Imagine um carro, partindo de um ponto inicial $s_0=0\text{ m}$, movendo-se a um
 | $4{,}0$ | $40{,}0$ |
 | $5{,}0$ | $50{,}0$ |
 
-O gráfico abaixo representa exatamente os dados obtidos:
+O gráfico abaixo representa, de forma visual, os dados da tabela:
 
 ![Gráfico obtido a partir dos dados da tabela](figuras/cap01/grafico-mru.png){#fig-mru width="62%" fig-alt="Gráfico obtido a partir dos dados da tabela."}
 
 Perceba que, se tomarmos a inclinação em qualquer trecho do gráfico, obteremos a mesma velocidade, afinal:
 
-![Inclinações](figuras/cap01/inclinacoes-mru.png){#fig-inclinacoes width="95%" fig-alt="Inclinações."}
+![A cada $1$ s, a posição aumenta $10$ m: todos os triângulos ($\Delta s$ sobre $\Delta t$) são iguais, por isso a inclinação, isto é, a velocidade, é a mesma em qualquer trecho](figuras/cap01/inclinacoes-mru.png){#fig-inclinacoes width="95%" fig-alt="A cada 1 s, a posição aumenta 10 m: todos os triângulos (Δ s sobre Δ t) são iguais, por isso a inclinação, isto é, a velocidade, é a mesma em qualquer trecho."}
 
 - $v_1=\dfrac{\Delta s_1}{\Delta t_1}=\dfrac{10-0}{1-0}=10\text{ m/s}$
 - $v_2=\dfrac{\Delta s_2}{\Delta t_2}=\dfrac{20-10}{2-1}=10\text{ m/s}$
@@ -393,7 +387,7 @@ Perceba que, se tomarmos a inclinação em qualquer trecho do gráfico, obteremo
 
 ## Aceleração escalar média
 
-Assim como a velocidade mede a rapidez com que a **posição** muda, a **aceleração** mede a rapidez com que a **velocidade** muda. A ideia é estruturalmente idêntica à da seção anterior — só “sobe um andar”.
+Assim como a **velocidade** mede a rapidez com que a **posição** muda, a **aceleração** mede a rapidez com que a **velocidade** muda. A ideia é estruturalmente idêntica à da seção anterior — só “sobe um andar”.
 
 ::: {.eq .nivel-1 rotulo="Definição"}
 $$
@@ -442,9 +436,11 @@ Regra do sinal
 :::
 
 ::: letlist
-1. Se $v$ e $a$ têm o **mesmo sinal** (ambos positivos ou ambos negativos), o corpo está **acelerando** (ganhando rapidez), independentemente da direção do movimento.
+1. Se $v$ e $a$ têm o **mesmo sinal** (ambos positivos ou ambos negativos), o corpo está **acelerando** (ganhando rapidez), independentemente do sentido do movimento.
 2. Se $v$ e $a$ têm **sinais opostos**, o corpo está **retardando** (freando), mesmo que $a$ seja, por exemplo, positiva.
 :::
+
+Vale reforçar: em Física, **frear também é acelerar**. Aceleração é qualquer variação da velocidade; quando o corpo perde rapidez, a aceleração continua existindo, mas aponta no sentido **contrário** ao da velocidade. É exatamente isso que a regra dos sinais traduz: sinais iguais indicam aceleração no mesmo sentido do movimento (o corpo ganha rapidez); sinais opostos indicam aceleração em sentido contrário (o corpo freia).
 
 ::: {#exm-sinal .nivel-1}
 Um carro anda para trás ($v<0$, por convenção) e sua velocidade está ficando cada vez mais negativa — ou seja, ele está indo para trás cada vez mais rápido. Isso significa que $a<0$ também: como $v$ e $a$ têm o mesmo sinal, o carro está **acelerando** (em módulo), mesmo com uma aceleração “negativa”. Já se esse mesmo carro, andando para trás ($v<0$), começa a diminuir a velocidade (ficando cada vez menos negativa, tendendo a zero), sua aceleração é $a>0$ — sinais opostos, e o carro está **freando**.
@@ -452,11 +448,15 @@ Um carro anda para trás ($v<0$, por convenção) e sua velocidade está ficando
 
 ### Interpretação gráfica: aceleração média como inclinação da secante {.unnumbered}
 
-Assim como fizemos com a velocidade, no gráfico velocidade $\times$ tempo a aceleração escalar média entre dois instantes é a inclinação da **reta secante** que liga os dois pontos correspondentes da curva $v(t)$. No limite em que o intervalo de tempo tende a zero, essa secante se transforma na reta **tangente**, definindo a **aceleração instantânea**:
+Assim como fizemos com a velocidade, no gráfico velocidade $\times$ tempo a aceleração escalar média entre dois instantes é a inclinação da **reta secante** que liga os dois pontos correspondentes da curva $v(t)$. A @fig-v-t-secante mostra as duas retas: a secante entre $t_1$ e $t_2$, cuja inclinação $\frac{\Delta v}{\Delta t}$ é a aceleração média nesse intervalo, e a tangente em $t_1$.
+
+![No gráfico $v\times t$, a inclinação da secante é a aceleração média; a da tangente, a aceleração instantânea](figuras/cap01/grafico-v-t-secante.png){#fig-v-t-secante width="72%" fig-alt="No gráfico v × t, a inclinação da secante é a aceleração média; a da tangente, a aceleração instantânea."}
+
+No limite em que o intervalo de tempo tende a zero, a secante se transforma na reta **tangente**, definindo a **aceleração instantânea**:
 
 ::: {.eq .nivel-2 rotulo="Definição"}
 $$
-a=\lim_{\Delta t\to0}\frac{\Delta v}{\Delta t}=\frac{dv}{dt}
+a=\lim_{\Delta t\to0}\frac{\Delta v}{\Delta t}=\frac{d\,v(t)}{dt}
 $$ {#eq-a-instantanea}
 :::
 

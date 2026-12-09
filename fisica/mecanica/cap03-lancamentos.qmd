@@ -37,7 +37,7 @@ Atenção — a convenção de sinais mudou
 
 Na queda livre, adotamos o sentido para baixo como positivo, porque o corpo só descia. Agora, como há subida e descida, vamos usar um eixo $y$ **orientado para cima**. A física não muda: só escolhemos outro eixo. A velocidade é positiva na subida e negativa na descida, e a aceleração vale $a=-g$ o tempo todo.
 
-Substituindo $a=-g$ nas equações do MRUV ([Equação 1.11](cap01-cinematica.qmd#eq-mruv-v), [Equação 1.12](cap01-cinematica.qmd#eq-mruv-s) e [Equação 1.13](cap01-cinematica.qmd#eq-torricelli)), e trocando $s$ por $y$:
+Substituindo $a=-g$ nas equações do MRUV ([Equação 1.10](cap01-cinematica.qmd#eq-mruv-v), [Equação 1.11](cap01-cinematica.qmd#eq-mruv-s) e [Equação 1.12](cap01-cinematica.qmd#eq-torricelli)), e trocando $s$ por $y$:
 
 ::: {.eq .nivel-1 rotulo="Demonstrável"}
 $$
