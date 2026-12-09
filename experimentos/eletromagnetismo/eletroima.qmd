@@ -80,6 +80,11 @@ A Terra se comporta como um grande ímã. A agulha da bússola aponta para o nor
 
 A turma lista objetos da escola e de casa que contêm ímãs (portas de geladeira, alto-falantes, fones de ouvido, motores de ventilador, discos rígidos) e discute para que o ímã serve em cada um.
 
+```{=html}
+<div class="sim" data-sim="bussola"></div>
+```
+
+
 ## Aula 2 — A corrente elétrica gera campo magnético e a previsão teórica
 
 ### A experiência de Oersted
@@ -172,6 +177,11 @@ O mesmo vale, aproximadamente, para o campo medido do lado de fora, a uma distâ
 
 Quanto ao número de clipes levantados, a previsão é apenas qualitativa: deve aumentar com $N$. A força que o eletroímã faz sobre um clipe cresce mais rápido do que o campo, porque o próprio clipe se magnetiza ao ser aproximado, e a saturação limita o efeito para muitas voltas. Descobrir como o número de clipes varia é parte da investigação da turma.
 
+```{=html}
+<div class="sim" data-sim="eletroima" data-parte="1"></div>
+```
+
+
 ## Aula 3 — Montagem e medições
 
 ::: {.callout-warning}
@@ -211,13 +221,6 @@ Se a leitura passar de alguns milhares de $\text{µT}$, o sensor pode saturar: a
 
 Com o eletroímã ligado, aproximar a bússola da ponta do prego e identificar se ali está o polo norte ou o sul. Conferir com a regra da mão direita. Inverter a pilha e verificar o que acontece com os polos.
 
-## Simulação interativa
-
-```{=html}
-<div class="sim" data-sim="eletroima"></div>
-<script src="../../simuladores/sim.js" defer></script>
-```
-
 ## Aula 4 — Análise dos dados e discussão
 
 ### Tratamento dos dados
@@ -239,3 +242,11 @@ Com o eletroímã ligado, aproximar a bússola da ponta do prego e identificar s
 O relatório ([modelo de relatório (PDF)](relatorio-eletroima.pdf)) é finalizado em grupo e entregue ao final da aula.
 
 [← Voltar aos experimentos de Eletromagnetismo](index.qmd)
+
+```{=html}
+<div class="sim" data-sim="eletroima" data-parte="2"></div>
+```
+
+```{=html}
+<script src="../../simuladores/sim.js" defer></script>
+```

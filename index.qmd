@@ -62,7 +62,7 @@ body-classes: pagina-inicial
 <div class="ini-numeros">
   <div><b>6</b><span>capítulos de apostila</span></div>
   <div><b>4</b><span>roteiros de experimentos</span></div>
-  <div><b>10</b><span>simulações interativas</span></div>
+  <div><b>36</b><span>simulações ao longo do texto</span></div>
   <div><b>PDF</b><span>de cada capítulo, para imprimir</span></div>
 </div>
 
@@ -70,7 +70,7 @@ body-classes: pagina-inicial
 <h2 class="ini-h2">Três caminhos para compreender</h2>
 
 <div class="ini-areas">
-  <a class="ini-area" href="matematica/algebra/index.html">
+  <a class="ini-area" href="matematica/index.html">
     <span class="ini-area-simbolo">∑</span>
     <span class="ini-area-num">01</span>
     <h3>Matemática</h3>

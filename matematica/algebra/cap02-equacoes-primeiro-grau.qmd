@@ -278,6 +278,11 @@ A condição $k\neq0$ é indispensável. Multiplicando por $0$, qualquer igualda
 
 Como cada manobra vale nos dois sentidos ($\Longleftrightarrow$), a equação nova tem **exatamente** as mesmas soluções que a anterior: não ganhamos nem perdemos soluções no caminho.
 
+```{=html}
+<div class="sim" data-sim="balanca"></div>
+```
+
+
 ## Isolando o $x$: resolvendo mecanicamente
 
 Uma **equação do 1º grau** na incógnita $x$ é toda equação que pode ser reduzida à forma
@@ -554,6 +559,11 @@ $$
 Em (i), sobra uma sentença verdadeira: a equação é **indeterminada** e $S=\mathbb R$. Na balança, os dois pratos têm exatamente o mesmo conteúdo, qualquer que seja $x$. Em (ii), sobra uma sentença falsa: a equação é **impossível** e $S=\varnothing$. O prato da direita tem sempre uma unidade a mais, e a balança nunca se equilibra.
 :::
 
+```{=html}
+<div class="sim" data-sim="eq1grau"></div>
+```
+
+
 ## Equações e inequações modulares
 
 ::: tema
@@ -723,6 +733,11 @@ $$
 $S=(-\infty,3)\cup(9,+\infty)$. Compare com o @exm-ineq-menor: lá o módulo era **menor** que um valor, e a solução era um único intervalo em torno do centro. Aqui o módulo é **maior**, e a solução "escapa" para os dois lados, formando a união de duas semirretas.
 :::
 
+```{=html}
+<div class="sim" data-sim="modular"></div>
+```
+
+
 ## Aplicação: problemas contextualizados
 
 ::: tema
@@ -866,13 +881,6 @@ Resumo do capítulo
 7. Montar a equação certa a partir de um enunciado costuma ser mais difícil do que resolvê-la.
 :::
 
-## Simulação interativa {.unnumbered}
-
-```{=html}
-<div class="sim" data-sim="eq1grau"></div>
-<script src="../../simuladores/sim.js" defer></script>
-```
-
 ## Exercícios resolvidos
 
 ::: {#exm-literal .nivel-3}
@@ -1001,3 +1009,7 @@ No último passo dividimos por $0{,}3>0$, o que não inverte a desigualdade. Em 
 :::
 
 No próximo capítulo, o $x$ aparece elevado ao quadrado. Os princípios de equivalência continuam valendo, mas já não bastam para isolar a incógnita: vamos precisar de uma ferramenta nova para resolver as **equações do 2º grau**.
+
+```{=html}
+<script src="../../simuladores/sim.js" defer></script>
+```

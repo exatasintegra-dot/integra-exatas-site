@@ -107,6 +107,11 @@ $$
 
 Deslocamento é uma grandeza vetorial (tem sinal, associado a um sentido); distância percorrida é sempre positiva e nunca diminui. Essa distinção será essencial para tudo o que segue.
 
+```{=html}
+<div class="sim" data-sim="deslocamento"></div>
+```
+
+
 ## Velocidade escalar média
 
 ::: tema
@@ -313,6 +318,11 @@ $$
 *Conclusão.* A velocidade no instante $t=3\text{ s}$ é de $29\text{ m/s}$.
 :::
 
+```{=html}
+<div class="sim" data-sim="cinematica"></div>
+```
+
+
 ## Movimento Retilíneo Uniforme (MRU)
 
 O caso mais simples de movimento é aquele em que a velocidade escalar se mantém constante ao longo de todo o percurso, em uma trajetória retilínea — o **Movimento Retilíneo Uniforme**, ou MRU. Nesse caso particular, velocidade média e velocidade instantânea coincidem em todo instante. Para entendermos melhor a **equação horária da posição**, é importante lembrarmos que ela é muito parecida com a fórmula geral de uma função afim.
@@ -375,6 +385,11 @@ Perceba que, se tomarmos a inclinação em qualquer trecho do gráfico, obteremo
 - $v_3=\dfrac{\Delta s_3}{\Delta t_3}=\dfrac{30-20}{3-2}=10\text{ m/s}$
 - $v_4=\dfrac{\Delta s_4}{\Delta t_4}=\dfrac{40-30}{4-3}=10\text{ m/s}$
 - $v_5=\dfrac{\Delta s_5}{\Delta t_5}=\dfrac{50-40}{5-4}=10\text{ m/s}$
+
+```{=html}
+<div class="sim" data-sim="mru"></div>
+```
+
 
 ## Aceleração escalar média
 
@@ -647,6 +662,11 @@ $$
 
 Essa é, de longe, a mais útil das três: relaciona diretamente a velocidade de impacto $v$ (momento final) com a altura de queda $h$, sem precisar calcular o tempo $T$ em nenhum momento.
 
+```{=html}
+<div class="sim" data-sim="queda"></div>
+```
+
+
 ## Lendo gráficos do movimento
 
 ::: tema
@@ -681,12 +701,10 @@ Resumo do capítulo
 7. A **queda livre** é um MRUV em que $a=g$, e todos os corpos caem com a mesma aceleração na ausência de resistência do ar — como o martelo e a pena de David Scott mostraram na Lua.
 :::
 
-## Simulação interativa {.unnumbered}
-
 ```{=html}
-<div class="sim" data-sim="cinematica"></div>
-<script src="../../simuladores/sim.js" defer></script>
+<div class="sim" data-sim="mruv-graficos"></div>
 ```
+
 
 ## Exercícios resolvidos
 
@@ -766,3 +784,7 @@ $$
 5. Um trem freia uniformemente de $v_0=30\text{ m/s}$ até parar, percorrendo $225\text{ m}$. Determine sua aceleração (em módulo).
 6. (Desafio) Um ciclista percorre os primeiros $10\text{ km}$ de um percurso a $20\text{ km/h}$ e os $10\text{ km}$ seguintes a $30\text{ km/h}$ (note que, dessa vez, a divisão é por **distância**, não por tempo). Calcule o tempo gasto em cada trecho, depois a velocidade escalar média da viagem inteira, e compare com o @exm-aviao.
 :::
+
+```{=html}
+<script src="../../simuladores/sim.js" defer></script>
+```

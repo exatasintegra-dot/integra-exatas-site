@@ -92,6 +92,11 @@ Note que uma *variação* de temperatura tem o mesmo valor nas duas escalas: esq
 
 Como tarefa, cada estudante converte para kelvin a temperatura máxima e a mínima previstas para a sua cidade na semana.
 
+```{=html}
+<div class="sim" data-sim="particulas"></div>
+```
+
+
 ## Aula 2 — As leis dos gases e a previsão teórica
 
 ### Variáveis de estado
@@ -196,6 +201,11 @@ O ar *perde* volume, e o balão, que estava murcho no gargalo, é puxado para de
 
 Cada grupo deve refazer esses cálculos com a temperatura ambiente do dia e anotar a previsão no relatório.
 
+```{=html}
+<div class="sim" data-sim="gas" data-parte="1"></div>
+```
+
+
 ## Aula 3 — Montagem e realização do experimento
 
 ### Preparação (10 minutos)
@@ -233,13 +243,6 @@ Transferir a garrafa diretamente da bacia gelada para a quente, e depois de volt
 Se o balão crescer muito menos do que o previsto, verifique se ele está bem preso (ar vazando pelo gargalo) e se a garrafa está suficientemente submersa. A parte da garrafa fora da água aquece pouco, e isso é uma boa questão para a discussão da Aula 4.
 :::
 
-## Simulação interativa
-
-```{=html}
-<div class="sim" data-sim="gas"></div>
-<script src="../../simuladores/sim.js" defer></script>
-```
-
 ## Aula 4 — Análise dos dados e discussão
 
 ### Tratamento dos dados
@@ -262,3 +265,11 @@ Se o balão crescer muito menos do que o previsto, verifique se ele está bem pr
 O relatório ([modelo de relatório (PDF)](relatorio-garrafa-balao.pdf)) é finalizado em grupo e entregue ao final da aula.
 
 [← Voltar aos experimentos de Termodinâmica](index.qmd)
+
+```{=html}
+<div class="sim" data-sim="gas" data-parte="2"></div>
+```
+
+```{=html}
+<script src="../../simuladores/sim.js" defer></script>
+```

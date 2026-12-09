@@ -122,6 +122,11 @@ Dois fatos importantes aparecem aqui e serão usados na próxima aula: o períod
 
 Como tarefa, os estudantes medem em casa o período de algum movimento repetitivo (um balanço, uma rede, um ventilador oscilante), cronometrando dez oscilações e usando ([-@eq-pend-Tf]).
 
+```{=html}
+<div class="sim" data-sim="mhs"></div>
+```
+
+
 ## Aula 2 — O pêndulo simples e a previsão teórica
 
 ### O modelo do pêndulo simples
@@ -231,6 +236,11 @@ $$
 Ao acionar e parar o cronômetro, uma pessoa erra cerca de $0{,}2\ \text{s}$ por causa do tempo de reação. Se medir uma única oscilação de $1{,}4\ \text{s}$, esse erro corresponde a cerca de 14% do valor. Medindo 10 oscilações ($14\ \text{s}$) e dividindo por 10, o mesmo erro de $0{,}2\ \text{s}$ fica dividido entre as dez, e o erro no período cai para $0{,}02\ \text{s}$, ou seja, cerca de 1,4%.
 
 ::: {.callout-tip}
+
+```{=html}
+<div class="sim" data-sim="pendulo" data-parte="1"></div>
+```
+
 ## Dica ao professor
 
 Para ângulos maiores, o período cresce um pouco. Uma aproximação útil é $T \approx T_0\left(1 + \theta_0^2/16\right)$, com $\theta_0$ em radianos: para $10^\circ$ o aumento é de apenas 0,2%, para $30^\circ$ chega a 1,7% e para $60^\circ$ passa de 7%. Vale mostrar isso aos alunos na Aula 3, soltando o pêndulo de um ângulo bem grande.
@@ -272,13 +282,6 @@ Com $L = 0{,}70\ \text{m}$ e a massa original, medir 10 oscilações soltando a 
 Conferir que a fita segura bem o fio antes de soltar massas pesadas. Os estudantes não devem ficar na trajetória do pêndulo, principalmente nas amplitudes grandes da Parte C.
 :::
 
-## Simulação interativa
-
-```{=html}
-<div class="sim" data-sim="pendulo"></div>
-<script src="../../simuladores/sim.js" defer></script>
-```
-
 ## Aula 4 — Análise dos dados e discussão
 
 ### Tratamento dos dados
@@ -310,3 +313,11 @@ Conferir que a fita segura bem o fio antes de soltar massas pesadas. Os estudant
 O relatório ([modelo de relatório (PDF)](relatorio-pendulo.pdf)) é finalizado em grupo e entregue ao final da aula.
 
 [← Voltar aos experimentos de Mecânica](index.qmd)
+
+```{=html}
+<div class="sim" data-sim="pendulo" data-parte="2"></div>
+```
+
+```{=html}
+<script src="../../simuladores/sim.js" defer></script>
+```

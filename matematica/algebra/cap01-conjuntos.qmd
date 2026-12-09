@@ -381,6 +381,11 @@ $$
 
 :::
 
+```{=html}
+<div class="sim" data-sim="fracao-decimal"></div>
+```
+
+
 ## O problema que abalou a Matemática
 
 No sul da Itália, por volta de 530 a.C., o filósofo e matemático grego Pitágoras fundou em Crotona uma comunidade quase religiosa. Seus seguidores, os pitagóricos, viviam sob regras rígidas e guardavam em segredo boa parte de suas descobertas. A frase que resumia sua visão de mundo era simples e absoluta: *tudo é número* — mais precisamente, tudo podia ser expresso como razão entre números inteiros.
@@ -497,6 +502,11 @@ $$
 logo $1{,}41<\sqrt2<1{,}42$. Podemos continuar o processo indefinidamente — $\sqrt2=1{,}41421356\ldots$ —, mas, pela @eq-raiz-dois, os algarismos nunca vão terminar nem entrar em um período.
 :::
 
+```{=html}
+<div class="sim" data-sim="raiz2"></div>
+```
+
+
 ## Os números reais
 
 Agora temos dois grandes conjuntos: os racionais, de decimal exata ou periódica, e os irracionais, de decimal infinita e não periódica. Toda expansão decimal se encaixa em exatamente um desses dois casos, e os dois tipos aparecem naturalmente na descrição de medidas. Por isso é conveniente reuni-los em um único conjunto, o dos números **reais**. Dentro dele, os naturais estão contidos nos inteiros, que estão contidos nos racionais; os irracionais formam a parte que fica de fora dos racionais.
@@ -552,6 +562,11 @@ $$
 $$
 
 Essa sequência representa muito mais do que uma relação de inclusão. Ela conta uma história — a história da própria evolução da Matemática. Sempre que um problema parecia impossível de resolver, a humanidade descobria que não era a realidade que estava errada. Era a linguagem matemática que precisava crescer.
+
+```{=html}
+<div class="sim" data-sim="conjuntos" data-parte="1"></div>
+```
+
 
 ## Intervalos: recortando a reta real
 
@@ -621,12 +636,10 @@ Resumo do capítulo
 
 Da pedrinha do pastor ao infinito de Cantor, cada etapa dessa história nasceu da mesma pergunta, repetida em diferentes disfarces ao longo de milênios: *os números que eu conheço bastam para descrever o mundo que estou vendo?* Sempre que a resposta foi não, a Matemática cresceu.
 
-## Simulação interativa {.unnumbered}
-
 ```{=html}
-<div class="sim" data-sim="conjuntos"></div>
-<script src="../../simuladores/sim.js" defer></script>
+<div class="sim" data-sim="conjuntos" data-parte="2"></div>
 ```
+
 
 ## Exercícios resolvidos
 
@@ -719,3 +732,7 @@ Na reta, $\sqrt2+\sqrt3\approx1{,}414+1{,}732=3{,}146$. O valor fica perto de $\
 6. Explique, com suas próprias palavras, por que $\mathbb N\subset\mathbb Z\subset\mathbb Q\subset\mathbb R$, mas $\mathbb I\not\subset\mathbb Q$.
 7. (Desafio) No Hotel de Hilbert, todos os quartos estão ocupados quando chegam dois ônibus, cada um com infinitos passageiros numerados $1,2,3,\ldots$ Proponha uma regra de mudança de quartos que acomode todos.
 :::
+
+```{=html}
+<script src="../../simuladores/sim.js" defer></script>
+```

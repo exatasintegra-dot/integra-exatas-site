@@ -1,0 +1,38 @@
+---
+title: "Matemática"
+subtitle: "Visão geral"
+---
+
+<div class="chapter-label">ÁREAS DE ESTUDO</div>
+
+# Matemática no Integra Exatas
+
+A Matemática do Integra Exatas é organizada em áreas independentes. Cada capítulo começa com a história de uma ideia, constrói os conceitos passo a passo, com demonstrações completas e exemplos resolvidos em três níveis, traz simulações para experimentar durante a leitura e termina com exercícios resolvidos e propostos. Todo capítulo pode ser baixado em PDF para impressão.
+
+```{=html}
+<div class="topic-grid">
+  <a class="topic-card" href="algebra/index.html"><span>01 · DISPONÍVEL</span><h3>Álgebra</h3><p>Conjuntos numéricos, expressões algébricas, equações do 1º e do 2º grau.</p></a>
+  <a class="topic-card" href="aritmetica/index.html"><span>02 · EM PREPARAÇÃO</span><h3>Aritmética</h3><p>Operações, divisibilidade, frações, razões, proporções e porcentagem.</p></a>
+  <a class="topic-card" href="geometria/index.html"><span>03 · EM PREPARAÇÃO</span><h3>Geometria</h3><p>Figuras planas, semelhança, teorema de Pitágoras, áreas e volumes.</p></a>
+</div>
+```
+
+## Álgebra: o que já está no ar
+
+| Capítulo | O que você encontra | Para experimentar |
+|:--|:--|:--|
+| [1 · Conjuntos Numéricos](algebra/cap01-conjuntos.qmd) | Naturais, inteiros, racionais, irracionais, reais e intervalos | fração vira dízima, caçando √2, onde mora cada número, monte um intervalo |
+| [2 · Equações do 1º Grau](algebra/cap02-equacoes-primeiro-grau.qmd) | Expressões algébricas, a balança, equivalência, equações modulares | balança interativa, resolução passo a passo, \|ax + b\| = c |
+| [3 · Equações do 2º Grau](algebra/cap03-equacoes-segundo-grau.qmd) | Completar quadrados, fórmula geral, discriminante, Girard, máximo e mínimo | modelo de áreas, a parábola e o Δ, das raízes à equação |
+
+```{=html}
+<div class="downloads">
+  <a class="pdf-download" href="algebra/apostila-algebra.pdf" download>Apostila de Álgebra completa <span aria-hidden="true">↓</span></a>
+</div>
+```
+
+## Por onde começar
+
+Se você está revendo o conteúdo para o Ensino Médio ou para o vestibular, siga a ordem dos capítulos: os conjuntos numéricos dão a linguagem que as equações usam. Se você é professor, cada capítulo pode ser usado sozinho, e os exemplos marcados como Nível I servem bem como primeiro contato em sala.
+
+[← Voltar à página inicial](../index.qmd)

@@ -179,6 +179,11 @@ $$
 
 Cada grupo refaz a tabela de previsão com as medidas reais do seu objeto e da sua caixa.
 
+```{=html}
+<div class="sim" data-sim="camara" data-parte="1"></div>
+```
+
+
 ## Aula 3 — Construção da câmara e medições
 
 ### Construção (20 minutos)
@@ -206,6 +211,11 @@ Apontar o furo para a janela da sala ou para o objeto luminoso. Com a cabeça e 
 Do fundo da sala, apontar a câmara para a porta (ou a lousa, ou a janela). Medir a distância $p$ do furo até a porta com a trena e a altura $i$ da imagem na tela. A altura real será calculada na Aula 4.
 
 ::: {.callout-warning}
+
+```{=html}
+<div class="sim" data-sim="camara" data-parte="2"></div>
+```
+
 ## Segurança
 
 Cuidado com o estilete na construção; o recorte das janelas da caixa pode ser feito pelo professor. **Nunca apontar a câmara diretamente para o Sol** nem olhar para o Sol através do furo.
@@ -216,13 +226,6 @@ Cuidado com o estilete na construção; o recorte das janelas da caixa pode ser 
 
 Se a imagem estiver fraca demais, escureça mais a sala e confira se não há frestas na caixa. Se estiver muito borrada, troque o alumínio e refaça o furo com um alfinete mais fino. Vale a pena, ao final, abrir um furo bem maior com o prego para a turma ver a imagem ficar clara e borrada, como previsto pela equação ([-@eq-cam-borrao]).
 :::
-
-## Simulação interativa
-
-```{=html}
-<div class="sim" data-sim="camara"></div>
-<script src="../../simuladores/sim.js" defer></script>
-```
 
 ## Aula 4 — Análise dos dados e discussão
 
@@ -252,3 +255,7 @@ Se a imagem estiver fraca demais, escureça mais a sala e confira se não há fr
 O relatório ([modelo de relatório (PDF)](relatorio-camara-escura.pdf)) é finalizado em grupo e entregue ao final da aula.
 
 [← Voltar aos experimentos de Óptica](index.qmd)
+
+```{=html}
+<script src="../../simuladores/sim.js" defer></script>
+```

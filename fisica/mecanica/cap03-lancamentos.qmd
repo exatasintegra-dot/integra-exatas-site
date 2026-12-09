@@ -127,6 +127,11 @@ $$
 O sinal negativo indica que a bola já está descendo, um segundo depois de passar pelo topo.
 :::
 
+```{=html}
+<div class="sim" data-sim="vertical"></div>
+```
+
+
 ## O princípio da independência
 
 ::: tema
@@ -245,6 +250,11 @@ v=\sqrt{2^2+5^2}=\sqrt{29}\approx5{,}4\text{ m/s}
 \beta\approx68{,}2^\circ.
 $$
 :::
+
+```{=html}
+<div class="sim" data-sim="horizontal"></div>
+```
+
 
 ## Lançamento oblíquo
 
@@ -413,6 +423,11 @@ $$
 O chute mais alto chega ao mesmo lugar com $1{,}5$ s de atraso. Em um jogo, é a diferença entre um passe rápido e um balão que dá tempo para a defesa se ajeitar.
 :::
 
+```{=html}
+<div class="sim" data-sim="lancamentos"></div>
+```
+
+
 ## Lançamento de uma altura inicial
 
 Em um arremesso de peso ou em uma cobrança de lateral, a bola sai das mãos, acima do nível do chão. Com $y_0=h$, a simetria entre subida e descida se perde, e o tempo de voo vem de uma equação de 2.º grau:
@@ -501,6 +516,11 @@ $$
 A diferença é pequena, mas em uma final olímpica centímetros decidem medalhas. Na prática, os atletas costumam lançar com ângulos ainda menores, porque o corpo humano consegue imprimir mais velocidade em ângulos mais baixos.
 :::
 
+```{=html}
+<div class="sim" data-sim="alcance-angulo"></div>
+```
+
+
 ## Os limites do modelo
 
 Todas as equações deste capítulo desprezam o ar e tratam a gravidade como constante. Para uma pedra lançada a poucos metros, isso funciona muito bem. Mas a resistência do ar cresce com a velocidade e pode mudar bastante o resultado.
@@ -526,13 +546,6 @@ Resumo do capítulo
 6. A partir do solo, o alcance é máximo em $45^\circ$, e **ângulos complementares** têm o mesmo alcance, mas tempos de voo diferentes.
 7. Partindo de uma altura $h>0$, o ângulo ideal é **menor que $45^\circ$**. A resistência do ar também reduz o alcance e quebra a simetria da trajetória.
 :::
-
-## Simulação interativa {.unnumbered}
-
-```{=html}
-<div class="sim" data-sim="lancamentos"></div>
-<script src="../../simuladores/sim.js" defer></script>
-```
 
 ## Exercícios resolvidos
 
@@ -654,3 +667,7 @@ $$
 9. Um objeto é lançado a $10$ m/s, de uma altura de $5$ m. Usando $g=10\text{ m/s}^2$, determine o ângulo ideal e o alcance máximo. Compare com o alcance máximo a partir do solo, com a mesma velocidade.
 10. (Desafio) O caçador e o macaco. Um caçador aponta o rifle diretamente para um macaco pendurado em um galho. No instante do disparo, assustado com o estampido, o macaco se solta. Desprezando o ar, mostre que a bala sempre atinge o macaco, qualquer que seja $v_0$, desde que chegue antes de ele tocar o solo. Sugestão: escreva $y$ da bala e $y$ do macaco no instante em que a bala alcança a posição horizontal dele, usando $\tan\theta=H/d$.
 :::
+
+```{=html}
+<script src="../../simuladores/sim.js" defer></script>
+```

@@ -23,6 +23,8 @@ website:
         href: index.qmd
       - text: "Matemática"
         menu:
+          - text: "Visão geral"
+            href: matematica/index.qmd
           - text: "Álgebra"
             href: matematica/algebra/index.qmd
           - text: "Aritmética"
@@ -64,6 +66,7 @@ website:
       style: "docked"
       background: light
       contents:
+        - matematica/index.qmd
         - section: "Álgebra"
           contents:
             - matematica/algebra/index.qmd

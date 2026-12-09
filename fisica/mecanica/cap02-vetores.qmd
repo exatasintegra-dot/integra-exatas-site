@@ -119,11 +119,7 @@ O módulo da resultante quase nunca é a soma dos módulos. Escrever $R=a+b$ só
 ::: {#exm-caminhada .nivel-1}
 Uma pessoa anda $4$ km para o leste, $3$ km para o norte e, em seguida, $4$ km para o oeste. Determine a distância percorrida e o módulo do deslocamento resultante.
 
-::: {#fig-ex-caminhada}
-<div class="figura-em-preparacao" role="img" aria-label="Figura em preparação"><span class="fep-icone">✎</span><span>Figura em preparação</span></div>
-
-Os dois trechos de $4$ km se anulam no deslocamento
-:::
+![Os dois trechos de $4$ km se anulam no deslocamento](figuras/cap02/ex-caminhada.png){#fig-ex-caminhada width="60%" fig-alt="Os dois trechos de 4 km se anulam no deslocamento."}
 
 *Resolução.* A distância percorrida soma todo o caminho, sem se importar com direções:
 
@@ -209,11 +205,7 @@ Em particular, se $\theta=120^\circ$, então $R=2a\cdot\frac{1}{2}=a$: dois pux�
 ::: {#exm-duas-forcas .nivel-2}
 Duas forças, de $6$ N e $8$ N, atuam sobre um mesmo corpo e formam entre si um ângulo de $60^\circ$. Determine o módulo da resultante e o ângulo que ela forma com a força de $6$ N.
 
-::: {#fig-ex-duas-forcas}
-<div class="figura-em-preparacao" role="img" aria-label="Figura em preparação"><span class="fep-icone">✎</span><span>Figura em preparação</span></div>
-
-As forças de $6$ N e $8$ N e sua resultante
-:::
+![As forças de $6$ N e $8$ N e sua resultante](figuras/cap02/ex-duas-forcas.png){#fig-ex-duas-forcas width="45%" fig-alt="As forças de 6 N e 8 N e sua resultante."}
 
 *Resolução.* Os dados são $a=6$ N, $b=8$ N e $\theta=60^\circ$, com $\cos60^\circ=0{,}5$ e $\operatorname{sen}60^\circ\approx0{,}866$. Pela @eq-modulo-resultante:
 
@@ -235,6 +227,11 @@ $$
 
 O resultado respeita a @eq-limites-resultante, pois está entre $|6-8|=2$ N e $6+8=14$ N. E a resultante fica mais próxima da força maior, de $8$ N, que forma com ela $60^\circ-34{,}7^\circ=25{,}3^\circ$.
 :::
+
+```{=html}
+<div class="sim" data-sim="soma-vetores"></div>
+```
+
 
 ## Multiplicação por um número e subtração
 
@@ -286,11 +283,7 @@ Daí sai uma consequência surpreendente: um corpo pode acelerar **sem mudar o v
 ::: {#exm-curva .nivel-2}
 Um carro a $20$ m/s para o leste faz uma curva e, $4$ s depois, segue a $20$ m/s para o norte. Determine o módulo da variação da velocidade e o da aceleração média.
 
-::: {#fig-ex-curva}
-<div class="figura-em-preparacao" role="img" aria-label="Figura em preparação"><span class="fep-icone">✎</span><span>Figura em preparação</span></div>
-
-A variação da velocidade na curva
-:::
+![A variação da velocidade na curva](figuras/cap02/ex-curva.png){#fig-ex-curva width="80%" fig-alt="A variação da velocidade na curva."}
 
 *Resolução.* Os vetores $\vec v_i$ e $\vec v_f$ têm o mesmo módulo, $20$ m/s, e são perpendiculares, com $\theta=90^\circ$ e $\cos\theta=0$. Pela @eq-modulo-diferenca:
 
@@ -308,6 +301,11 @@ $$
 
 Pelo atalho geométrico, $\Delta\vec v$ vai da extremidade de $\vec v_i$ até a extremidade de $\vec v_f$ e, por isso, aponta para o noroeste, isto é, para o lado de dentro da curva. Embora o velocímetro tenha marcado o tempo todo a mesma velocidade, houve aceleração, e é ela que você percebe quando o banco e o cinto puxam seu corpo para dentro da curva. Na última seção, veremos o que acontece com essa aceleração a cada instante.
 :::
+
+```{=html}
+<div class="sim" data-sim="multiplicacao"></div>
+```
+
 
 ## Componentes e versores
 
@@ -357,11 +355,7 @@ Os sinais e os quadrantes
 
 Quando $\theta$ é medido a partir do sentido positivo do eixo $x$, a @eq-componentes vale para **qualquer** ângulo, de $0^\circ$ a $360^\circ$, e o cosseno e o seno se encarregam dos sinais. Cada quadrante tem sua combinação de sinais, como mostra a @fig-quadrantes.
 
-::: {#fig-quadrantes}
-<div class="figura-em-preparacao" role="img" aria-label="Figura em preparação"><span class="fep-icone">✎</span><span>Figura em preparação</span></div>
-
-Os sinais das componentes em cada quadrante
-:::
+![Os sinais das componentes em cada quadrante](figuras/cap02/quadrantes.png){#fig-quadrantes width="50%" fig-alt="Os sinais das componentes em cada quadrante."}
 
 O caminho de volta exige mais cuidado. A tangente se repete a cada $180^\circ$: por exemplo, $\tan45^\circ=\tan225^\circ=1$. Para voltar do valor da tangente ao ângulo, usamos a função inversa da tangente, chamada **arco tangente** e escrita $\arctan$, $\operatorname{arctg}$ ou $\tan^{-1}$ (é essa a tecla da calculadora): $\arctan(1)=45^\circ$ porque $\tan45^\circ=1$. O problema é que a calculadora só devolve ângulos entre $-90^\circ$ e $90^\circ$ e, por isso, não sabe distinguir um vetor do seu oposto. Um procedimento seguro tem dois passos. Primeiro, calculamos o **ângulo de referência** $\alpha$, sempre agudo, com os valores absolutos:
 
@@ -381,11 +375,7 @@ Depois, olhamos os sinais das componentes para localizar o quadrante e obter $\t
 ::: {#exm-quadrante .nivel-1}
 **(a)** Um vetor $\vec a$ tem módulo $10$ e forma $150^\circ$ com o sentido positivo do eixo $x$. Determine suas componentes. **(b)** Um vetor $\vec b$ tem componentes $b_x=-3$ e $b_y=-4$. Determine seu módulo e o ângulo que forma com o sentido positivo do eixo $x$.
 
-::: {#fig-ex-quadrante}
-<div class="figura-em-preparacao" role="img" aria-label="Figura em preparação"><span class="fep-icone">✎</span><span>Figura em preparação</span></div>
-
-Vetores no segundo e no terceiro quadrantes
-:::
+![Vetores no segundo e no terceiro quadrantes](figuras/cap02/ex-quadrante.png){#fig-ex-quadrante width="70%" fig-alt="Vetores no segundo e no terceiro quadrantes."}
 
 *Resolução de (a).* Como o ângulo é medido a partir do sentido positivo do eixo $x$, aplicamos diretamente a @eq-componentes, com $\cos150^\circ=-\cos30^\circ\approx-0{,}866$ e $\operatorname{sen}150^\circ=\operatorname{sen}30^\circ=0{,}5$:
 
@@ -417,11 +407,7 @@ As duas componentes são negativas, então $\vec b$ está no terceiro quadrante,
 ::: {#exm-chute .nivel-1}
 Uma bola é chutada a $20$ m/s, em um ângulo de $30^\circ$ com o gramado. Determine as componentes horizontal e vertical da velocidade.
 
-::: {#fig-ex-chute}
-<div class="figura-em-preparacao" role="img" aria-label="Figura em preparação"><span class="fep-icone">✎</span><span>Figura em preparação</span></div>
-
-As componentes da velocidade do chute
-:::
+![As componentes da velocidade do chute](figuras/cap02/ex-chute.png){#fig-ex-chute width="45%" fig-alt="As componentes da velocidade do chute."}
 
 *Resolução.* Com o eixo $x$ ao longo do gramado e o eixo $y$ para cima, o ângulo está no primeiro quadrante. Com $\cos30^\circ\approx0{,}866$ e $\operatorname{sen}30^\circ=0{,}5$:
 
@@ -519,11 +505,7 @@ Um problema geométrico vira, assim, três somas de números comuns. A multiplic
 ::: {#exm-tres-forcas .nivel-2}
 Três forças atuam sobre uma argola: $\vec F_1=3\hat{\imath}+4\hat{\jmath}$, $\vec F_2=-5\hat{\imath}+2\hat{\jmath}$ e $\vec F_3=\hat{\imath}-\hat{\jmath}$, em newtons. Determine o módulo da resultante e o ângulo que ela forma com o sentido positivo do eixo $x$.
 
-::: {#fig-ex-tres-forcas}
-<div class="figura-em-preparacao" role="img" aria-label="Figura em preparação"><span class="fep-icone">✎</span><span>Figura em preparação</span></div>
-
-As três forças e a resultante, no segundo quadrante
-:::
+![As três forças e a resultante, no segundo quadrante](figuras/cap02/ex-tres-forcas.png){#fig-ex-tres-forcas width="45%" fig-alt="As três forças e a resultante, no segundo quadrante."}
 
 *Resolução.* Pela @eq-soma-componentes, somamos as componentes de mesmo eixo:
 
@@ -555,6 +537,11 @@ $$
 
 A calculadora, aplicada a $\tan\theta=\frac{5}{-1}=-5$, devolveria $\arctan(-5)\approx-78{,}7^\circ$, ângulo de um vetor que aponta para baixo e para a direita, no quarto quadrante. Esse é o oposto da resultante verdadeira, que aponta para cima e ligeiramente para a esquerda, como mostra a figura.
 :::
+
+```{=html}
+<div class="sim" data-sim="componentes"></div>
+```
+
 
 ## Produto escalar
 
@@ -606,11 +593,7 @@ $$
 $$ {#eq-projecao}
 :::
 
-::: {#fig-projecao}
-<div class="figura-em-preparacao" role="img" aria-label="Figura em preparação"><span class="fep-icone">✎</span><span>Figura em preparação</span></div>
-
-Projeção vetorial e parte perpendicular, com ângulo agudo e obtuso
-:::
+![Projeção vetorial e parte perpendicular, com ângulo agudo e obtuso](figuras/cap02/projecao.png){#fig-projecao width="80%" fig-alt="Projeção vetorial e parte perpendicular, com ângulo agudo e obtuso."}
 
 O vetor $\vec b_{\perp}$ é a parte de $\vec b$ que sobra depois de retirada a projeção, e ele é perpendicular a $\vec a$. Assim, todo vetor pode ser decomposto em uma parte paralela e uma perpendicular a qualquer direção escolhida, ideia que usaremos para separar as acelerações tangencial e normal na última seção.
 
@@ -680,11 +663,7 @@ O trabalho de uma força constante $\vec F$ durante um deslocamento $\vec d$ é 
 ::: {#exm-trabalho .nivel-1}
 Uma pessoa puxa uma caixa por $10$ m com uma força de $50$ N, inclinada $60^\circ$ em relação ao deslocamento. Determine o trabalho dessa força.
 
-::: {#fig-ex-trabalho}
-<div class="figura-em-preparacao" role="img" aria-label="Figura em preparação"><span class="fep-icone">✎</span><span>Figura em preparação</span></div>
-
-A força inclinada e o deslocamento da caixa
-:::
+![A força inclinada e o deslocamento da caixa](figuras/cap02/ex-trabalho.png){#fig-ex-trabalho width="50%" fig-alt="A força inclinada e o deslocamento da caixa."}
 
 *Resolução.* Os dados são $F=50$ N, $d=10$ m e $\theta=60^\circ$. O trabalho é o produto escalar entre a força e o deslocamento:
 
@@ -698,11 +677,7 @@ Se a mesma força fosse paralela ao chão, o trabalho seria de $500$ J. A inclin
 ::: {#exm-angulo .nivel-2}
 Determine o ângulo entre $\vec a=\hat{\imath}+2\hat{\jmath}+2\hat{k}$ e $\vec b=2\hat{\imath}-\hat{\jmath}+2\hat{k}$.
 
-::: {#fig-ex-angulo}
-<div class="figura-em-preparacao" role="img" aria-label="Figura em preparação"><span class="fep-icone">✎</span><span>Figura em preparação</span></div>
-
-Os dois vetores no espaço, separados por cerca de $63{,}6^\circ$
-:::
+![Os dois vetores no espaço, separados por cerca de $63{,}6^\circ$](figuras/cap02/ex-angulo.png){#fig-ex-angulo width="55%" fig-alt="Os dois vetores no espaço, separados por cerca de 63,6°."}
 
 *Resolução.* No espaço, não há como medir o ângulo com transferidor; a @eq-angulo-vetores resolve o problema. Calculamos o produto e os módulos:
 
@@ -730,11 +705,7 @@ Como o produto é positivo, o ângulo é agudo, o que confere com o resultado. A
 ::: {#exm-projecao .nivel-2}
 Para $\vec a=2\hat{\imath}+\hat{\jmath}$ e $\vec b=3\hat{\imath}+4\hat{\jmath}$, determine a projeção escalar e a projeção vetorial de $\vec b$ sobre $\vec a$, e decomponha $\vec b$ em uma parte paralela e outra perpendicular a $\vec a$.
 
-::: {#fig-ex-projecao}
-<div class="figura-em-preparacao" role="img" aria-label="Figura em preparação"><span class="fep-icone">✎</span><span>Figura em preparação</span></div>
-
-A decomposição de $\vec b$ em partes paralela e perpendicular a $\vec a$
-:::
+![A decomposição de $\vec b$ em partes paralela e perpendicular a $\vec a$](figuras/cap02/ex-projecao.png){#fig-ex-projecao width="45%" fig-alt="A decomposição de b em partes paralela e perpendicular a a."}
 
 *Resolução.* Calculamos o produto e o módulo de $\vec a$:
 
@@ -760,6 +731,11 @@ $$
 
 Conferimos a perpendicularidade: $\vec b_{\perp}\cdot\vec a=-1\cdot2+2\cdot1=0$. $\checkmark$ E o módulo de $\vec b_{\parallel}$, $\sqrt{16+4}=2\sqrt5$, coincide com a projeção escalar, como deveria, já que ela é positiva.
 :::
+
+```{=html}
+<div class="sim" data-sim="produto-escalar"></div>
+```
+
 
 ## Produto vetorial
 
@@ -791,11 +767,7 @@ A regra da mão direita
 
 Uma direção perpendicular a um plano tem dois sentidos possíveis, “para cima” e “para baixo”. A regra da mão direita escolhe um deles. Coloque os vetores com a mesma origem e aponte os dedos da mão direita ao longo de $\vec a$. Em seguida, curve os dedos em direção a $\vec b$, pelo **menor** ângulo entre eles. O polegar estendido aponta no sentido de $\vec a\times\vec b$.
 
-::: {#fig-maodireita}
-<div class="figura-em-preparacao" role="img" aria-label="Figura em preparação"><span class="fep-icone">✎</span><span>Figura em preparação</span></div>
-
-A regra da mão direita para $\vec a\times\vec b$ e para $\vec b\times\vec a$
-:::
+![A regra da mão direita para $\vec a\times\vec b$ e para $\vec b\times\vec a$](figuras/cap02/maodireita.png){#fig-maodireita width="85%" fig-alt="A regra da mão direita para a e para b."}
 
 Trocando a ordem dos fatores, os dedos giram ao contrário e o polegar se inverte, como na @fig-maodireita. Diferentemente de tudo o que vimos até aqui, **a ordem importa**:
 
@@ -899,11 +871,7 @@ Os seis termos se cancelam aos pares. A mesma conta, com $\vec b$ no lugar de $\
 ::: {#exm-orientacao .nivel-1}
 Calcule $\vec a\times\vec b$ e $\vec b\times\vec a$ para $\vec a=3\hat{\imath}$ e $\vec b=2\hat{\jmath}$, e interprete geometricamente o resultado.
 
-::: {#fig-ex-orientacao}
-<div class="figura-em-preparacao" role="img" aria-label="Figura em preparação"><span class="fep-icone">✎</span><span>Figura em preparação</span></div>
-
-A orientação do produto vetorial e a área do retângulo
-:::
+![A orientação do produto vetorial e a área do retângulo](figuras/cap02/ex-orientacao.png){#fig-ex-orientacao width="40%" fig-alt="A orientação do produto vetorial e a área do retângulo."}
 
 *Resolução.* Os vetores são perpendiculares, com $\theta=90^\circ$. Usando $\hat{\imath}\times\hat{\jmath}=\hat k$ e tirando os números do produto:
 
@@ -935,11 +903,7 @@ O vetor $\vec\tau$ aponta ao longo do eixo de rotação, e a regra da mão direi
 ::: {#exm-chave .nivel-1}
 Um mecânico aplica uma força de $40$ N na ponta de uma chave de roda de $25$ cm. Determine o módulo do torque se a força for perpendicular à chave e se formar com ela um ângulo de $30^\circ$.
 
-::: {#fig-ex-chave}
-<div class="figura-em-preparacao" role="img" aria-label="Figura em preparação"><span class="fep-icone">✎</span><span>Figura em preparação</span></div>
-
-A mesma força em dois ângulos diferentes
-:::
+![A mesma força em dois ângulos diferentes](figuras/cap02/ex-chave.png){#fig-ex-chave width="90%" fig-alt="A mesma força em dois ângulos diferentes."}
 
 *Resolução.* Convertendo para o SI, $r=0{,}25$ m. No caso perpendicular, $\operatorname{sen}90^\circ=1$:
 
@@ -959,11 +923,7 @@ A mesma força produz metade do torque, porque só sua parte perpendicular à ch
 ::: {#exm-vetorial .nivel-3}
 Calcule $\vec a\times\vec b$ para $\vec a=2\hat{\imath}-\hat{\jmath}+3\hat{k}$ e $\vec b=\hat{\imath}+4\hat{\jmath}-2\hat{k}$, e confira o resultado.
 
-::: {#fig-ex-vetorial}
-<div class="figura-em-preparacao" role="img" aria-label="Figura em preparação"><span class="fep-icone">✎</span><span>Figura em preparação</span></div>
-
-O produto vetorial é perpendicular aos dois vetores
-:::
+![O produto vetorial é perpendicular aos dois vetores](figuras/cap02/ex-vetorial.png){#fig-ex-vetorial width="55%" fig-alt="O produto vetorial é perpendicular aos dois vetores."}
 
 *Resolução.* Os dados são $a_x=2$, $a_y=-1$, $a_z=3$, $b_x=1$, $b_y=4$ e $b_z=-2$. Pela @eq-vetorial-componentes:
 
@@ -985,6 +945,11 @@ $$
 
 O módulo, $|\vec c|=\sqrt{100+49+81}=\sqrt{230}\approx15{,}2$, é a área do paralelogramo formado por $\vec a$ e $\vec b$.
 :::
+
+```{=html}
+<div class="sim" data-sim="produto-vetorial"></div>
+```
+
 
 ## Vetores em movimento
 
@@ -1059,11 +1024,7 @@ Um movimento no plano vira, assim, dois movimentos retilíneos simultâneos, um 
 ::: {#exm-trajetoria .nivel-2}
 Uma partícula tem vetor posição $\vec r(t)=2t\,\hat{\imath}+(8t-5t^2)\,\hat{\jmath}$, em unidades do SI. Determine a velocidade e a aceleração em $t=0{,}5$ s.
 
-::: {#fig-ex-trajetoria}
-<div class="figura-em-preparacao" role="img" aria-label="Figura em preparação"><span class="fep-icone">✎</span><span>Figura em preparação</span></div>
-
-A velocidade é tangente à trajetória, e a aceleração aponta para baixo
-:::
+![A velocidade é tangente à trajetória, e a aceleração aponta para baixo](figuras/cap02/ex-trajetoria.png){#fig-ex-trajetoria width="40%" fig-alt="A velocidade é tangente à trajetória, e a aceleração aponta para baixo."}
 
 *Resolução.* Derivamos cada componente em relação ao tempo. Para isso, usamos a regra do tombo, que vem do estudo das derivadas: a derivada de $t^n$ é $nt^{n-1}$, e uma constante que multiplica o termo é mantida. Assim, a derivada de $2t$ é $2$, a de $8t$ é $8$, e a de $-5t^2$ é $-5\cdot2t=-10t$; derivando mais uma vez, a de $8-10t$ é $-10$:
 
@@ -1090,11 +1051,7 @@ Aceleração tangencial e aceleração normal
 
 O exemplo anterior mostra que a aceleração pode formar qualquer ângulo com a velocidade. Para entender o que cada parte dela faz, usamos a ideia da projeção: decompomos $\vec a$ em uma componente paralela a $\vec v$ e outra perpendicular a ela.
 
-::: {#fig-aceleracao}
-<div class="figura-em-preparacao" role="img" aria-label="Figura em preparação"><span class="fep-icone">✎</span><span>Figura em preparação</span></div>
-
-As componentes tangencial e normal da aceleração
-:::
+![As componentes tangencial e normal da aceleração](figuras/cap02/aceleracao.png){#fig-aceleracao width="45%" fig-alt="As componentes tangencial e normal da aceleração."}
 
 A **aceleração tangencial** $\vec a_t$, paralela à velocidade, muda apenas o **valor** da velocidade: se aponta no mesmo sentido de $\vec v$, o corpo ganha rapidez; se aponta em sentido contrário, ele freia. A **aceleração normal** (ou centrípeta) $\vec a_n$, perpendicular à velocidade, muda apenas a **direção** do movimento e aponta para o lado de dentro da curva. Como as duas são perpendiculares, $a=\sqrt{a_t^2+a_n^2}$.
 
@@ -1112,11 +1069,7 @@ Demonstração
 
 Considere um corpo em movimento circular com rapidez constante $v$, em uma circunferência de raio $R$. Entre dois instantes próximos, o vetor posição gira de um ângulo $\Delta\theta$, e a velocidade, sempre perpendicular ao raio, gira do mesmo ângulo, como mostra a @fig-circular.
 
-::: {#fig-circular}
-<div class="figura-em-preparacao" role="img" aria-label="Figura em preparação"><span class="fep-icone">✎</span><span>Figura em preparação</span></div>
-
-Os triângulos das posições e das velocidades são semelhantes
-:::
+![Os triângulos das posições e das velocidades são semelhantes](figuras/cap02/circular.png){#fig-circular width="70%" fig-alt="Os triângulos das posições e das velocidades são semelhantes."}
 
 Os dois triângulos da figura são isósceles e têm o mesmo ângulo $\Delta\theta$ entre os lados iguais. Logo, são semelhantes, e seus lados são proporcionais:
 
@@ -1143,11 +1096,7 @@ Interpretação física
 ::: {#exm-curva-circular .nivel-2}
 Suponha que o carro do @exm-curva faça a curva como um quarto de circunferência, mantendo $20$ m/s durante os $4$ s. Determine o raio da curva e a aceleração centrípeta, e compare-a com a aceleração média obtida naquele exemplo.
 
-::: {#fig-ex-curva-circular}
-<div class="figura-em-preparacao" role="img" aria-label="Figura em preparação"><span class="fep-icone">✎</span><span>Figura em preparação</span></div>
-
-O quarto de circunferência percorrido pelo carro
-:::
+![O quarto de circunferência percorrido pelo carro](figuras/cap02/ex-curva-circular.png){#fig-ex-curva-circular width="40%" fig-alt="O quarto de circunferência percorrido pelo carro."}
 
 *Resolução.* Em $4$ s, a $20$ m/s, o carro percorre $80$ m. Esse é o comprimento de um quarto de circunferência, $\frac{2\pi R}{4}=\frac{\pi R}{2}$. Logo:
 
@@ -1169,11 +1118,7 @@ No @exm-curva, encontramos $|\vec a_m|\approx7{,}1\text{ m/s}^2$. O valor médio
 ::: {#exm-curvilineo .nivel-3}
 Para a partícula do @exm-trajetoria, no instante $t=0{,}5$ s, determine as acelerações tangencial e normal e o raio de curvatura da trajetória.
 
-::: {#fig-ex-curvilineo}
-<div class="figura-em-preparacao" role="img" aria-label="Figura em preparação"><span class="fep-icone">✎</span><span>Figura em preparação</span></div>
-
-As acelerações tangencial e normal na trajetória da partícula
-:::
+![As acelerações tangencial e normal na trajetória da partícula](figuras/cap02/ex-curvilineo.png){#fig-ex-curvilineo width="55%" fig-alt="As acelerações tangencial e normal na trajetória da partícula."}
 
 *Resolução.* Os dados vêm do exemplo anterior: $\vec v=2\hat{\imath}+3\hat{\jmath}$, com $v=\sqrt{13}$ m/s, e $\vec a=-10\hat{\jmath}$. A aceleração tangencial é a projeção escalar de $\vec a$ sobre a direção de $\vec v$:
 
@@ -1305,23 +1250,17 @@ Resumo do capítulo
 
 **Aplicações.** A Segunda Lei de Newton, $\vec F_R=m\vec a$, relaciona dois vetores de mesma direção e sentido. O trabalho de uma força é um produto escalar, e o torque é um produto vetorial. A aceleração centrípeta explica curvas e órbitas, e a decomposição em componentes é a chave do movimento de projéteis e do plano inclinado.
 
-## Simulação interativa {.unnumbered}
-
 ```{=html}
-<div class="sim" data-sim="vetores"></div>
-<script src="../../simuladores/sim.js" defer></script>
+<div class="sim" data-sim="rio"></div>
 ```
+
 
 ## Exercícios resolvidos
 
 ::: {#exm-aviao-vento .nivel-1}
 Um avião mantém o nariz apontado para o norte, a $300$ km/h em relação ao ar, sob um vento de $100$ km/h para o leste. Determine sua velocidade em relação ao solo e o desvio em relação ao norte.
 
-::: {#fig-ex-aviao-vento}
-<div class="figura-em-preparacao" role="img" aria-label="Figura em preparação"><span class="fep-icone">✎</span><span>Figura em preparação</span></div>
-
-O vento desvia o avião para o leste
-:::
+![O vento desvia o avião para o leste](figuras/cap02/ex-aviao-vento.png){#fig-ex-aviao-vento width="55%" fig-alt="O vento desvia o avião para o leste."}
 
 *Resolução.* Pela @eq-composicao, a velocidade em relação ao solo é a soma da velocidade em relação ao ar com a do ar em relação ao solo. As duas são perpendiculares:
 
@@ -1377,11 +1316,7 @@ com $\alpha$ medido a partir do **teto** (da horizontal). Com cabos verticais ($
 ::: {#exm-drone .nivel-2}
 Um drone faz três deslocamentos sucessivos, em metros: $\vec d_1=30\hat{\imath}+40\hat{\jmath}$, $\vec d_2=-10\hat{\imath}+20\hat{\jmath}$ e $\vec d_3=20\hat{k}$. Determine o deslocamento total e seu módulo.
 
-::: {#fig-ex-drone}
-<div class="figura-em-preparacao" role="img" aria-label="Figura em preparação"><span class="fep-icone">✎</span><span>Figura em preparação</span></div>
-
-Os três deslocamentos do drone e o deslocamento total
-:::
+![Os três deslocamentos do drone e o deslocamento total](figuras/cap02/ex-drone.png){#fig-ex-drone width="45%" fig-alt="Os três deslocamentos do drone e o deslocamento total."}
 
 *Resolução.* Pela @eq-soma-componentes, somamos as componentes de cada eixo:
 
@@ -1401,11 +1336,7 @@ Para comparação, a distância percorrida pelo drone é $50+\sqrt{500}+20\appro
 ::: {#exm-bloco-plano .nivel-1}
 Um bloco de $10$ kg está sobre um plano inclinado de $30^\circ$. Usando $g=10\text{ m/s}^2$, determine as componentes do peso paralela e perpendicular à rampa.
 
-::: {#fig-ex-bloco-plano}
-<div class="figura-em-preparacao" role="img" aria-label="Figura em preparação"><span class="fep-icone">✎</span><span>Figura em preparação</span></div>
-
-As componentes do peso do bloco
-:::
+![As componentes do peso do bloco](figuras/cap02/ex-bloco-plano.png){#fig-ex-bloco-plano width="45%" fig-alt="As componentes do peso do bloco."}
 
 *Resolução.* O peso é $P=mg=10\cdot10=100$ N. Pela @eq-plano-inclinado:
 
@@ -1421,11 +1352,7 @@ Conferindo com Pitágoras: $\sqrt{50^2+86{,}6^2}\approx100$ N. $\checkmark$ A co
 ::: {#exm-area-triangulo .nivel-3}
 Determine a área do triângulo de vértices $A(1,0,0)$, $B(0,2,0)$ e $C(0,0,2)$.
 
-::: {#fig-ex-area-triangulo}
-<div class="figura-em-preparacao" role="img" aria-label="Figura em preparação"><span class="fep-icone">✎</span><span>Figura em preparação</span></div>
-
-O triângulo de vértices $A$, $B$ e $C$
-:::
+![O triângulo de vértices $A$, $B$ e $C$](figuras/cap02/ex-area-triangulo.png){#fig-ex-area-triangulo width="45%" fig-alt="O triângulo de vértices A, B e C."}
 
 *Resolução.* Construímos dois lados a partir de $A$, subtraindo as coordenadas:
 
@@ -1498,3 +1425,7 @@ Nível III
 6. (Conceitual) Em um carrossel que gira, uma criança caminha em direção ao centro. Por que, nesse caso, não é correto aplicar diretamente a @eq-composicao com velocidades medidas nos eixos do carrossel? Qual hipótese da demonstração deixa de valer?
 7. Uma força $\vec F=2\hat{\imath}+3\hat{\jmath}$ (em newtons) atua no ponto de posição $\vec r=4\hat{\imath}+\hat{\jmath}$ (em metros), em relação a um eixo que passa pela origem. Determine o torque e diga se ele tende a girar o corpo no sentido horário ou anti-horário, visto de cima do eixo $z$.
 :::
+
+```{=html}
+<script src="../../simuladores/sim.js" defer></script>
+```

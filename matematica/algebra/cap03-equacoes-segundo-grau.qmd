@@ -232,6 +232,11 @@ $S=\{-7,1\}$. A figura, por ser feita de comprimentos, só "enxerga" a raiz posi
 
 Quando o coeficiente de $x^2$ não é $1$, basta antes dividir a equação inteira por ele. É o que faremos agora com a equação **geral** $ax^2+bx+c=0$, e o resultado será uma fórmula que resolve qualquer equação do 2º grau de uma vez por todas.
 
+```{=html}
+<div class="sim" data-sim="quadrado"></div>
+```
+
+
 ## Dedução da fórmula geral
 
 ::: tema
@@ -366,6 +371,11 @@ Sem resolver, determine quantas raízes reais tem $x^2+2x+5=0$.
 Completando o quadrado, vemos o motivo: $x^2+2x+5=(x+1)^2+4$. Como $(x+1)^2\ge0$, a expressão vale sempre pelo menos $4$ e nunca pode ser zero.
 :::
 
+```{=html}
+<div class="sim" data-sim="eq2grau"></div>
+```
+
+
 ## Relações de Girard
 
 Existe uma conexão direta entre os coeficientes de uma equação do 2º grau e a soma e o produto de suas raízes. No Brasil, elas são chamadas de relações de Girard, em homenagem ao matemático francês Albert Girard, que as generalizou para equações de qualquer grau em 1629. Para as equações do 2º grau, François Viète já as conhecia algumas décadas antes, e em muitos países elas levam o nome dele.
@@ -433,6 +443,11 @@ Resolvendo diretamente: $\Delta=49-24=25$ e $x=\dfrac{7\pm5}{6}$, logo $x=2$ ou 
 
 Pela @eq-fatoracao, $3x^2-7x+2=3(x-2)\left(x-\frac13\right)=(x-2)(3x-1)$.
 :::
+
+```{=html}
+<div class="sim" data-sim="girard"></div>
+```
+
 
 ## O valor mínimo ou máximo de $ax^2+bx+c$
 
@@ -694,13 +709,6 @@ Resumo do capítulo
 7. Pela **forma canônica**, $ax^2+bx+c$ atinge seu mínimo (se $a>0$) ou máximo (se $a<0$) em $x=-\dfrac b{2a}$, valendo $-\dfrac{\Delta}{4a}$.
 :::
 
-## Simulação interativa {.unnumbered}
-
-```{=html}
-<div class="sim" data-sim="eq2grau"></div>
-<script src="../../simuladores/sim.js" defer></script>
-```
-
 ## Exercícios resolvidos
 
 ::: {#exm-parametro .nivel-3}
@@ -810,3 +818,7 @@ $S=\{-3,-2,2,3\}$. Se algum valor de $y$ fosse negativo, ele não geraria soluç
 :::
 
 No próximo capítulo, vamos formalizar a ideia de **função** e revisitar tudo o que vimos aqui — raízes, discriminante, valor mínimo ou máximo — sob uma nova luz: a do gráfico da parábola, com domínio, imagem e muito mais.
+
+```{=html}
+<script src="../../simuladores/sim.js" defer></script>
+```
