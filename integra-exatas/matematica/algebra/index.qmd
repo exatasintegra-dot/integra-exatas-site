@@ -30,7 +30,9 @@ A Álgebra permite representar quantidades, padrões e relações por meio de s�
   </a>
 </div>
 
-<p><a class="pdf-download" href="apostila-algebra.pdf" download>Baixar a apostila em PDF <span aria-hidden="true">↓</span></a></p>
+<div class="downloads">
+  <a class="pdf-download" href="apostila-algebra.pdf" download>Baixar a apostila completa em PDF <span aria-hidden="true">↓</span></a>
+</div>
 ```
 
 ## Como ler as equações e os exemplos

@@ -9,6 +9,10 @@ number-offset: [2]
   <span class="capitulo-rotulo">capítulo</span>
   <h1 class="capitulo-titulo">Expressões Algébricas e Equações do 1º Grau</h1>
 </header>
+<div class="downloads">
+  <a class="pdf-download" href="pdf/cap02-equacoes-primeiro-grau.pdf" download>Baixar este capítulo em PDF <span aria-hidden="true">↓</span></a>
+  <a class="pdf-download secundario" href="apostila-algebra.pdf" download>Apostila completa <span aria-hidden="true">↓</span></a>
+</div>
 ```
 
 ::: abertura

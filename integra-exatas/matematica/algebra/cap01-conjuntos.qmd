@@ -9,6 +9,10 @@ number-offset: [1]
   <span class="capitulo-rotulo">capítulo</span>
   <h1 class="capitulo-titulo">Conjuntos Numéricos</h1>
 </header>
+<div class="downloads">
+  <a class="pdf-download" href="pdf/cap01-conjuntos.pdf" download>Baixar este capítulo em PDF <span aria-hidden="true">↓</span></a>
+  <a class="pdf-download secundario" href="apostila-algebra.pdf" download>Apostila completa <span aria-hidden="true">↓</span></a>
+</div>
 ```
 
 ::: abertura

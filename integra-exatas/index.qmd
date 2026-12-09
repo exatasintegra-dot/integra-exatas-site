@@ -30,7 +30,7 @@ page-layout: full
 
 <div class="section-kicker">EXPLORE POR ÁREA</div>
 
-<h2 class="home-section-title">Quatro caminhos para compreender</h2>
+<h2 class="home-section-title">Três caminhos para compreender</h2>
 
 <div class="area-grid">
   <a class="area-card area-math" href="matematica/algebra/cap01-conjuntos.html">
@@ -49,16 +49,8 @@ page-layout: full
     <span class="card-link">Conhecer as áreas <b>↗</b></span>
   </a>
 
-  <a class="area-card area-chem" href="quimica/index.html">
-    <span class="card-index">03 / QUÍMICA</span>
-    <span class="area-symbol">⌬</span>
-    <h3>Química</h3>
-    <p>Estrutura da matéria, transformações e propriedades das substâncias.</p>
-    <span class="card-link">Conhecer a organização <b>↗</b></span>
-  </a>
-
   <a class="area-card area-experiments" href="experimentos/index.html">
-    <span class="card-index">04 / EXPERIMENTOS</span>
+    <span class="card-index">03 / EXPERIMENTOS</span>
     <span class="area-symbol">⚗</span>
     <h3>Experimentos</h3>
     <p>Investigações práticas para conectar observações, medidas e conceitos científicos.</p>

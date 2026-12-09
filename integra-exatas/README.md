@@ -1,6 +1,6 @@
 # Integra Exatas — site em Quarto
 
-Site do Integra Exatas: Matemática, Física, Química e Experimentos. Os capítulos de Álgebra são a versão on-line da apostila em LaTeX, com o mesmo texto, a mesma numeração e as mesmas figuras do PDF.
+Site do Integra Exatas: Matemática, Física e Experimentos. Os capítulos de Álgebra são a versão on-line da apostila em LaTeX, com o mesmo texto, a mesma numeração e as mesmas figuras do PDF.
 
 ## Para rodar no VS Code
 
